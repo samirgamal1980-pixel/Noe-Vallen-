@@ -2,6 +2,7 @@
 import { sql } from './db.js';
 import { settings } from './settings.js';
 import { categoryCounts } from './catalog.js';
+import { demoPreview, previewMenus, previewStories } from './demo-preview.js';
 
 let cache = null;
 let at = 0;
@@ -24,8 +25,9 @@ export async function site() {
 		categoryCounts(),
 		sql`select exists (select 1 from products where is_demo) or exists (select 1 from pages where is_demo) as on`
 	]);
-	const menus = {};
-	for (const r of rows) menus[r.key] = { name: r.name, items: prune(r.items, counts) };
+	const preview = demoPreview();
+	const menus = preview ? previewMenus() : {};
+	if (!preview) for (const r of rows) menus[r.key] = { name: r.name, items: prune(r.items, counts) };
 	const t = s.site;
 	cache = {
 		wordmark: t.wordmark,
@@ -45,7 +47,7 @@ export async function site() {
 		cookie: t.cookie_banner ? t.cookie_text : '',
 		demo: t.show_demo && demo.on ? t.demo_notice : '',
 		demo_on: t.show_demo,
-		stories: t.stories,
+		stories: preview ? previewStories(t.stories) : t.stories,
 		currency: t.currency,
 		locale: t.locale,
 		menus

@@ -1,8 +1,10 @@
 import { sql } from '$lib/server/db.js';
 import { prepare } from '$lib/server/sections.js';
+import { demoPreview, previewJournal } from '$lib/server/demo-preview.js';
 
 const PER = 12;
 export async function load({ url }) {
+	if (demoPreview()) return previewJournal();
 	const n = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10) || 1);
 	const [[pg], [{ total }]] = await Promise.all([
 		sql`select title, body, seo_title, seo_description from pages where slug = 'journal' and status = 'published'`,

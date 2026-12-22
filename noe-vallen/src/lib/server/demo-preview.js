@@ -19,6 +19,18 @@ export const previewMedia = (file, alt = '') => file ? {
 	alt
 } : null;
 
+export function previewMenus() {
+	return readDemo().menus;
+}
+
+export function previewStories(stories) {
+	const images = Object.values(readDemo().stories || {});
+	return stories.map((story, index) => ({
+		...story,
+		image: story.image || previewMedia(images[index])
+	}));
+}
+
 function replaceImages(value) {
 	if (Array.isArray(value)) return value.map(replaceImages);
 	if (!value || typeof value !== 'object') return value;
@@ -72,6 +84,8 @@ export function previewPage(slug) {
 	const d = readDemo();
 	const page = d.pages.find((p) => p.slug === slug);
 	if (!page) return null;
+	let h1 = false;
+	let hasHero = false;
 	const sections = page.sections.map((section) => {
 		const s = replaceImages(section);
 		if (s.type === 'product-rail') {
@@ -102,16 +116,74 @@ export function previewPage(slug) {
 				}
 			}));
 		}
-		if (s.type === 'journal-feature') s.data = { posts: [] };
+		if (s.type === 'category-index') {
+			s.data = {
+				rows: s.items.flatMap((item) => {
+					const category = d.categories.find((c) => c.slug === item.collection);
+					if (!category) return [];
+					const products = d.products.filter((p) => p.categories.includes(category.slug));
+					const image = category.image || products[0]?.images[0]?.file;
+					return [{
+						title: item.title || category.title,
+						url: `/collections/${category.slug}`,
+						count: products.length,
+						image: previewMedia(image, category.title)
+					}];
+				})
+			};
+		}
+		if (s.type === 'journal-feature') {
+			s.data = { posts: readDemoPosts(d).slice(0, Number(s.settings.limit) || 5) };
+		}
+		if (!h1 && ((s.type === 'hero' && (s.settings.overlay || !hasHero)) || (s.type === 'intro-text' && s.settings.heading) || s.type === 'bespoke-received' || s.type === 'bespoke-form')) {
+			s.h1 = true;
+			h1 = true;
+		}
+		if (s.type === 'hero') hasHero = true;
 		return s;
 	});
 	return {
 		page: { title: page.title, template: page.template, body: page.body || '', is_demo: true, status: 'published' },
 		sections,
-		h1: sections[0]?.type !== 'hero',
-		overlay: null,
+		h1,
+		overlay: sections[0]?.type === 'hero' && sections[0].settings.overlay ? sections[0].settings.tone || 'dark' : null,
 		seo: { title: page.seo_title || page.title, description: page.seo_description || '' }
 	};
+}
+
+function readDemoPosts(d = readDemo()) {
+	return d.posts.map((post) => ({
+		slug: post.slug,
+		title: post.title,
+		excerpt: post.excerpt,
+		date: post.date,
+		body: post.body,
+		cover: previewMedia(post.cover, post.title)
+	}));
+}
+
+export function previewJournal() {
+	const posts = readDemoPosts();
+	return {
+		title: 'Journal',
+		intro: '',
+		posts,
+		page: 1,
+		pages: 1,
+		sections: [],
+		seo: { title: 'Journal', description: '' }
+	};
+}
+
+export function previewJournalPost(slug) {
+	const post = readDemoPosts().find((item) => item.slug === slug);
+	return post ? {
+		post: { title: post.title, excerpt: post.excerpt, body: post.body, date: post.date, cover: post.cover, status: 'published' },
+		prev: null,
+		next: null,
+		sections: [],
+		seo: { title: post.title, description: post.excerpt }
+	} : null;
 }
 
 export function previewCategory(slug) {
