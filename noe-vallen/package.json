@@ -1,0 +1,30 @@
+{
+  "name": "noe-vallen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NOE VALLEN: luxury fashion shop and bespoke atelier. SvelteKit + Supabase.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node build"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "nodemailer": "^10.6.10",
+    "postgres": "^3.4.7",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^5.5.8",
+    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "svelte": "^5.63.0",
+    "vite": "^7.3.0"
+  }
+}

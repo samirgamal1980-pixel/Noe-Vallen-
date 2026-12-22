@@ -1,0 +1,36 @@
+// Background tasks of the running server: payment checks, stock alerts, clean-up.
+import { building } from '$app/environment';
+import { sql } from './db.js';
+import { syncOrder } from './orders.js';
+import { sendStockAlerts } from './forms.js';
+import { retention } from './bespoke.js';
+import { provider } from './payments.js';
+
+let started = false;
+
+async function every10() {
+	// Payments the webhook has not reported yet (for example while the site was down).
+	if (provider()) {
+		const open = await sql`select * from orders where status = 'pending' and payment_id is not null and updated_at > now() - interval '2 days' order by created_at limit 50`;
+		for (const o of open) await syncOrder(o).catch(() => {});
+	}
+	await sendStockAlerts();
+}
+
+async function daily() {
+	// Unpaid shop orders are cancelled after three days; payment links for bespoke work stay open.
+	await sql`update orders set status = 'cancelled', updated_at = now() where kind = 'shop' and status = 'pending' and created_at < now() - interval '3 days'`;
+	const n = await retention();
+	if (n) console.info(`[retention] ${n} closed bespoke request(s) deleted`);
+}
+
+export function startJobs() {
+	if (building || started || process.env.NV_NO_JOBS) return;
+	started = true;
+	const run = (f, name) => f().catch((e) => console.error(`[job ${name}]`, e.message));
+	setTimeout(() => run(daily, 'daily'), 60_000).unref();
+	setInterval(() => run(every10, '10min'), 10 * 60_000).unref();
+	setInterval(() => run(daily, 'daily'), 24 * 3600_000).unref();
+}
+
+export { every10, daily };

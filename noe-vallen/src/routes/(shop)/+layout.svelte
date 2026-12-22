@@ -1,0 +1,50 @@
+<script>
+	import '$lib/styles.css';
+	import '$lib/app.css';
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import Header from '$lib/components/Header.svelte';
+	import Footer from '$lib/components/Footer.svelte';
+	import BagDrawer from '$lib/components/BagDrawer.svelte';
+	import SearchDialog from '$lib/components/SearchDialog.svelte';
+	import CookieBanner from '$lib/components/CookieBanner.svelte';
+	import { ui, wishLoad, consentLoad } from '$lib/state.svelte.js';
+
+	let { data, children } = $props();
+	const vars = $derived(
+		':root{' +
+			Object.entries(data.site.colours)
+				.filter(([, v]) => /^#[0-9a-f]{3,8}$/i.test(v))
+				.map(([k, v]) => `--${k.replace('_', '-')}:${v}`)
+				.join(';') +
+			'}'
+	);
+	const overlay = $derived(page.data.overlay);
+
+	onMount(() => {
+		wishLoad(!!data.user);
+		consentLoad();
+	});
+</script>
+
+<svelte:head>
+	{@html `<style>${vars}</style>`}
+	{#if !page.data.seo?.title}<title>{data.site.wordmark}</title>{/if}
+	<meta name="description" content={page.data.seo?.description || data.site.seo_description} />
+	<meta property="og:site_name" content={data.site.wordmark} />
+	{#if page.data.seo?.noindex}<meta name="robots" content="noindex,follow" />{/if}
+</svelte:head>
+
+<div class={['app', !!overlay && 'has-overlay']} data-tone={overlay || 'dark'}>
+	<a class="skip" href="#main">Skip to content</a>
+	<Header site={data.site} user={data.user} count={data.bag.count} />
+	<main id="main" tabindex="-1">
+		{@render children()}
+	</main>
+	<Footer site={data.site} />
+</div>
+
+<BagDrawer bag={data.bag} site={data.site} />
+<SearchDialog site={data.site} />
+{#if data.site.cookie}<CookieBanner text={data.site.cookie} />{/if}
+<div class={['toast', ui.toastOn && 'is-on']} role="status" aria-live="polite">{ui.toast}</div>

@@ -1,0 +1,5681 @@
+{
+ "version": 1,
+ "colours": [
+  {
+   "slug": "ivory",
+   "name": "Ivory",
+   "hex": "#E9E2D4",
+   "sort": 0
+  },
+  {
+   "slug": "white",
+   "name": "White",
+   "hex": "#F6F4EF",
+   "sort": 1
+  },
+  {
+   "slug": "champagne",
+   "name": "Champagne",
+   "hex": "#D8C6A6",
+   "sort": 2
+  },
+  {
+   "slug": "black",
+   "name": "Black",
+   "hex": "#1B1A19",
+   "sort": 3
+  },
+  {
+   "slug": "charcoal",
+   "name": "Charcoal",
+   "hex": "#3A3734",
+   "sort": 4
+  },
+  {
+   "slug": "stone",
+   "name": "Stone",
+   "hex": "#BDB09C",
+   "sort": 5
+  },
+  {
+   "slug": "camel",
+   "name": "Camel",
+   "hex": "#B08C66",
+   "sort": 6
+  },
+  {
+   "slug": "burgundy",
+   "name": "Burgundy",
+   "hex": "#54232A",
+   "sort": 7
+  },
+  {
+   "slug": "taupe",
+   "name": "Taupe",
+   "hex": "#8B8070",
+   "sort": 8
+  },
+  {
+   "slug": "navy",
+   "name": "Navy",
+   "hex": "#262D3C",
+   "sort": 9
+  },
+  {
+   "slug": "indigo",
+   "name": "Indigo",
+   "hex": "#35425A",
+   "sort": 10
+  },
+  {
+   "slug": "espresso",
+   "name": "Espresso",
+   "hex": "#43332A",
+   "sort": 11
+  },
+  {
+   "slug": "olive",
+   "name": "Olive",
+   "hex": "#5C5A46",
+   "sort": 12
+  },
+  {
+   "slug": "cognac",
+   "name": "Cognac",
+   "hex": "#8A5634",
+   "sort": 13
+  },
+  {
+   "slug": "tobacco",
+   "name": "Tobacco",
+   "hex": "#75563E",
+   "sort": 14
+  },
+  {
+   "slug": "pale-blue",
+   "name": "Pale Blue",
+   "hex": "#B4BDC4",
+   "sort": 15
+  },
+  {
+   "slug": "gold",
+   "name": "Gold",
+   "hex": "#C9A66B",
+   "sort": 16
+  },
+  {
+   "slug": "silver",
+   "name": "Silver",
+   "hex": "#C7C5C0",
+   "sort": 17
+  }
+ ],
+ "categories": [
+  {
+   "slug": "women",
+   "title": "Women",
+   "parent": null,
+   "kind": "department",
+   "intro": "Elegance, individuality and ease.",
+   "sort": 1,
+   "image": null
+  },
+  {
+   "slug": "men",
+   "title": "Men",
+   "parent": null,
+   "kind": "department",
+   "intro": "Confidence without noise.",
+   "sort": 2,
+   "image": null
+  },
+  {
+   "slug": "new-arrivals",
+   "title": "New Arrivals",
+   "parent": null,
+   "kind": "category",
+   "intro": "The latest pieces for women and men.",
+   "sort": 3,
+   "image": null
+  },
+  {
+   "slug": "the-collections",
+   "title": "The Collections",
+   "parent": null,
+   "kind": "collection",
+   "intro": "Four ways into NOE VALLEN. Each collection brings women’s and men’s pieces together around one idea.",
+   "sort": 4,
+   "image": null
+  },
+  {
+   "slug": "the-essential-collection",
+   "title": "The Essential Collection",
+   "parent": "the-collections",
+   "kind": "collection",
+   "intro": "The shirt, the trouser, the knit. Pieces that start a wardrobe and stay in it.",
+   "sort": 1,
+   "image": "demo-essential.webp"
+  },
+  {
+   "slug": "modern-tailoring",
+   "title": "Modern Tailoring",
+   "parent": "the-collections",
+   "kind": "collection",
+   "intro": "Structure with room to move, in wool for every season.",
+   "sort": 2,
+   "image": "demo-tailoring.webp"
+  },
+  {
+   "slug": "the-evening-collection",
+   "title": "The Evening Collection",
+   "parent": "the-collections",
+   "kind": "collection",
+   "intro": "Satin, silk and crepe, cut close and left to fall.",
+   "sort": 3,
+   "image": "demo-evening.webp"
+  },
+  {
+   "slug": "the-signature-collection",
+   "title": "The Signature Collection",
+   "parent": "the-collections",
+   "kind": "collection",
+   "intro": "The pieces that say the most with the least.",
+   "sort": 4,
+   "image": "demo-signature.webp"
+  },
+  {
+   "slug": "women-new-arrivals",
+   "title": "New Arrivals",
+   "parent": "women",
+   "kind": "category",
+   "intro": "The latest pieces in the collection.",
+   "sort": 1,
+   "image": null
+  },
+  {
+   "slug": "women-bestsellers",
+   "title": "Bestsellers",
+   "parent": "women",
+   "kind": "category",
+   "intro": "The pieces chosen most often.",
+   "sort": 2,
+   "image": null
+  },
+  {
+   "slug": "women-dresses",
+   "title": "Dresses",
+   "parent": "women",
+   "kind": "category",
+   "intro": "One line, or a great many folds. Dresses for the evening you have planned and the one you have not.",
+   "sort": 3,
+   "image": null
+  },
+  {
+   "slug": "women-tops",
+   "title": "Tops",
+   "parent": "women",
+   "kind": "category",
+   "intro": "Simple shapes that make the rest of the outfit easier.",
+   "sort": 4,
+   "image": null
+  },
+  {
+   "slug": "women-shirts",
+   "title": "Shirts",
+   "parent": "women",
+   "kind": "category",
+   "intro": "The shirt, with more movement in it.",
+   "sort": 5,
+   "image": null
+  },
+  {
+   "slug": "women-trousers",
+   "title": "Trousers",
+   "parent": "women",
+   "kind": "category",
+   "intro": "High at the waist and generous below.",
+   "sort": 6,
+   "image": null
+  },
+  {
+   "slug": "women-skirts",
+   "title": "Skirts",
+   "parent": "women",
+   "kind": "category",
+   "intro": "Made for walking in.",
+   "sort": 7,
+   "image": null
+  },
+  {
+   "slug": "women-blazers",
+   "title": "Blazers",
+   "parent": "women",
+   "kind": "category",
+   "intro": "Structure you can relax in.",
+   "sort": 8,
+   "image": null
+  },
+  {
+   "slug": "women-jackets-coats",
+   "title": "Jackets & Coats",
+   "parent": "women",
+   "kind": "category",
+   "intro": "The first thing people see, and the last you take off.",
+   "sort": 9,
+   "image": null
+  },
+  {
+   "slug": "women-knitwear",
+   "title": "Knitwear",
+   "parent": "women",
+   "kind": "category",
+   "intro": "Soft weight for cold rooms.",
+   "sort": 10,
+   "image": null
+  },
+  {
+   "slug": "women-occasionwear",
+   "title": "Occasionwear",
+   "parent": "women",
+   "kind": "category",
+   "intro": "For the invitations on the mantelpiece.",
+   "sort": 11,
+   "image": null
+  },
+  {
+   "slug": "women-eveningwear",
+   "title": "Eveningwear",
+   "parent": "women",
+   "kind": "category",
+   "intro": "For rooms lit low.",
+   "sort": 12,
+   "image": null
+  },
+  {
+   "slug": "women-signature",
+   "title": "Signature Collection",
+   "parent": "women",
+   "kind": "category",
+   "intro": "The women’s pieces we return to each season.",
+   "sort": 13,
+   "image": null
+  },
+  {
+   "slug": "women-accessories",
+   "title": "Accessories",
+   "parent": "women",
+   "kind": "category",
+   "intro": "Bags, shoes, belts and jewellery.",
+   "sort": 14,
+   "image": null
+  },
+  {
+   "slug": "women-bags",
+   "title": "Bags",
+   "parent": "women-accessories",
+   "kind": "category",
+   "intro": "Soft leather, few parts.",
+   "sort": 1,
+   "image": null
+  },
+  {
+   "slug": "women-shoes",
+   "title": "Shoes",
+   "parent": "women-accessories",
+   "kind": "category",
+   "intro": "Low, light and quiet.",
+   "sort": 2,
+   "image": null
+  },
+  {
+   "slug": "women-belts",
+   "title": "Belts",
+   "parent": "women-accessories",
+   "kind": "category",
+   "intro": "A line at the waist.",
+   "sort": 3,
+   "image": null
+  },
+  {
+   "slug": "women-jewellery",
+   "title": "Jewellery",
+   "parent": "women-accessories",
+   "kind": "category",
+   "intro": "Small sculptures.",
+   "sort": 4,
+   "image": null
+  },
+  {
+   "slug": "men-new-arrivals",
+   "title": "New Arrivals",
+   "parent": "men",
+   "kind": "category",
+   "intro": "The latest pieces in the collection.",
+   "sort": 1,
+   "image": null
+  },
+  {
+   "slug": "men-bestsellers",
+   "title": "Bestsellers",
+   "parent": "men",
+   "kind": "category",
+   "intro": "The pieces chosen most often.",
+   "sort": 2,
+   "image": null
+  },
+  {
+   "slug": "men-shirts",
+   "title": "Shirts",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Crisp cotton, proper collars.",
+   "sort": 3,
+   "image": null
+  },
+  {
+   "slug": "men-t-shirts",
+   "title": "T-Shirts",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Plain, heavy, well shaped.",
+   "sort": 4,
+   "image": null
+  },
+  {
+   "slug": "men-polos",
+   "title": "Polos",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Knitted, not printed.",
+   "sort": 5,
+   "image": null
+  },
+  {
+   "slug": "men-trousers",
+   "title": "Trousers",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Pleats, creases and a good break.",
+   "sort": 6,
+   "image": null
+  },
+  {
+   "slug": "men-jeans",
+   "title": "Jeans",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Dark denim and a straight leg.",
+   "sort": 7,
+   "image": null
+  },
+  {
+   "slug": "men-shorts",
+   "title": "Shorts",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Cut like trousers.",
+   "sort": 8,
+   "image": null
+  },
+  {
+   "slug": "men-blazers",
+   "title": "Blazers",
+   "parent": "men",
+   "kind": "category",
+   "intro": "A natural shoulder and little else.",
+   "sort": 9,
+   "image": null
+  },
+  {
+   "slug": "men-suits",
+   "title": "Suits",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Two pieces that also work apart.",
+   "sort": 10,
+   "image": null
+  },
+  {
+   "slug": "men-jackets-coats",
+   "title": "Jackets & Coats",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Long lines for cold streets.",
+   "sort": 11,
+   "image": null
+  },
+  {
+   "slug": "men-knitwear",
+   "title": "Knitwear",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Everyday knits with some weight to them.",
+   "sort": 12,
+   "image": null
+  },
+  {
+   "slug": "men-accessories",
+   "title": "Accessories",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Bags, belts, wallets and shoes.",
+   "sort": 13,
+   "image": null
+  },
+  {
+   "slug": "men-tailoring",
+   "title": "Signature Tailoring",
+   "parent": "men",
+   "kind": "category",
+   "intro": "Coats, suits and trousers cut to be worn often.",
+   "sort": 14,
+   "image": null
+  },
+  {
+   "slug": "men-bags",
+   "title": "Bags",
+   "parent": "men-accessories",
+   "kind": "category",
+   "intro": "Room for the day’s work.",
+   "sort": 1,
+   "image": null
+  },
+  {
+   "slug": "men-belts",
+   "title": "Belts",
+   "parent": "men-accessories",
+   "kind": "category",
+   "intro": "One strap, one buckle.",
+   "sort": 2,
+   "image": null
+  },
+  {
+   "slug": "men-wallets",
+   "title": "Wallets",
+   "parent": "men-accessories",
+   "kind": "category",
+   "intro": "What you need and no more.",
+   "sort": 3,
+   "image": null
+  },
+  {
+   "slug": "men-shoes",
+   "title": "Shoes",
+   "parent": "men-accessories",
+   "kind": "category",
+   "intro": "Leather soles, low heels.",
+   "sort": 4,
+   "image": null
+  }
+ ],
+ "products": [
+  {
+   "slug": "bias-slip-dress",
+   "title": "Bias Slip Dress",
+   "price": 39000,
+   "summary": "Cut on the bias, so it follows the body and then lets go.",
+   "description": "<p>A long slip dress with a V neckline and fine straps. The satin skims the waist and opens from the hip to the hem.</p>",
+   "details": [
+    "V neckline, low back",
+    "Fine fixed straps",
+    "Falls to the ankle"
+   ],
+   "fit_note": "Close at the bust, easy from the hip. Between two sizes, take the larger.",
+   "care": "Dry clean, or hand wash cold with silk detergent. Iron on low from the inside.",
+   "attributes": {
+    "material": [
+     "Satin"
+    ],
+    "fit": [
+     "Fitted"
+    ],
+    "length": [
+     "Maxi"
+    ],
+    "occasion": [
+     "Evening",
+     "Wedding Guest"
+    ],
+    "garment-type": [
+     "Dresses"
+    ]
+   },
+   "categories": [
+    "women",
+    "new-arrivals",
+    "women-new-arrivals",
+    "women-bestsellers",
+    "women-dresses",
+    "women-occasionwear",
+    "women-eveningwear",
+    "women-signature",
+    "the-evening-collection",
+    "the-signature-collection"
+   ],
+   "primary": "women-dresses",
+   "sort": 0,
+   "variants": [
+    {
+     "colour": "Champagne",
+     "size": "XS",
+     "sku": "NV-001-CHA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "S",
+     "sku": "NV-001-CHA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "M",
+     "sku": "NV-001-CHA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "L",
+     "sku": "NV-001-CHA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "XL",
+     "sku": "NV-001-CHA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XS",
+     "sku": "NV-001-BLA-XS",
+     "stock": 0
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-001-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-001-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-001-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-001-BLA-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-bias-slip-dress-1.webp",
+     "colour": "Champagne",
+     "alt": "Bias Slip Dress, front view"
+    },
+    {
+     "file": "demo-bias-slip-dress-2.webp",
+     "colour": "Champagne",
+     "alt": "Bias Slip Dress, back view"
+    },
+    {
+     "file": "demo-bias-slip-dress-3.webp",
+     "colour": "Champagne",
+     "alt": "Bias Slip Dress, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-bias-slip-dress-c-black.webp",
+     "colour": "Black",
+     "alt": "Bias Slip Dress in Black"
+    }
+   ],
+   "look": [
+    "soft-leather-shoulder-bag",
+    "sculpted-cuff"
+   ]
+  },
+  {
+   "slug": "strapless-evening-gown",
+   "title": "Strapless Evening Gown",
+   "price": 89000,
+   "summary": "A draped bodice above, and a full skirt that takes up the room.",
+   "description": "<p>A strapless gown with six folds across the bodice and a skirt that widens into a short train.</p>",
+   "details": [
+    "Sweetheart neckline",
+    "Draped bodice",
+    "Short train"
+   ],
+   "fit_note": "Firm through the bodice. Choose by bust size.",
+   "care": "Dry clean, or hand wash cold with silk detergent. Iron on low from the inside.",
+   "attributes": {
+    "material": [
+     "Silk"
+    ],
+    "fit": [
+     "Structured"
+    ],
+    "length": [
+     "Floor-Length"
+    ],
+    "occasion": [
+     "Evening",
+     "Formal"
+    ],
+    "garment-type": [
+     "Dresses"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-bestsellers",
+    "women-dresses",
+    "women-occasionwear",
+    "women-eveningwear",
+    "women-signature",
+    "the-evening-collection",
+    "the-signature-collection"
+   ],
+   "primary": "women-dresses",
+   "sort": 1,
+   "variants": [
+    {
+     "colour": "Ivory",
+     "size": "XS",
+     "sku": "NV-002-IVO-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "S",
+     "sku": "NV-002-IVO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "M",
+     "sku": "NV-002-IVO-M",
+     "stock": 2
+    },
+    {
+     "colour": "Ivory",
+     "size": "L",
+     "sku": "NV-002-IVO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XL",
+     "sku": "NV-002-IVO-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XS",
+     "sku": "NV-002-BLA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-002-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-002-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-002-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-002-BLA-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-strapless-evening-gown-1.webp",
+     "colour": "Ivory",
+     "alt": "Strapless Evening Gown, front view"
+    },
+    {
+     "file": "demo-strapless-evening-gown-2.webp",
+     "colour": "Ivory",
+     "alt": "Strapless Evening Gown, back view"
+    },
+    {
+     "file": "demo-strapless-evening-gown-3.webp",
+     "colour": "Ivory",
+     "alt": "Strapless Evening Gown, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-strapless-evening-gown-c-black.webp",
+     "colour": "Black",
+     "alt": "Strapless Evening Gown in Black"
+    }
+   ],
+   "look": [
+    "leather-slipper-flats",
+    "soft-leather-shoulder-bag"
+   ]
+  },
+  {
+   "slug": "long-sleeve-column-dress",
+   "title": "Long-Sleeve Column Dress",
+   "price": 46000,
+   "summary": "One line, from the collarbone to the floor.",
+   "description": "<p>A column dress in crepe with a wide neckline and narrow sleeves. No seams at the waist, and nothing to fasten in front.</p>",
+   "details": [
+    "Boat neckline",
+    "Narrow long sleeves",
+    "Straight to the hem"
+   ],
+   "fit_note": "Follows the body without clinging. Take your usual size.",
+   "care": "Dry clean, or hand wash cold with silk detergent. Iron on low from the inside.",
+   "attributes": {
+    "material": [
+     "Crepe"
+    ],
+    "fit": [
+     "Fitted"
+    ],
+    "length": [
+     "Floor-Length"
+    ],
+    "occasion": [
+     "Evening",
+     "Formal"
+    ],
+    "garment-type": [
+     "Dresses"
+    ]
+   },
+   "categories": [
+    "women",
+    "new-arrivals",
+    "women-new-arrivals",
+    "women-bestsellers",
+    "women-dresses",
+    "women-occasionwear",
+    "women-eveningwear",
+    "the-evening-collection"
+   ],
+   "primary": "women-dresses",
+   "sort": 2,
+   "variants": [
+    {
+     "colour": "Black",
+     "size": "XS",
+     "sku": "NV-003-BLA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-003-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-003-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-003-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-003-BLA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "XS",
+     "sku": "NV-003-ESP-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "S",
+     "sku": "NV-003-ESP-S",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "M",
+     "sku": "NV-003-ESP-M",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "L",
+     "sku": "NV-003-ESP-L",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "XL",
+     "sku": "NV-003-ESP-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-long-sleeve-column-dress-1.webp",
+     "colour": "Black",
+     "alt": "Long-Sleeve Column Dress, front view"
+    },
+    {
+     "file": "demo-long-sleeve-column-dress-2.webp",
+     "colour": "Black",
+     "alt": "Long-Sleeve Column Dress, back view"
+    },
+    {
+     "file": "demo-long-sleeve-column-dress-3.webp",
+     "colour": "Black",
+     "alt": "Long-Sleeve Column Dress, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-long-sleeve-column-dress-c-espresso.webp",
+     "colour": "Espresso",
+     "alt": "Long-Sleeve Column Dress in Espresso"
+    }
+   ],
+   "look": [
+    "slim-leather-belt",
+    "leather-slipper-flats"
+   ]
+  },
+  {
+   "slug": "square-neck-midi-dress",
+   "title": "Square-Neck Midi Dress",
+   "price": 42000,
+   "summary": "A fitted bodice, a clean square neckline, a skirt with swing.",
+   "description": "<p>A midi dress with wide straps and a full skirt set into a narrow waist seam.</p>",
+   "details": [
+    "Square neckline front and back",
+    "Wide straps",
+    "Full skirt below the knee"
+   ],
+   "fit_note": "Fitted to the waist, full below. Choose by waist size.",
+   "care": "Dry clean, or hand wash cold with silk detergent. Iron on low from the inside.",
+   "attributes": {
+    "material": [
+     "Crepe"
+    ],
+    "fit": [
+     "A-Line"
+    ],
+    "length": [
+     "Midi"
+    ],
+    "occasion": [
+     "Wedding Guest",
+     "Everyday"
+    ],
+    "garment-type": [
+     "Dresses"
+    ]
+   },
+   "categories": [
+    "women",
+    "new-arrivals",
+    "women-new-arrivals",
+    "women-bestsellers",
+    "women-dresses",
+    "women-occasionwear"
+   ],
+   "primary": "women-dresses",
+   "sort": 3,
+   "variants": [
+    {
+     "colour": "Burgundy",
+     "size": "XS",
+     "sku": "NV-004-BUR-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Burgundy",
+     "size": "S",
+     "sku": "NV-004-BUR-S",
+     "stock": 5
+    },
+    {
+     "colour": "Burgundy",
+     "size": "M",
+     "sku": "NV-004-BUR-M",
+     "stock": 5
+    },
+    {
+     "colour": "Burgundy",
+     "size": "L",
+     "sku": "NV-004-BUR-L",
+     "stock": 5
+    },
+    {
+     "colour": "Burgundy",
+     "size": "XL",
+     "sku": "NV-004-BUR-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XS",
+     "sku": "NV-004-IVO-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "S",
+     "sku": "NV-004-IVO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "M",
+     "sku": "NV-004-IVO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "L",
+     "sku": "NV-004-IVO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XL",
+     "sku": "NV-004-IVO-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-square-neck-midi-dress-1.webp",
+     "colour": "Burgundy",
+     "alt": "Square-Neck Midi Dress, front view"
+    },
+    {
+     "file": "demo-square-neck-midi-dress-2.webp",
+     "colour": "Burgundy",
+     "alt": "Square-Neck Midi Dress, back view"
+    },
+    {
+     "file": "demo-square-neck-midi-dress-3.webp",
+     "colour": "Burgundy",
+     "alt": "Square-Neck Midi Dress, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-square-neck-midi-dress-c-ivory.webp",
+     "colour": "Ivory",
+     "alt": "Square-Neck Midi Dress in Ivory"
+    }
+   ],
+   "look": [
+    "sculpted-cuff",
+    "slim-leather-belt"
+   ]
+  },
+  {
+   "slug": "funnel-neck-top",
+   "title": "Funnel-Neck Top",
+   "price": 19000,
+   "summary": "A sleeveless top with a collar that stands on its own.",
+   "description": "<p>A sleeveless top with a soft funnel neck, cut straight so it sits well under a jacket.</p>",
+   "details": [
+    "Standing funnel neck",
+    "Sleeveless",
+    "Straight hem at the hip"
+   ],
+   "fit_note": "Straight and easy. Take your usual size.",
+   "care": "Dry clean, or hand wash cold with silk detergent. Iron on low from the inside.",
+   "attributes": {
+    "material": [
+     "Silk"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "occasion": [
+     "Everyday"
+    ],
+    "garment-type": [
+     "Tops"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-tops",
+    "the-essential-collection"
+   ],
+   "primary": "women-tops",
+   "sort": 4,
+   "variants": [
+    {
+     "colour": "Ivory",
+     "size": "XS",
+     "sku": "NV-005-IVO-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "S",
+     "sku": "NV-005-IVO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "M",
+     "sku": "NV-005-IVO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "L",
+     "sku": "NV-005-IVO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XL",
+     "sku": "NV-005-IVO-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "XS",
+     "sku": "NV-005-TAU-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "S",
+     "sku": "NV-005-TAU-S",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "M",
+     "sku": "NV-005-TAU-M",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "L",
+     "sku": "NV-005-TAU-L",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "XL",
+     "sku": "NV-005-TAU-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-funnel-neck-top-1.webp",
+     "colour": "Ivory",
+     "alt": "Funnel-Neck Top, front view"
+    },
+    {
+     "file": "demo-funnel-neck-top-2.webp",
+     "colour": "Ivory",
+     "alt": "Funnel-Neck Top, back view"
+    },
+    {
+     "file": "demo-funnel-neck-top-3.webp",
+     "colour": "Ivory",
+     "alt": "Funnel-Neck Top, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-funnel-neck-top-c-taupe.webp",
+     "colour": "Taupe",
+     "alt": "Funnel-Neck Top in Taupe"
+    }
+   ],
+   "look": [
+    "soft-leather-shoulder-bag",
+    "sculpted-cuff"
+   ]
+  },
+  {
+   "slug": "fluid-silk-shirt",
+   "title": "Fluid Silk Shirt",
+   "price": 28000,
+   "summary": "The white shirt, made softer.",
+   "description": "<p>A shirt with a pointed collar, a dropped shoulder and enough length to tuck or leave out.</p>",
+   "details": [
+    "Pointed collar",
+    "Covered placket edge, seven buttons",
+    "Slightly longer at the sides"
+   ],
+   "fit_note": "Generous. Take one size down for a closer fit.",
+   "care": "Dry clean, or hand wash cold with silk detergent. Iron on low from the inside.",
+   "attributes": {
+    "material": [
+     "Silk"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "occasion": [
+     "Everyday"
+    ],
+    "garment-type": [
+     "Shirts"
+    ]
+   },
+   "categories": [
+    "women",
+    "new-arrivals",
+    "women-new-arrivals",
+    "women-bestsellers",
+    "women-shirts",
+    "the-essential-collection"
+   ],
+   "primary": "women-shirts",
+   "sort": 5,
+   "variants": [
+    {
+     "colour": "Ivory",
+     "size": "XS",
+     "sku": "NV-006-IVO-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "S",
+     "sku": "NV-006-IVO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "M",
+     "sku": "NV-006-IVO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "L",
+     "sku": "NV-006-IVO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XL",
+     "sku": "NV-006-IVO-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "XS",
+     "sku": "NV-006-CHA-XS",
+     "stock": 0
+    },
+    {
+     "colour": "Champagne",
+     "size": "S",
+     "sku": "NV-006-CHA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "M",
+     "sku": "NV-006-CHA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "L",
+     "sku": "NV-006-CHA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "XL",
+     "sku": "NV-006-CHA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XS",
+     "sku": "NV-006-BLA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-006-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-006-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-006-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-006-BLA-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-fluid-silk-shirt-1.webp",
+     "colour": "Ivory",
+     "alt": "Fluid Silk Shirt, front view"
+    },
+    {
+     "file": "demo-fluid-silk-shirt-2.webp",
+     "colour": "Ivory",
+     "alt": "Fluid Silk Shirt, back view"
+    },
+    {
+     "file": "demo-fluid-silk-shirt-3.webp",
+     "colour": "Ivory",
+     "alt": "Fluid Silk Shirt, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-fluid-silk-shirt-c-champagne.webp",
+     "colour": "Champagne",
+     "alt": "Fluid Silk Shirt in Champagne"
+    },
+    {
+     "file": "demo-fluid-silk-shirt-c-black.webp",
+     "colour": "Black",
+     "alt": "Fluid Silk Shirt in Black"
+    }
+   ],
+   "look": [
+    "leather-slipper-flats",
+    "soft-leather-shoulder-bag"
+   ]
+  },
+  {
+   "slug": "wide-leg-trousers",
+   "title": "Wide-Leg Trousers",
+   "price": 32000,
+   "summary": "High at the waist, and wide from there to the floor.",
+   "description": "<p>High-waisted trousers with a pressed crease and a wide leg that covers the shoe.</p>",
+   "details": [
+    "High waist with belt loops",
+    "Pressed front crease",
+    "Two side pockets, two back pockets"
+   ],
+   "fit_note": "Fitted at the waist, wide below. Choose by waist size.",
+   "care": "Dry clean. Hang after wearing and brush gently.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "occasion": [
+     "Everyday"
+    ],
+    "garment-type": [
+     "Trousers"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-bestsellers",
+    "women-trousers",
+    "the-essential-collection",
+    "modern-tailoring"
+   ],
+   "primary": "women-trousers",
+   "sort": 6,
+   "variants": [
+    {
+     "colour": "Stone",
+     "size": "XS",
+     "sku": "NV-007-STO-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "S",
+     "sku": "NV-007-STO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "M",
+     "sku": "NV-007-STO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "L",
+     "sku": "NV-007-STO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "XL",
+     "sku": "NV-007-STO-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XS",
+     "sku": "NV-007-BLA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-007-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-007-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-007-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-007-BLA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XS",
+     "sku": "NV-007-IVO-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "S",
+     "sku": "NV-007-IVO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "M",
+     "sku": "NV-007-IVO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "L",
+     "sku": "NV-007-IVO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XL",
+     "sku": "NV-007-IVO-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-wide-leg-trousers-1.webp",
+     "colour": "Stone",
+     "alt": "Wide-Leg Trousers, front view"
+    },
+    {
+     "file": "demo-wide-leg-trousers-2.webp",
+     "colour": "Stone",
+     "alt": "Wide-Leg Trousers, back view"
+    },
+    {
+     "file": "demo-wide-leg-trousers-3.webp",
+     "colour": "Stone",
+     "alt": "Wide-Leg Trousers, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-wide-leg-trousers-c-black.webp",
+     "colour": "Black",
+     "alt": "Wide-Leg Trousers in Black"
+    },
+    {
+     "file": "demo-wide-leg-trousers-c-ivory.webp",
+     "colour": "Ivory",
+     "alt": "Wide-Leg Trousers in Ivory"
+    }
+   ],
+   "look": [
+    "slim-leather-belt",
+    "leather-slipper-flats"
+   ]
+  },
+  {
+   "slug": "full-satin-skirt",
+   "title": "Full Satin Skirt",
+   "price": 34000,
+   "summary": "A great deal of satin on a narrow waistband.",
+   "description": "<p>A full midi skirt whose folds fall from a flat, narrow waistband.</p>",
+   "details": [
+    "Narrow waistband",
+    "Falls to mid-calf",
+    "Hidden side zip"
+   ],
+   "fit_note": "Sits at the natural waist. Choose by waist size.",
+   "care": "Dry clean, or hand wash cold with silk detergent. Iron on low from the inside.",
+   "attributes": {
+    "material": [
+     "Satin"
+    ],
+    "fit": [
+     "Flowing"
+    ],
+    "occasion": [
+     "Evening",
+     "Wedding Guest"
+    ],
+    "garment-type": [
+     "Skirts"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-skirts",
+    "women-occasionwear",
+    "women-eveningwear",
+    "the-evening-collection"
+   ],
+   "primary": "women-skirts",
+   "sort": 7,
+   "variants": [
+    {
+     "colour": "Champagne",
+     "size": "XS",
+     "sku": "NV-008-CHA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "S",
+     "sku": "NV-008-CHA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "M",
+     "sku": "NV-008-CHA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "L",
+     "sku": "NV-008-CHA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "XL",
+     "sku": "NV-008-CHA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XS",
+     "sku": "NV-008-BLA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-008-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-008-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-008-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-008-BLA-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-full-satin-skirt-1.webp",
+     "colour": "Champagne",
+     "alt": "Full Satin Skirt, front view"
+    },
+    {
+     "file": "demo-full-satin-skirt-2.webp",
+     "colour": "Champagne",
+     "alt": "Full Satin Skirt, back view"
+    },
+    {
+     "file": "demo-full-satin-skirt-3.webp",
+     "colour": "Champagne",
+     "alt": "Full Satin Skirt, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-full-satin-skirt-c-black.webp",
+     "colour": "Black",
+     "alt": "Full Satin Skirt in Black"
+    }
+   ],
+   "look": [
+    "sculpted-cuff",
+    "slim-leather-belt"
+   ]
+  },
+  {
+   "slug": "double-breasted-blazer",
+   "title": "Double-Breasted Blazer",
+   "price": 54000,
+   "summary": "Broad lapels, four buttons, no apology.",
+   "description": "<p>A double-breasted blazer with a shaped waist and broad lapels. Long enough to wear as the only layer.</p>",
+   "details": [
+    "Broad notched lapels",
+    "Four buttons",
+    "Two flap pockets"
+   ],
+   "fit_note": "Room for a knit underneath. Take your usual size.",
+   "care": "Dry clean. Hang after wearing and brush gently.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Structured"
+    ],
+    "occasion": [
+     "Everyday",
+     "Formal"
+    ],
+    "garment-type": [
+     "Blazers"
+    ]
+   },
+   "categories": [
+    "women",
+    "new-arrivals",
+    "women-new-arrivals",
+    "women-bestsellers",
+    "women-blazers",
+    "women-signature",
+    "modern-tailoring",
+    "the-signature-collection"
+   ],
+   "primary": "women-blazers",
+   "sort": 8,
+   "variants": [
+    {
+     "colour": "Charcoal",
+     "size": "XS",
+     "sku": "NV-009-CHA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "S",
+     "sku": "NV-009-CHA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "M",
+     "sku": "NV-009-CHA-M",
+     "stock": 2
+    },
+    {
+     "colour": "Charcoal",
+     "size": "L",
+     "sku": "NV-009-CHA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "XL",
+     "sku": "NV-009-CHA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "XS",
+     "sku": "NV-009-STO-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "S",
+     "sku": "NV-009-STO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "M",
+     "sku": "NV-009-STO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "L",
+     "sku": "NV-009-STO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "XL",
+     "sku": "NV-009-STO-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-double-breasted-blazer-1.webp",
+     "colour": "Charcoal",
+     "alt": "Double-Breasted Blazer, front view"
+    },
+    {
+     "file": "demo-double-breasted-blazer-2.webp",
+     "colour": "Charcoal",
+     "alt": "Double-Breasted Blazer, back view"
+    },
+    {
+     "file": "demo-double-breasted-blazer-3.webp",
+     "colour": "Charcoal",
+     "alt": "Double-Breasted Blazer, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-double-breasted-blazer-c-stone.webp",
+     "colour": "Stone",
+     "alt": "Double-Breasted Blazer in Stone"
+    }
+   ],
+   "look": [
+    "soft-leather-shoulder-bag",
+    "sculpted-cuff"
+   ]
+  },
+  {
+   "slug": "belted-wrap-coat",
+   "title": "Belted Wrap Coat",
+   "price": 89000,
+   "summary": "Closes with a belt, and with some ceremony.",
+   "description": "<p>A long wrap coat with a wide collar and a tied belt. No buttons. It closes the way you tie it.</p>",
+   "details": [
+    "Wide collar",
+    "Tie belt",
+    "Two slanted pockets"
+   ],
+   "fit_note": "Cut to go over tailoring. Between two sizes, take the smaller.",
+   "care": "Dry clean. Hang after wearing and brush gently.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "occasion": [
+     "Everyday"
+    ],
+    "garment-type": [
+     "Jackets & Coats"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-bestsellers",
+    "women-jackets-coats",
+    "women-signature",
+    "the-essential-collection",
+    "the-signature-collection"
+   ],
+   "primary": "women-jackets-coats",
+   "sort": 9,
+   "variants": [
+    {
+     "colour": "Camel",
+     "size": "S",
+     "sku": "NV-010-CAM-S",
+     "stock": 5
+    },
+    {
+     "colour": "Camel",
+     "size": "M",
+     "sku": "NV-010-CAM-M",
+     "stock": 5
+    },
+    {
+     "colour": "Camel",
+     "size": "L",
+     "sku": "NV-010-CAM-L",
+     "stock": 5
+    },
+    {
+     "colour": "Camel",
+     "size": "XL",
+     "sku": "NV-010-CAM-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-010-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-010-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-010-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-010-BLA-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-belted-wrap-coat-1.webp",
+     "colour": "Camel",
+     "alt": "Belted Wrap Coat, front view"
+    },
+    {
+     "file": "demo-belted-wrap-coat-2.webp",
+     "colour": "Camel",
+     "alt": "Belted Wrap Coat, back view"
+    },
+    {
+     "file": "demo-belted-wrap-coat-3.webp",
+     "colour": "Camel",
+     "alt": "Belted Wrap Coat, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-belted-wrap-coat-c-black.webp",
+     "colour": "Black",
+     "alt": "Belted Wrap Coat in Black"
+    }
+   ],
+   "look": [
+    "leather-slipper-flats",
+    "soft-leather-shoulder-bag"
+   ]
+  },
+  {
+   "slug": "roll-neck-sweater",
+   "title": "Roll-Neck Sweater",
+   "price": 29000,
+   "summary": "Soft weight, deep collar.",
+   "description": "<p>A roll-neck sweater with ribbed cuffs and hem and a relaxed sleeve.</p>",
+   "details": [
+    "Folded roll neck",
+    "Ribbed cuffs and hem",
+    "Dropped shoulder"
+   ],
+   "fit_note": "Relaxed. Take your usual size.",
+   "care": "Hand wash cold. Dry flat. Store folded.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "occasion": [
+     "Everyday"
+    ],
+    "garment-type": [
+     "Knitwear"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-knitwear",
+    "the-essential-collection"
+   ],
+   "primary": "women-knitwear",
+   "sort": 10,
+   "variants": [
+    {
+     "colour": "Ivory",
+     "size": "S",
+     "sku": "NV-011-IVO-S",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "M",
+     "sku": "NV-011-IVO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "L",
+     "sku": "NV-011-IVO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XL",
+     "sku": "NV-011-IVO-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "S",
+     "sku": "NV-011-TAU-S",
+     "stock": 0
+    },
+    {
+     "colour": "Taupe",
+     "size": "M",
+     "sku": "NV-011-TAU-M",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "L",
+     "sku": "NV-011-TAU-L",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "XL",
+     "sku": "NV-011-TAU-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-roll-neck-sweater-1.webp",
+     "colour": "Ivory",
+     "alt": "Roll-Neck Sweater, front view"
+    },
+    {
+     "file": "demo-roll-neck-sweater-2.webp",
+     "colour": "Ivory",
+     "alt": "Roll-Neck Sweater, back view"
+    },
+    {
+     "file": "demo-roll-neck-sweater-3.webp",
+     "colour": "Ivory",
+     "alt": "Roll-Neck Sweater, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-roll-neck-sweater-c-taupe.webp",
+     "colour": "Taupe",
+     "alt": "Roll-Neck Sweater in Taupe"
+    }
+   ],
+   "look": [
+    "slim-leather-belt",
+    "leather-slipper-flats"
+   ]
+  },
+  {
+   "slug": "soft-leather-shoulder-bag",
+   "title": "Soft Leather Shoulder Bag",
+   "price": 62000,
+   "summary": "Holds the evening, and your phone, keys and a book.",
+   "description": "<p>A gathered shoulder bag in soft leather with a rounded handle on two metal rings.</p>",
+   "details": [
+    "Gathered top",
+    "Rounded handle",
+    "Metal rings"
+   ],
+   "fit_note": "",
+   "care": "Wipe with a soft dry cloth. Keep away from water and direct heat.",
+   "attributes": {
+    "material": [
+     "Leather"
+    ],
+    "garment-type": [
+     "Bags"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-bestsellers",
+    "women-bags",
+    "women-eveningwear",
+    "women-signature",
+    "the-evening-collection",
+    "the-signature-collection"
+   ],
+   "primary": "women-bags",
+   "sort": 11,
+   "variants": [
+    {
+     "colour": "Espresso",
+     "size": "",
+     "sku": "NV-012-ESP",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "",
+     "sku": "NV-012-IVO",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-soft-leather-shoulder-bag-1.webp",
+     "colour": "Espresso",
+     "alt": "Soft Leather Shoulder Bag, front view"
+    },
+    {
+     "file": "demo-soft-leather-shoulder-bag-2.webp",
+     "colour": "Espresso",
+     "alt": "Soft Leather Shoulder Bag, back view"
+    },
+    {
+     "file": "demo-soft-leather-shoulder-bag-3.webp",
+     "colour": "Espresso",
+     "alt": "Soft Leather Shoulder Bag, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-soft-leather-shoulder-bag-c-ivory.webp",
+     "colour": "Ivory",
+     "alt": "Soft Leather Shoulder Bag in Ivory"
+    }
+   ],
+   "look": [
+    "sculpted-cuff",
+    "square-neck-midi-dress"
+   ]
+  },
+  {
+   "slug": "leather-slipper-flats",
+   "title": "Leather Slipper Flats",
+   "price": 31000,
+   "summary": "Flat, quiet, and kind to the foot.",
+   "description": "<p>A low slipper shoe with a high vamp and a thin sole.</p>",
+   "details": [
+    "High vamp",
+    "Thin sole",
+    "Slip-on"
+   ],
+   "fit_note": "True to size.",
+   "care": "Wipe with a soft dry cloth. Keep away from water and direct heat.",
+   "attributes": {
+    "material": [
+     "Leather"
+    ],
+    "garment-type": [
+     "Shoes"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-shoes",
+    "the-essential-collection"
+   ],
+   "primary": "women-shoes",
+   "sort": 12,
+   "variants": [
+    {
+     "colour": "Black",
+     "size": "36",
+     "sku": "NV-013-BLA-36",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "37",
+     "sku": "NV-013-BLA-37",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "38",
+     "sku": "NV-013-BLA-38",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "39",
+     "sku": "NV-013-BLA-39",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "40",
+     "sku": "NV-013-BLA-40",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "41",
+     "sku": "NV-013-BLA-41",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "36",
+     "sku": "NV-013-CHA-36",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "37",
+     "sku": "NV-013-CHA-37",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "38",
+     "sku": "NV-013-CHA-38",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "39",
+     "sku": "NV-013-CHA-39",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "40",
+     "sku": "NV-013-CHA-40",
+     "stock": 5
+    },
+    {
+     "colour": "Champagne",
+     "size": "41",
+     "sku": "NV-013-CHA-41",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-leather-slipper-flats-1.webp",
+     "colour": "Black",
+     "alt": "Leather Slipper Flats, front view"
+    },
+    {
+     "file": "demo-leather-slipper-flats-2.webp",
+     "colour": "Black",
+     "alt": "Leather Slipper Flats, back view"
+    },
+    {
+     "file": "demo-leather-slipper-flats-3.webp",
+     "colour": "Black",
+     "alt": "Leather Slipper Flats, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-leather-slipper-flats-c-champagne.webp",
+     "colour": "Champagne",
+     "alt": "Leather Slipper Flats in Champagne"
+    }
+   ],
+   "look": [
+    "soft-leather-shoulder-bag",
+    "funnel-neck-top"
+   ]
+  },
+  {
+   "slug": "slim-leather-belt",
+   "title": "Slim Leather Belt",
+   "price": 12000,
+   "summary": "A thin line at the waist.",
+   "description": "<p>A slim belt with a small rounded buckle.</p>",
+   "details": [
+    "1.8 cm wide",
+    "Rounded metal buckle"
+   ],
+   "fit_note": "Choose by waist size in centimetres.",
+   "care": "Wipe with a soft dry cloth. Keep away from water and direct heat.",
+   "attributes": {
+    "material": [
+     "Leather"
+    ],
+    "garment-type": [
+     "Belts"
+    ]
+   },
+   "categories": [
+    "women",
+    "women-belts"
+   ],
+   "primary": "women-belts",
+   "sort": 13,
+   "variants": [
+    {
+     "colour": "Black",
+     "size": "75",
+     "sku": "NV-014-BLA-75",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "85",
+     "sku": "NV-014-BLA-85",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "95",
+     "sku": "NV-014-BLA-95",
+     "stock": 5
+    },
+    {
+     "colour": "Cognac",
+     "size": "75",
+     "sku": "NV-014-COG-75",
+     "stock": 5
+    },
+    {
+     "colour": "Cognac",
+     "size": "85",
+     "sku": "NV-014-COG-85",
+     "stock": 5
+    },
+    {
+     "colour": "Cognac",
+     "size": "95",
+     "sku": "NV-014-COG-95",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-slim-leather-belt-1.webp",
+     "colour": "Black",
+     "alt": "Slim Leather Belt, front view"
+    },
+    {
+     "file": "demo-slim-leather-belt-2.webp",
+     "colour": "Black",
+     "alt": "Slim Leather Belt, back view"
+    },
+    {
+     "file": "demo-slim-leather-belt-3.webp",
+     "colour": "Black",
+     "alt": "Slim Leather Belt, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-slim-leather-belt-c-cognac.webp",
+     "colour": "Cognac",
+     "alt": "Slim Leather Belt in Cognac"
+    }
+   ],
+   "look": [
+    "leather-slipper-flats",
+    "fluid-silk-shirt"
+   ]
+  },
+  {
+   "slug": "sculpted-cuff",
+   "title": "Sculpted Cuff",
+   "price": 18000,
+   "summary": "An uneven band that catches light differently each time.",
+   "description": "<p>An open cuff with a rippled surface. It slides on from the side of the wrist.</p>",
+   "details": [
+    "Open cuff",
+    "Rippled surface",
+    "One size"
+   ],
+   "fit_note": "",
+   "care": "Polish with a soft dry cloth. Remove before bathing.",
+   "attributes": {
+    "material": [
+     "Metal"
+    ],
+    "garment-type": [
+     "Jewellery"
+    ]
+   },
+   "categories": [
+    "women",
+    "new-arrivals",
+    "women-new-arrivals",
+    "women-jewellery",
+    "women-eveningwear",
+    "the-evening-collection"
+   ],
+   "primary": "women-jewellery",
+   "sort": 14,
+   "variants": [
+    {
+     "colour": "Gold",
+     "size": "",
+     "sku": "NV-015-GOL",
+     "stock": 5
+    },
+    {
+     "colour": "Silver",
+     "size": "",
+     "sku": "NV-015-SIL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-sculpted-cuff-1.webp",
+     "colour": "Gold",
+     "alt": "Sculpted Cuff, front view"
+    },
+    {
+     "file": "demo-sculpted-cuff-2.webp",
+     "colour": "Gold",
+     "alt": "Sculpted Cuff, back view"
+    },
+    {
+     "file": "demo-sculpted-cuff-3.webp",
+     "colour": "Gold",
+     "alt": "Sculpted Cuff, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-sculpted-cuff-c-silver.webp",
+     "colour": "Silver",
+     "alt": "Sculpted Cuff in Silver"
+    }
+   ],
+   "look": [
+    "slim-leather-belt",
+    "wide-leg-trousers"
+   ]
+  },
+  {
+   "slug": "long-overcoat",
+   "title": "Long Overcoat",
+   "price": 92000,
+   "summary": "Double-breasted, below the knee, and calm about it.",
+   "description": "<p>A long double-breasted overcoat with a broad collar and six buttons.</p>",
+   "details": [
+    "Broad notched lapels",
+    "Six buttons",
+    "Two flap pockets"
+   ],
+   "fit_note": "Cut to go over a jacket. Take your usual size.",
+   "care": "Dry clean. Hang after wearing and brush gently.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "garment-type": [
+     "Outerwear"
+    ]
+   },
+   "categories": [
+    "men",
+    "new-arrivals",
+    "men-new-arrivals",
+    "men-bestsellers",
+    "men-jackets-coats",
+    "men-tailoring",
+    "modern-tailoring",
+    "the-signature-collection"
+   ],
+   "primary": "men-jackets-coats",
+   "sort": 15,
+   "variants": [
+    {
+     "colour": "Charcoal",
+     "size": "XS",
+     "sku": "NV-016-CHA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "S",
+     "sku": "NV-016-CHA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "M",
+     "sku": "NV-016-CHA-M",
+     "stock": 2
+    },
+    {
+     "colour": "Charcoal",
+     "size": "L",
+     "sku": "NV-016-CHA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "XL",
+     "sku": "NV-016-CHA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Camel",
+     "size": "XS",
+     "sku": "NV-016-CAM-XS",
+     "stock": 0
+    },
+    {
+     "colour": "Camel",
+     "size": "S",
+     "sku": "NV-016-CAM-S",
+     "stock": 5
+    },
+    {
+     "colour": "Camel",
+     "size": "M",
+     "sku": "NV-016-CAM-M",
+     "stock": 5
+    },
+    {
+     "colour": "Camel",
+     "size": "L",
+     "sku": "NV-016-CAM-L",
+     "stock": 5
+    },
+    {
+     "colour": "Camel",
+     "size": "XL",
+     "sku": "NV-016-CAM-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-long-overcoat-1.webp",
+     "colour": "Charcoal",
+     "alt": "Long Overcoat, front view"
+    },
+    {
+     "file": "demo-long-overcoat-2.webp",
+     "colour": "Charcoal",
+     "alt": "Long Overcoat, back view"
+    },
+    {
+     "file": "demo-long-overcoat-3.webp",
+     "colour": "Charcoal",
+     "alt": "Long Overcoat, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-long-overcoat-c-camel.webp",
+     "colour": "Camel",
+     "alt": "Long Overcoat in Camel"
+    }
+   ],
+   "look": [
+    "leather-loafers",
+    "folded-card-wallet"
+   ]
+  },
+  {
+   "slug": "two-piece-suit",
+   "title": "Two-Piece Suit",
+   "price": 98000,
+   "summary": "A jacket and trousers that also work apart.",
+   "description": "<p>A single-breasted jacket and pleated trousers in the same wool.</p>",
+   "details": [
+    "Two-button jacket",
+    "Pleated trousers",
+    "Unfinished hem, ready for tailoring"
+   ],
+   "fit_note": "Regular through the chest. Choose by jacket size.",
+   "care": "Dry clean. Hang after wearing and brush gently.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Regular"
+    ],
+    "garment-type": [
+     "Tailoring"
+    ]
+   },
+   "categories": [
+    "men",
+    "new-arrivals",
+    "men-new-arrivals",
+    "men-bestsellers",
+    "men-suits",
+    "men-tailoring",
+    "modern-tailoring",
+    "the-signature-collection"
+   ],
+   "primary": "men-suits",
+   "sort": 16,
+   "variants": [
+    {
+     "colour": "Charcoal",
+     "size": "46",
+     "sku": "NV-017-CHA-46",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "48",
+     "sku": "NV-017-CHA-48",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "50",
+     "sku": "NV-017-CHA-50",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "52",
+     "sku": "NV-017-CHA-52",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "54",
+     "sku": "NV-017-CHA-54",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "46",
+     "sku": "NV-017-NAV-46",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "48",
+     "sku": "NV-017-NAV-48",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "50",
+     "sku": "NV-017-NAV-50",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "52",
+     "sku": "NV-017-NAV-52",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "54",
+     "sku": "NV-017-NAV-54",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-two-piece-suit-1.webp",
+     "colour": "Charcoal",
+     "alt": "Two-Piece Suit, front view"
+    },
+    {
+     "file": "demo-two-piece-suit-2.webp",
+     "colour": "Charcoal",
+     "alt": "Two-Piece Suit, back view"
+    },
+    {
+     "file": "demo-two-piece-suit-3.webp",
+     "colour": "Charcoal",
+     "alt": "Two-Piece Suit, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-two-piece-suit-c-navy.webp",
+     "colour": "Navy",
+     "alt": "Two-Piece Suit in Navy"
+    }
+   ],
+   "look": [
+    "soft-leather-tote",
+    "leather-loafers"
+   ]
+  },
+  {
+   "slug": "single-breasted-blazer",
+   "title": "Single-Breasted Blazer",
+   "price": 59000,
+   "summary": "Two buttons, natural shoulder.",
+   "description": "<p>A single-breasted blazer with a natural shoulder and flap pockets.</p>",
+   "details": [
+    "Two buttons",
+    "Chest pocket",
+    "Two flap pockets"
+   ],
+   "fit_note": "Regular. Take your usual jacket size.",
+   "care": "Dry clean. Hang after wearing and brush gently.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Regular"
+    ],
+    "garment-type": [
+     "Tailoring"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-bestsellers",
+    "men-blazers",
+    "men-tailoring",
+    "modern-tailoring"
+   ],
+   "primary": "men-blazers",
+   "sort": 17,
+   "variants": [
+    {
+     "colour": "Navy",
+     "size": "46",
+     "sku": "NV-018-NAV-46",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "48",
+     "sku": "NV-018-NAV-48",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "50",
+     "sku": "NV-018-NAV-50",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "52",
+     "sku": "NV-018-NAV-52",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "54",
+     "sku": "NV-018-NAV-54",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "46",
+     "sku": "NV-018-TAU-46",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "48",
+     "sku": "NV-018-TAU-48",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "50",
+     "sku": "NV-018-TAU-50",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "52",
+     "sku": "NV-018-TAU-52",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "54",
+     "sku": "NV-018-TAU-54",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-single-breasted-blazer-1.webp",
+     "colour": "Navy",
+     "alt": "Single-Breasted Blazer, front view"
+    },
+    {
+     "file": "demo-single-breasted-blazer-2.webp",
+     "colour": "Navy",
+     "alt": "Single-Breasted Blazer, back view"
+    },
+    {
+     "file": "demo-single-breasted-blazer-3.webp",
+     "colour": "Navy",
+     "alt": "Single-Breasted Blazer, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-single-breasted-blazer-c-taupe.webp",
+     "colour": "Taupe",
+     "alt": "Single-Breasted Blazer in Taupe"
+    }
+   ],
+   "look": [
+    "leather-belt",
+    "soft-leather-tote"
+   ]
+  },
+  {
+   "slug": "poplin-shirt",
+   "title": "Poplin Shirt",
+   "price": 18000,
+   "summary": "Crisp on Monday, better by Friday.",
+   "description": "<p>A poplin shirt with a medium collar, a chest pocket and a curved hem.</p>",
+   "details": [
+    "Medium spread collar",
+    "Chest pocket",
+    "Curved hem"
+   ],
+   "fit_note": "Regular. Take your usual size.",
+   "care": "Machine wash at 30°C with similar colours. Dry flat or on a line.",
+   "attributes": {
+    "material": [
+     "Cotton"
+    ],
+    "fit": [
+     "Regular"
+    ],
+    "garment-type": [
+     "Tops"
+    ]
+   },
+   "categories": [
+    "men",
+    "new-arrivals",
+    "men-new-arrivals",
+    "men-bestsellers",
+    "men-shirts",
+    "the-essential-collection"
+   ],
+   "primary": "men-shirts",
+   "sort": 18,
+   "variants": [
+    {
+     "colour": "White",
+     "size": "XS",
+     "sku": "NV-019-WHI-XS",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "S",
+     "sku": "NV-019-WHI-S",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "M",
+     "sku": "NV-019-WHI-M",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "L",
+     "sku": "NV-019-WHI-L",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "XL",
+     "sku": "NV-019-WHI-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Pale Blue",
+     "size": "XS",
+     "sku": "NV-019-PAL-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Pale Blue",
+     "size": "S",
+     "sku": "NV-019-PAL-S",
+     "stock": 5
+    },
+    {
+     "colour": "Pale Blue",
+     "size": "M",
+     "sku": "NV-019-PAL-M",
+     "stock": 5
+    },
+    {
+     "colour": "Pale Blue",
+     "size": "L",
+     "sku": "NV-019-PAL-L",
+     "stock": 5
+    },
+    {
+     "colour": "Pale Blue",
+     "size": "XL",
+     "sku": "NV-019-PAL-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-poplin-shirt-1.webp",
+     "colour": "White",
+     "alt": "Poplin Shirt, front view"
+    },
+    {
+     "file": "demo-poplin-shirt-2.webp",
+     "colour": "White",
+     "alt": "Poplin Shirt, back view"
+    },
+    {
+     "file": "demo-poplin-shirt-3.webp",
+     "colour": "White",
+     "alt": "Poplin Shirt, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-poplin-shirt-c-pale-blue.webp",
+     "colour": "Pale Blue",
+     "alt": "Poplin Shirt in Pale Blue"
+    }
+   ],
+   "look": [
+    "folded-card-wallet",
+    "leather-belt"
+   ]
+  },
+  {
+   "slug": "heavy-cotton-t-shirt",
+   "title": "Heavy Cotton T-Shirt",
+   "price": 9000,
+   "summary": "Enough weight to hold its own shape.",
+   "description": "<p>A heavy T-shirt with a high crew neck and a boxy body.</p>",
+   "details": [
+    "High ribbed neck",
+    "Boxy body",
+    "Sleeves to the elbow"
+   ],
+   "fit_note": "Boxy. Take one size down for a closer fit.",
+   "care": "Machine wash at 30°C with similar colours. Dry flat or on a line.",
+   "attributes": {
+    "material": [
+     "Cotton"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "garment-type": [
+     "Tops"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-bestsellers",
+    "men-t-shirts",
+    "the-essential-collection"
+   ],
+   "primary": "men-t-shirts",
+   "sort": 19,
+   "variants": [
+    {
+     "colour": "White",
+     "size": "XS",
+     "sku": "NV-020-WHI-XS",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "S",
+     "sku": "NV-020-WHI-S",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "M",
+     "sku": "NV-020-WHI-M",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "L",
+     "sku": "NV-020-WHI-L",
+     "stock": 5
+    },
+    {
+     "colour": "White",
+     "size": "XL",
+     "sku": "NV-020-WHI-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XS",
+     "sku": "NV-020-BLA-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "S",
+     "sku": "NV-020-BLA-S",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "M",
+     "sku": "NV-020-BLA-M",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "L",
+     "sku": "NV-020-BLA-L",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "XL",
+     "sku": "NV-020-BLA-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "XS",
+     "sku": "NV-020-TAU-XS",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "S",
+     "sku": "NV-020-TAU-S",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "M",
+     "sku": "NV-020-TAU-M",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "L",
+     "sku": "NV-020-TAU-L",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "XL",
+     "sku": "NV-020-TAU-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-heavy-cotton-t-shirt-1.webp",
+     "colour": "White",
+     "alt": "Heavy Cotton T-Shirt, front view"
+    },
+    {
+     "file": "demo-heavy-cotton-t-shirt-2.webp",
+     "colour": "White",
+     "alt": "Heavy Cotton T-Shirt, back view"
+    },
+    {
+     "file": "demo-heavy-cotton-t-shirt-3.webp",
+     "colour": "White",
+     "alt": "Heavy Cotton T-Shirt, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-heavy-cotton-t-shirt-c-black.webp",
+     "colour": "Black",
+     "alt": "Heavy Cotton T-Shirt in Black"
+    },
+    {
+     "file": "demo-heavy-cotton-t-shirt-c-taupe.webp",
+     "colour": "Taupe",
+     "alt": "Heavy Cotton T-Shirt in Taupe"
+    }
+   ],
+   "look": [
+    "leather-loafers",
+    "folded-card-wallet"
+   ]
+  },
+  {
+   "slug": "knitted-polo",
+   "title": "Knitted Polo",
+   "price": 21000,
+   "summary": "A polo that behaves like a fine knit.",
+   "description": "<p>A short-sleeved polo, knitted rather than cut, with a soft collar.</p>",
+   "details": [
+    "Soft knitted collar",
+    "Three buttons",
+    "Ribbed hem and cuffs"
+   ],
+   "fit_note": "Regular. Take your usual size.",
+   "care": "Hand wash cold. Dry flat. Store folded.",
+   "attributes": {
+    "material": [
+     "Cotton"
+    ],
+    "fit": [
+     "Regular"
+    ],
+    "garment-type": [
+     "Tops"
+    ]
+   },
+   "categories": [
+    "men",
+    "new-arrivals",
+    "men-new-arrivals",
+    "men-polos"
+   ],
+   "primary": "men-polos",
+   "sort": 20,
+   "variants": [
+    {
+     "colour": "Olive",
+     "size": "S",
+     "sku": "NV-021-OLI-S",
+     "stock": 5
+    },
+    {
+     "colour": "Olive",
+     "size": "M",
+     "sku": "NV-021-OLI-M",
+     "stock": 5
+    },
+    {
+     "colour": "Olive",
+     "size": "L",
+     "sku": "NV-021-OLI-L",
+     "stock": 5
+    },
+    {
+     "colour": "Olive",
+     "size": "XL",
+     "sku": "NV-021-OLI-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "S",
+     "sku": "NV-021-IVO-S",
+     "stock": 0
+    },
+    {
+     "colour": "Ivory",
+     "size": "M",
+     "sku": "NV-021-IVO-M",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "L",
+     "sku": "NV-021-IVO-L",
+     "stock": 5
+    },
+    {
+     "colour": "Ivory",
+     "size": "XL",
+     "sku": "NV-021-IVO-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-knitted-polo-1.webp",
+     "colour": "Olive",
+     "alt": "Knitted Polo, front view"
+    },
+    {
+     "file": "demo-knitted-polo-2.webp",
+     "colour": "Olive",
+     "alt": "Knitted Polo, back view"
+    },
+    {
+     "file": "demo-knitted-polo-3.webp",
+     "colour": "Olive",
+     "alt": "Knitted Polo, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-knitted-polo-c-ivory.webp",
+     "colour": "Ivory",
+     "alt": "Knitted Polo in Ivory"
+    }
+   ],
+   "look": [
+    "soft-leather-tote",
+    "leather-loafers"
+   ]
+  },
+  {
+   "slug": "crew-neck-sweater",
+   "title": "Crew-Neck Sweater",
+   "price": 26000,
+   "summary": "The one you reach for first.",
+   "description": "<p>A crew-neck sweater with a dropped shoulder and ribbed edges.</p>",
+   "details": [
+    "Ribbed crew neck",
+    "Dropped shoulder",
+    "Ribbed cuffs and hem"
+   ],
+   "fit_note": "Relaxed. Take your usual size.",
+   "care": "Hand wash cold. Dry flat. Store folded.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Relaxed"
+    ],
+    "garment-type": [
+     "Tops"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-bestsellers",
+    "men-knitwear",
+    "the-essential-collection"
+   ],
+   "primary": "men-knitwear",
+   "sort": 21,
+   "variants": [
+    {
+     "colour": "Taupe",
+     "size": "S",
+     "sku": "NV-022-TAU-S",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "M",
+     "sku": "NV-022-TAU-M",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "L",
+     "sku": "NV-022-TAU-L",
+     "stock": 5
+    },
+    {
+     "colour": "Taupe",
+     "size": "XL",
+     "sku": "NV-022-TAU-XL",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "S",
+     "sku": "NV-022-NAV-S",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "M",
+     "sku": "NV-022-NAV-M",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "L",
+     "sku": "NV-022-NAV-L",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "XL",
+     "sku": "NV-022-NAV-XL",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-crew-neck-sweater-1.webp",
+     "colour": "Taupe",
+     "alt": "Crew-Neck Sweater, front view"
+    },
+    {
+     "file": "demo-crew-neck-sweater-2.webp",
+     "colour": "Taupe",
+     "alt": "Crew-Neck Sweater, back view"
+    },
+    {
+     "file": "demo-crew-neck-sweater-3.webp",
+     "colour": "Taupe",
+     "alt": "Crew-Neck Sweater, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-crew-neck-sweater-c-navy.webp",
+     "colour": "Navy",
+     "alt": "Crew-Neck Sweater in Navy"
+    }
+   ],
+   "look": [
+    "leather-belt",
+    "soft-leather-tote"
+   ]
+  },
+  {
+   "slug": "pleated-wool-trousers",
+   "title": "Pleated Wool Trousers",
+   "price": 29000,
+   "summary": "Room at the top, narrow at the shoe.",
+   "description": "<p>Trousers with a higher waist, a pressed crease and a tapered leg.</p>",
+   "details": [
+    "Higher waist",
+    "Pressed crease",
+    "Tapered leg"
+   ],
+   "fit_note": "Choose by waist size in inches.",
+   "care": "Dry clean. Hang after wearing and brush gently.",
+   "attributes": {
+    "material": [
+     "Wool"
+    ],
+    "fit": [
+     "Regular"
+    ],
+    "garment-type": [
+     "Bottoms"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-bestsellers",
+    "men-trousers",
+    "men-tailoring",
+    "the-essential-collection",
+    "modern-tailoring"
+   ],
+   "primary": "men-trousers",
+   "sort": 22,
+   "variants": [
+    {
+     "colour": "Charcoal",
+     "size": "28",
+     "sku": "NV-023-CHA-28",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "30",
+     "sku": "NV-023-CHA-30",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "32",
+     "sku": "NV-023-CHA-32",
+     "stock": 2
+    },
+    {
+     "colour": "Charcoal",
+     "size": "34",
+     "sku": "NV-023-CHA-34",
+     "stock": 5
+    },
+    {
+     "colour": "Charcoal",
+     "size": "36",
+     "sku": "NV-023-CHA-36",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "28",
+     "sku": "NV-023-STO-28",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "30",
+     "sku": "NV-023-STO-30",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "32",
+     "sku": "NV-023-STO-32",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "34",
+     "sku": "NV-023-STO-34",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "36",
+     "sku": "NV-023-STO-36",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-pleated-wool-trousers-1.webp",
+     "colour": "Charcoal",
+     "alt": "Pleated Wool Trousers, front view"
+    },
+    {
+     "file": "demo-pleated-wool-trousers-2.webp",
+     "colour": "Charcoal",
+     "alt": "Pleated Wool Trousers, back view"
+    },
+    {
+     "file": "demo-pleated-wool-trousers-3.webp",
+     "colour": "Charcoal",
+     "alt": "Pleated Wool Trousers, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-pleated-wool-trousers-c-stone.webp",
+     "colour": "Stone",
+     "alt": "Pleated Wool Trousers in Stone"
+    }
+   ],
+   "look": [
+    "folded-card-wallet",
+    "leather-belt"
+   ]
+  },
+  {
+   "slug": "straight-leg-jeans",
+   "title": "Straight-Leg Jeans",
+   "price": 21000,
+   "summary": "Dark denim, straight down.",
+   "description": "<p>Five-pocket jeans with a straight leg and tan stitching.</p>",
+   "details": [
+    "Five pockets",
+    "Straight leg",
+    "Metal button"
+   ],
+   "fit_note": "Firm at first, softer with wear. Choose by waist size in inches.",
+   "care": "Wash rarely, inside out, at 30°C.",
+   "attributes": {
+    "material": [
+     "Denim"
+    ],
+    "fit": [
+     "Regular"
+    ],
+    "garment-type": [
+     "Bottoms"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-jeans",
+    "the-essential-collection"
+   ],
+   "primary": "men-jeans",
+   "sort": 23,
+   "variants": [
+    {
+     "colour": "Indigo",
+     "size": "28",
+     "sku": "NV-024-IND-28",
+     "stock": 5
+    },
+    {
+     "colour": "Indigo",
+     "size": "30",
+     "sku": "NV-024-IND-30",
+     "stock": 5
+    },
+    {
+     "colour": "Indigo",
+     "size": "32",
+     "sku": "NV-024-IND-32",
+     "stock": 5
+    },
+    {
+     "colour": "Indigo",
+     "size": "34",
+     "sku": "NV-024-IND-34",
+     "stock": 5
+    },
+    {
+     "colour": "Indigo",
+     "size": "36",
+     "sku": "NV-024-IND-36",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "28",
+     "sku": "NV-024-BLA-28",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "30",
+     "sku": "NV-024-BLA-30",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "32",
+     "sku": "NV-024-BLA-32",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "34",
+     "sku": "NV-024-BLA-34",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "36",
+     "sku": "NV-024-BLA-36",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-straight-leg-jeans-1.webp",
+     "colour": "Indigo",
+     "alt": "Straight-Leg Jeans, front view"
+    },
+    {
+     "file": "demo-straight-leg-jeans-2.webp",
+     "colour": "Indigo",
+     "alt": "Straight-Leg Jeans, back view"
+    },
+    {
+     "file": "demo-straight-leg-jeans-3.webp",
+     "colour": "Indigo",
+     "alt": "Straight-Leg Jeans, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-straight-leg-jeans-c-black.webp",
+     "colour": "Black",
+     "alt": "Straight-Leg Jeans in Black"
+    }
+   ],
+   "look": [
+    "leather-loafers",
+    "folded-card-wallet"
+   ]
+  },
+  {
+   "slug": "tailored-shorts",
+   "title": "Tailored Shorts",
+   "price": 17000,
+   "summary": "Trousers, interrupted above the knee.",
+   "description": "<p>Shorts made like trousers, with a proper waistband and side pockets.</p>",
+   "details": [
+    "Waistband with belt loops",
+    "Two side pockets, two back pockets",
+    "Ends above the knee"
+   ],
+   "fit_note": "Choose by waist size in inches.",
+   "care": "Machine wash at 30°C with similar colours. Dry flat or on a line.",
+   "attributes": {
+    "material": [
+     "Cotton"
+    ],
+    "fit": [
+     "Regular"
+    ],
+    "garment-type": [
+     "Bottoms"
+    ]
+   },
+   "categories": [
+    "men",
+    "new-arrivals",
+    "men-new-arrivals",
+    "men-shorts"
+   ],
+   "primary": "men-shorts",
+   "sort": 24,
+   "variants": [
+    {
+     "colour": "Stone",
+     "size": "28",
+     "sku": "NV-025-STO-28",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "30",
+     "sku": "NV-025-STO-30",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "32",
+     "sku": "NV-025-STO-32",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "34",
+     "sku": "NV-025-STO-34",
+     "stock": 5
+    },
+    {
+     "colour": "Stone",
+     "size": "36",
+     "sku": "NV-025-STO-36",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "28",
+     "sku": "NV-025-NAV-28",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "30",
+     "sku": "NV-025-NAV-30",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "32",
+     "sku": "NV-025-NAV-32",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "34",
+     "sku": "NV-025-NAV-34",
+     "stock": 5
+    },
+    {
+     "colour": "Navy",
+     "size": "36",
+     "sku": "NV-025-NAV-36",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-tailored-shorts-1.webp",
+     "colour": "Stone",
+     "alt": "Tailored Shorts, front view"
+    },
+    {
+     "file": "demo-tailored-shorts-2.webp",
+     "colour": "Stone",
+     "alt": "Tailored Shorts, back view"
+    },
+    {
+     "file": "demo-tailored-shorts-3.webp",
+     "colour": "Stone",
+     "alt": "Tailored Shorts, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-tailored-shorts-c-navy.webp",
+     "colour": "Navy",
+     "alt": "Tailored Shorts in Navy"
+    }
+   ],
+   "look": [
+    "soft-leather-tote",
+    "leather-loafers"
+   ]
+  },
+  {
+   "slug": "soft-leather-tote",
+   "title": "Soft Leather Tote",
+   "price": 69000,
+   "summary": "Carries a laptop. Looks like it carries less.",
+   "description": "<p>An open tote in soft leather with two rounded handles.</p>",
+   "details": [
+    "Open top",
+    "Two rounded handles",
+    "Fits a 14-inch laptop"
+   ],
+   "fit_note": "",
+   "care": "Wipe with a soft dry cloth. Keep away from water and direct heat.",
+   "attributes": {
+    "material": [
+     "Leather"
+    ],
+    "garment-type": [
+     "Accessories"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-bags",
+    "the-signature-collection"
+   ],
+   "primary": "men-bags",
+   "sort": 25,
+   "variants": [
+    {
+     "colour": "Black",
+     "size": "",
+     "sku": "NV-026-BLA",
+     "stock": 5
+    },
+    {
+     "colour": "Tobacco",
+     "size": "",
+     "sku": "NV-026-TOB",
+     "stock": 0
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-soft-leather-tote-1.webp",
+     "colour": "Black",
+     "alt": "Soft Leather Tote, front view"
+    },
+    {
+     "file": "demo-soft-leather-tote-2.webp",
+     "colour": "Black",
+     "alt": "Soft Leather Tote, back view"
+    },
+    {
+     "file": "demo-soft-leather-tote-3.webp",
+     "colour": "Black",
+     "alt": "Soft Leather Tote, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-soft-leather-tote-c-tobacco.webp",
+     "colour": "Tobacco",
+     "alt": "Soft Leather Tote in Tobacco"
+    }
+   ],
+   "look": [
+    "folded-card-wallet",
+    "straight-leg-jeans"
+   ]
+  },
+  {
+   "slug": "leather-belt",
+   "title": "Leather Belt",
+   "price": 14000,
+   "summary": "One strap, one buckle.",
+   "description": "<p>A leather belt with a plain squared buckle.</p>",
+   "details": [
+    "3.2 cm wide",
+    "Squared metal buckle"
+   ],
+   "fit_note": "Choose by waist size in centimetres.",
+   "care": "Wipe with a soft dry cloth. Keep away from water and direct heat.",
+   "attributes": {
+    "material": [
+     "Leather"
+    ],
+    "garment-type": [
+     "Accessories"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-belts",
+    "the-essential-collection"
+   ],
+   "primary": "men-belts",
+   "sort": 26,
+   "variants": [
+    {
+     "colour": "Espresso",
+     "size": "85",
+     "sku": "NV-027-ESP-85",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "95",
+     "sku": "NV-027-ESP-95",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "105",
+     "sku": "NV-027-ESP-105",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "85",
+     "sku": "NV-027-BLA-85",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "95",
+     "sku": "NV-027-BLA-95",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "105",
+     "sku": "NV-027-BLA-105",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-leather-belt-1.webp",
+     "colour": "Espresso",
+     "alt": "Leather Belt, front view"
+    },
+    {
+     "file": "demo-leather-belt-2.webp",
+     "colour": "Espresso",
+     "alt": "Leather Belt, back view"
+    },
+    {
+     "file": "demo-leather-belt-3.webp",
+     "colour": "Espresso",
+     "alt": "Leather Belt, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-leather-belt-c-black.webp",
+     "colour": "Black",
+     "alt": "Leather Belt in Black"
+    }
+   ],
+   "look": [
+    "leather-loafers",
+    "tailored-shorts"
+   ]
+  },
+  {
+   "slug": "folded-card-wallet",
+   "title": "Folded Card Wallet",
+   "price": 13000,
+   "summary": "Six cards and a few notes.",
+   "description": "<p>A folded wallet with three card slots on each side.</p>",
+   "details": [
+    "Six card slots",
+    "Folds flat",
+    "Contrast stitching"
+   ],
+   "fit_note": "",
+   "care": "Wipe with a soft dry cloth. Keep away from water and direct heat.",
+   "attributes": {
+    "material": [
+     "Leather"
+    ],
+    "garment-type": [
+     "Accessories"
+    ]
+   },
+   "categories": [
+    "men",
+    "men-wallets"
+   ],
+   "primary": "men-wallets",
+   "sort": 27,
+   "variants": [
+    {
+     "colour": "Cognac",
+     "size": "",
+     "sku": "NV-028-COG",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "",
+     "sku": "NV-028-BLA",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-folded-card-wallet-1.webp",
+     "colour": "Cognac",
+     "alt": "Folded Card Wallet, front view"
+    },
+    {
+     "file": "demo-folded-card-wallet-2.webp",
+     "colour": "Cognac",
+     "alt": "Folded Card Wallet, back view"
+    },
+    {
+     "file": "demo-folded-card-wallet-3.webp",
+     "colour": "Cognac",
+     "alt": "Folded Card Wallet, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-folded-card-wallet-c-black.webp",
+     "colour": "Black",
+     "alt": "Folded Card Wallet in Black"
+    }
+   ],
+   "look": [
+    "soft-leather-tote",
+    "long-overcoat"
+   ]
+  },
+  {
+   "slug": "leather-loafers",
+   "title": "Leather Loafers",
+   "price": 42000,
+   "summary": "A strap across the top, and a low heel.",
+   "description": "<p>Loafers with a plain strap, a stitched apron and a stacked heel.</p>",
+   "details": [
+    "Plain strap",
+    "Stitched apron",
+    "Low stacked heel"
+   ],
+   "fit_note": "True to size. Half sizes, go up.",
+   "care": "Wipe with a soft dry cloth. Keep away from water and direct heat.",
+   "attributes": {
+    "material": [
+     "Leather"
+    ],
+    "garment-type": [
+     "Accessories"
+    ]
+   },
+   "categories": [
+    "men",
+    "new-arrivals",
+    "men-new-arrivals",
+    "men-shoes",
+    "men-tailoring",
+    "modern-tailoring"
+   ],
+   "primary": "men-shoes",
+   "sort": 28,
+   "variants": [
+    {
+     "colour": "Espresso",
+     "size": "40",
+     "sku": "NV-029-ESP-40",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "41",
+     "sku": "NV-029-ESP-41",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "42",
+     "sku": "NV-029-ESP-42",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "43",
+     "sku": "NV-029-ESP-43",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "44",
+     "sku": "NV-029-ESP-44",
+     "stock": 5
+    },
+    {
+     "colour": "Espresso",
+     "size": "45",
+     "sku": "NV-029-ESP-45",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "40",
+     "sku": "NV-029-BLA-40",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "41",
+     "sku": "NV-029-BLA-41",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "42",
+     "sku": "NV-029-BLA-42",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "43",
+     "sku": "NV-029-BLA-43",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "44",
+     "sku": "NV-029-BLA-44",
+     "stock": 5
+    },
+    {
+     "colour": "Black",
+     "size": "45",
+     "sku": "NV-029-BLA-45",
+     "stock": 5
+    }
+   ],
+   "images": [
+    {
+     "file": "demo-leather-loafers-1.webp",
+     "colour": "Espresso",
+     "alt": "Leather Loafers, front view"
+    },
+    {
+     "file": "demo-leather-loafers-2.webp",
+     "colour": "Espresso",
+     "alt": "Leather Loafers, back view"
+    },
+    {
+     "file": "demo-leather-loafers-3.webp",
+     "colour": "Espresso",
+     "alt": "Leather Loafers, close-up of the fabric and construction"
+    },
+    {
+     "file": "demo-leather-loafers-c-black.webp",
+     "colour": "Black",
+     "alt": "Leather Loafers in Black"
+    }
+   ],
+   "look": [
+    "leather-belt",
+    "two-piece-suit"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "home-0",
+     "type": "hero",
+     "settings": {
+      "overlay": true,
+      "height": "full",
+      "tone": "dark",
+      "cta2": "Discover Men",
+      "link2": "/men",
+      "heading": "Beyond the Ordinary.",
+      "text": "A considered expression of modern elegance.",
+      "cta1": "Discover Women",
+      "link1": "/women",
+      "image": {
+       "$image": "demo-hero.webp"
+      },
+      "image_mobile": {
+       "$image": "demo-hero-m.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "home-1",
+     "type": "split-panels",
+     "settings": {},
+     "items": [
+      {
+       "title": "Women",
+       "cta": "Discover the Collection →",
+       "link": "/women",
+       "tone": "dark",
+       "image": {
+        "$image": "demo-women.webp"
+       }
+      },
+      {
+       "title": "Men",
+       "cta": "Discover the Collection →",
+       "link": "/men",
+       "tone": "light",
+       "image": {
+        "$image": "demo-men.webp"
+       }
+      }
+     ]
+    },
+    {
+     "id": "home-2",
+     "type": "product-rail",
+     "settings": {
+      "collection": "new-arrivals",
+      "heading": "New Arrivals",
+      "cta": "View all",
+      "limit": 8,
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "home-3",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": false,
+      "tone": "s--beige",
+      "cta": "Read our philosophy",
+      "link": "/our-philosophy",
+      "heading": "Designed with Intention. Made to Endure.",
+      "text": "<p>We begin with how a garment will be worn, then remove what it does not need. Line, proportion and fabric do the speaking.</p><p>Every piece answers two questions before it joins the collection. What can we take away? And will it still be good in ten years?</p>",
+      "image": {
+       "$image": "demo-philosophy.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "home-4",
+     "type": "collection-stories",
+     "settings": {
+      "heading": "Collections",
+      "cta": "See all collections",
+      "link": "/collections",
+      "tone": ""
+     },
+     "items": [
+      {
+       "collection": "the-essential-collection",
+       "title": "The Essential Collection",
+       "text": "The shirt, the trouser, the knit. Pieces that start a wardrobe and stay in it.",
+       "image": {
+        "$image": "demo-essential.webp"
+       }
+      },
+      {
+       "collection": "modern-tailoring",
+       "title": "Modern Tailoring",
+       "text": "Structure with room to move, in wool for every season.",
+       "image": {
+        "$image": "demo-tailoring.webp"
+       }
+      },
+      {
+       "collection": "the-evening-collection",
+       "title": "The Evening Collection",
+       "text": "Satin, silk and crepe, cut close and left to fall.",
+       "image": {
+        "$image": "demo-evening.webp"
+       }
+      },
+      {
+       "collection": "the-signature-collection",
+       "title": "The Signature Collection",
+       "text": "The coat, the gown and the bag we return to each season.",
+       "image": {
+        "$image": "demo-signature.webp"
+       }
+      }
+     ]
+    },
+    {
+     "id": "home-5",
+     "type": "signature-pieces",
+     "settings": {
+      "collection": "the-signature-collection",
+      "heading": "Signature Pieces",
+      "cta": "View all",
+      "limit": 3,
+      "tone": "s--white"
+     },
+     "items": []
+    },
+    {
+     "id": "home-6",
+     "type": "bespoke-feature",
+     "settings": {
+      "heading": "Made for You. Created to Be Yours.",
+      "text": "Discover the art of bespoke dressing. Create a dress that reflects your individual style, preferences, and vision.",
+      "cta": "Explore bespoke dressing",
+      "link": "/bespoke",
+      "tone": "s--beige",
+      "image1": {
+       "$image": "demo-atelier-1.webp"
+      },
+      "image2": {
+       "$image": "demo-atelier-2.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "home-7",
+     "type": "journal-feature",
+     "settings": {
+      "heading": "The Journal",
+      "cta": "Read the journal",
+      "limit": 5
+     },
+     "items": []
+    },
+    {
+     "id": "home-8",
+     "type": "newsletter",
+     "settings": {
+      "heading": "Letters from the House.",
+      "text": "Discover new collections, stories, and selected releases.",
+      "note": "You can unsubscribe from any letter. See our <a href=\"/privacy-policy/\">Privacy Policy</a>.",
+      "tone": ""
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "women",
+   "title": "Women",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "women-0",
+     "type": "hero",
+     "settings": {
+      "overlay": true,
+      "height": "full",
+      "tone": "dark",
+      "cta2": "Bespoke dresses",
+      "link2": "/bespoke",
+      "heading": "Women",
+      "text": "Elegance that begins with the line and ends with the wearer.",
+      "cta1": "New arrivals",
+      "link1": "/collections/women-new-arrivals",
+      "image": {
+       "$image": "demo-women-hero.webp"
+      },
+      "image_mobile": {
+       "$image": "demo-women-hero-m.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "women-1",
+     "type": "intro-text",
+     "settings": {
+      "text": "Dresses that fall in one long line, tailoring with ease built in, and knitwear close enough to live in. Made to be put on without thinking, and noticed all the same.",
+      "cta": "All women’s collections",
+      "link": "/collections/women",
+      "space": "s",
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "women-2",
+     "type": "product-rail",
+     "settings": {
+      "collection": "women-new-arrivals",
+      "heading": "New Arrivals",
+      "cta": "View all",
+      "limit": 8,
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "women-3",
+     "type": "category-index",
+     "settings": {
+      "heading": "Shop by category",
+      "tone": "s--beige"
+     },
+     "items": [
+      {
+       "collection": "women-dresses",
+       "title": "Dresses"
+      },
+      {
+       "collection": "women-tops",
+       "title": "Tops"
+      },
+      {
+       "collection": "women-shirts",
+       "title": "Shirts"
+      },
+      {
+       "collection": "women-trousers",
+       "title": "Trousers"
+      },
+      {
+       "collection": "women-skirts",
+       "title": "Skirts"
+      },
+      {
+       "collection": "women-blazers",
+       "title": "Blazers"
+      },
+      {
+       "collection": "women-jackets-coats",
+       "title": "Jackets & Coats"
+      },
+      {
+       "collection": "women-knitwear",
+       "title": "Knitwear"
+      },
+      {
+       "collection": "women-occasionwear",
+       "title": "Occasionwear"
+      },
+      {
+       "collection": "women-eveningwear",
+       "title": "Eveningwear"
+      },
+      {
+       "collection": "women-bags",
+       "title": "Bags"
+      },
+      {
+       "collection": "women-shoes",
+       "title": "Shoes"
+      },
+      {
+       "collection": "women-accessories",
+       "title": "Accessories"
+      }
+     ]
+    },
+    {
+     "id": "women-4",
+     "type": "product-rail",
+     "settings": {
+      "collection": "women-bestsellers",
+      "heading": "Bestsellers",
+      "cta": "View all",
+      "limit": 8,
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "women-5",
+     "type": "signature-pieces",
+     "settings": {
+      "collection": "women-signature",
+      "heading": "Signature Collection",
+      "cta": "View all",
+      "limit": 3,
+      "tone": "s--white"
+     },
+     "items": []
+    },
+    {
+     "id": "women-6",
+     "type": "bespoke-feature",
+     "settings": {
+      "heading": "Made for You. Created to Be Yours.",
+      "text": "Discover the art of bespoke dressing. Create a dress that reflects your individual style, preferences, and vision.",
+      "cta": "Explore bespoke dressing",
+      "link": "/bespoke",
+      "tone": "s--beige",
+      "image1": {
+       "$image": "demo-atelier-1.webp"
+      },
+      "image2": {
+       "$image": "demo-atelier-2.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "women-7",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": true,
+      "tone": "",
+      "cta": "Read the story",
+      "link": "/journal/styling-and-fashion-inspiration",
+      "heading": "One coat, worn three ways",
+      "text": "<p>Belted over evening satin. Open over a white shirt. Closed, with nothing else to add.</p>",
+      "image": {
+       "$image": "demo-signature.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "women-8",
+     "type": "recently-viewed",
+     "settings": {
+      "heading": "Recently viewed",
+      "limit": 4
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "men",
+   "title": "Men",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "men-0",
+     "type": "hero",
+     "settings": {
+      "overlay": true,
+      "height": "full",
+      "tone": "light",
+      "cta2": "Modern tailoring",
+      "link2": "/collections/modern-tailoring",
+      "heading": "Men",
+      "text": "Clothes with conviction, and nothing to prove.",
+      "cta1": "New arrivals",
+      "link1": "/collections/men-new-arrivals",
+      "image": {
+       "$image": "demo-men-hero.webp"
+      },
+      "image_mobile": {
+       "$image": "demo-men-hero-m.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "men-1",
+     "type": "intro-text",
+     "settings": {
+      "text": "Shoulders that hold their shape, trousers with a proper break, and plain things made well. A wardrobe that works on Monday and still works on Saturday.",
+      "cta": "All men’s collections",
+      "link": "/collections/men",
+      "space": "s",
+      "tone": "s--ink"
+     },
+     "items": []
+    },
+    {
+     "id": "men-2",
+     "type": "product-rail",
+     "settings": {
+      "collection": "men-new-arrivals",
+      "heading": "New Arrivals",
+      "cta": "View all",
+      "limit": 8,
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "men-3",
+     "type": "category-index",
+     "settings": {
+      "heading": "Shop by category",
+      "tone": "s--ink"
+     },
+     "items": [
+      {
+       "collection": "men-shirts",
+       "title": "Shirts"
+      },
+      {
+       "collection": "men-t-shirts",
+       "title": "T-Shirts"
+      },
+      {
+       "collection": "men-polos",
+       "title": "Polos"
+      },
+      {
+       "collection": "men-trousers",
+       "title": "Trousers"
+      },
+      {
+       "collection": "men-jeans",
+       "title": "Jeans"
+      },
+      {
+       "collection": "men-shorts",
+       "title": "Shorts"
+      },
+      {
+       "collection": "men-blazers",
+       "title": "Blazers"
+      },
+      {
+       "collection": "men-suits",
+       "title": "Suits"
+      },
+      {
+       "collection": "men-jackets-coats",
+       "title": "Jackets & Coats"
+      },
+      {
+       "collection": "men-knitwear",
+       "title": "Knitwear"
+      },
+      {
+       "collection": "men-bags",
+       "title": "Bags"
+      },
+      {
+       "collection": "men-belts",
+       "title": "Belts"
+      },
+      {
+       "collection": "men-wallets",
+       "title": "Wallets"
+      },
+      {
+       "collection": "men-shoes",
+       "title": "Shoes"
+      },
+      {
+       "collection": "men-accessories",
+       "title": "Accessories"
+      }
+     ]
+    },
+    {
+     "id": "men-4",
+     "type": "product-rail",
+     "settings": {
+      "collection": "men-bestsellers",
+      "heading": "Bestsellers",
+      "cta": "View all",
+      "limit": 8,
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "men-5",
+     "type": "signature-pieces",
+     "settings": {
+      "collection": "men-tailoring",
+      "heading": "Signature Tailoring",
+      "cta": "View all",
+      "limit": 3,
+      "tone": "s--beige"
+     },
+     "items": []
+    },
+    {
+     "id": "men-6",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": false,
+      "tone": "s--ink",
+      "cta": "Discover the collection",
+      "link": "/collections/the-essential-collection",
+      "heading": "The Essential Collection",
+      "text": "<p>A white shirt, a heavy T-shirt, grey trousers, dark denim. Four pieces, and most mornings are solved.</p>",
+      "image": {
+       "$image": "demo-men-essential.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "men-7",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": true,
+      "tone": "",
+      "cta": "Read the story",
+      "link": "/journal/timeless-wardrobe-essentials",
+      "heading": "The suit, taken apart",
+      "text": "<p>Wear the jacket with denim and the trousers with a knit. How to get three outfits from one suit.</p>",
+      "image": {
+       "$image": "demo-tailoring.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "men-8",
+     "type": "recently-viewed",
+     "settings": {
+      "heading": "Recently viewed",
+      "limit": 4
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "collections",
+   "title": "Collections",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "collections-0",
+     "type": "intro-text",
+     "settings": {
+      "heading": "Collections",
+      "text": "Four ways into the house. Each collection brings women’s and men’s pieces together around one idea.",
+      "space": "s--tight",
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "collections-1",
+     "type": "collection-stories",
+     "settings": {
+      "heading": "",
+      "cta": "",
+      "link": "",
+      "tone": ""
+     },
+     "items": [
+      {
+       "collection": "the-essential-collection",
+       "title": "The Essential Collection",
+       "text": "The shirt, the trouser, the knit. Pieces that start a wardrobe and stay in it.",
+       "image": {
+        "$image": "demo-essential.webp"
+       }
+      },
+      {
+       "collection": "modern-tailoring",
+       "title": "Modern Tailoring",
+       "text": "Structure with room to move, in wool for every season.",
+       "image": {
+        "$image": "demo-tailoring.webp"
+       }
+      },
+      {
+       "collection": "the-evening-collection",
+       "title": "The Evening Collection",
+       "text": "Satin, silk and crepe, cut close and left to fall.",
+       "image": {
+        "$image": "demo-evening.webp"
+       }
+      },
+      {
+       "collection": "the-signature-collection",
+       "title": "The Signature Collection",
+       "text": "The coat, the gown and the bag we return to each season.",
+       "image": {
+        "$image": "demo-signature.webp"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bespoke",
+   "title": "Bespoke Dresses",
+   "template": "sections",
+   "body": "",
+   "seo_description": "A private design service for dresses made to your style, measurements and occasion.",
+   "sections": [
+    {
+     "id": "bespoke-0",
+     "type": "hero",
+     "settings": {
+      "overlay": true,
+      "height": "mid",
+      "tone": "dark",
+      "cta2": "",
+      "link2": "",
+      "heading": "Your Vision. Our Craft.",
+      "text": "Every woman has her own expression of elegance. Through our bespoke service, create a dress shaped around your personal style, preferred silhouette, fabrics, colours, and occasion.",
+      "cta1": "Begin your request",
+      "link1": "/bespoke-request",
+      "image": {
+       "$image": "demo-bespoke-hero.webp"
+      },
+      "image_mobile": {
+       "$image": "demo-bespoke-hero-m.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "bespoke-1",
+     "type": "image-mosaic",
+     "settings": {
+      "heading": "",
+      "space": "s"
+     },
+     "items": [
+      {
+       "image": {
+        "$image": "demo-atelier-3.webp"
+       }
+      },
+      {
+       "image": {
+        "$image": "demo-atelier-4.webp"
+       }
+      },
+      {
+       "image": {
+        "$image": "demo-atelier-5.webp"
+       }
+      },
+      {
+       "image": {
+        "$image": "demo-atelier-2.webp"
+       }
+      },
+      {
+       "image": {
+        "$image": "demo-atelier-6.webp"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bespoke-2",
+     "type": "bespoke-process",
+     "settings": {
+      "heading": "The Art of Creating Something Yours",
+      "note": "We confirm a delivery date only after our production team has reviewed your design.",
+      "cta": "Begin your request",
+      "link": "/bespoke-request",
+      "tone": ""
+     },
+     "items": [
+      {
+       "title": "Share Your Vision",
+       "text": "Tell us the occasion and what you picture. A few words are enough to begin."
+      },
+      {
+       "title": "Choose Your Design Preferences",
+       "text": "Style, length, neckline, fabric, colour. Pick what you know and leave the rest open."
+      },
+      {
+       "title": "Discuss the Details With Our Team",
+       "text": "We contact you by email or phone, ask questions, and suggest what will work."
+      },
+      {
+       "title": "Receive Your Personalized Proposal",
+       "text": "You receive a design, a fabric selection, a price and a proposed date."
+      },
+      {
+       "title": "Approve the Design",
+       "text": "Change what you like. Payment is requested only once you approve."
+      },
+      {
+       "title": "Your Dress Is Created",
+       "text": "We cut, fit and finish it to your measurements."
+      },
+      {
+       "title": "Receive Your Bespoke Piece",
+       "text": "Collected or delivered, ready for its first evening."
+      }
+     ]
+    },
+    {
+     "id": "bespoke-3",
+     "type": "bespoke-terms",
+     "settings": {
+      "heading": "Before you commit",
+      "tone": "s--white"
+     },
+     "items": [
+      {
+       "title": "Price and payment",
+       "text": "<p>Your quotation states the full price, the deposit and when each payment is due. You pay through a secure link. Work starts after your approval and the first payment.</p>"
+      },
+      {
+       "title": "Changes and alterations",
+       "text": "<p>State how many design changes and fittings are included, and what later alterations cost.</p>"
+      },
+      {
+       "title": "Cancellation",
+       "text": "<p>State until when a customer can cancel and which part of the deposit is returned.</p>"
+      },
+      {
+       "title": "Returns",
+       "text": "<p>A dress made to one person’s measurements is usually not returnable. Confirm your policy, and the law in the countries you sell to, before launch.</p>"
+      },
+      {
+       "title": "Your privacy",
+       "text": "<p>Your measurements and images are seen only by the people working on your dress. Say here how long you keep them.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bespoke-request",
+   "title": "Begin your bespoke request",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "bespoke-request-0",
+     "type": "bespoke-form",
+     "settings": {
+      "received": "/bespoke-received"
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "bespoke-received",
+   "title": "Your request has been received",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "bespoke-received-0",
+     "type": "bespoke-received",
+     "settings": {},
+     "items": []
+    },
+    {
+     "id": "bespoke-received-1",
+     "type": "product-rail",
+     "settings": {
+      "collection": "the-evening-collection",
+      "heading": "The Evening Collection",
+      "cta": "View all",
+      "limit": 4,
+      "tone": ""
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "our-story",
+   "title": "Our Story",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "our-story-0",
+     "type": "hero",
+     "settings": {
+      "overlay": true,
+      "height": "mid",
+      "tone": "dark",
+      "cta2": "",
+      "link2": "",
+      "heading": "Our Story",
+      "text": "",
+      "cta1": "",
+      "link1": "",
+      "image": {
+       "$image": "demo-story.webp"
+      },
+      "image_mobile": {
+       "$image": "demo-story-m.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "our-story-1",
+     "type": "intro-text",
+     "settings": {
+      "text": "Every house starts with one garment that had to exist. Tell the story of yours here: who made it, where, and what was missing before it.",
+      "space": "s",
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "our-story-2",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": false,
+      "tone": "",
+      "cta": "",
+      "link": "",
+      "heading": "Where it began",
+      "text": "<p>Use this space for the beginning: the year, the place, and the people. Two or three short paragraphs are enough.</p><p>Visitors come here to find out whether they trust you. Be specific, and keep to what is true.</p>",
+      "image": {
+       "$image": "demo-journal-the-craft-behind-our-collections.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "our-story-3",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": true,
+      "tone": "s--beige",
+      "cta": "See all collections",
+      "link": "/collections",
+      "heading": "One house, two collections",
+      "text": "<p>Women’s and men’s pieces are drawn side by side. They share fabrics, proportions and a point of view, and each keeps its own character.</p>",
+      "image": {
+       "$image": "demo-essential.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "our-story-4",
+     "type": "newsletter",
+     "settings": {
+      "heading": "Letters from the House.",
+      "text": "Discover new collections, stories, and selected releases.",
+      "note": "You can unsubscribe from any letter. See our <a href=\"/privacy-policy/\">Privacy Policy</a>.",
+      "tone": ""
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "our-philosophy",
+   "title": "Our Philosophy",
+   "template": "sections",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "our-philosophy-0",
+     "type": "intro-text",
+     "settings": {
+      "heading": "Our Philosophy",
+      "text": "We would rather make fewer things and stand behind each one.",
+      "space": "s",
+      "tone": ""
+     },
+     "items": []
+    },
+    {
+     "id": "our-philosophy-1",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": false,
+      "tone": "",
+      "cta": "",
+      "link": "",
+      "heading": "Line before detail",
+      "text": "<p>A good line needs no explaining. We settle the proportion first, and add a detail only when the garment is worse without it.</p>",
+      "image": {
+       "$image": "demo-philosophy.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "our-philosophy-2",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": true,
+      "tone": "s--beige",
+      "cta": "",
+      "link": "",
+      "heading": "Fabric decides",
+      "text": "<p>The cloth tells us how the piece wants to fall. We cut to that, not against it.</p><p>Add facts about your own fabrics and suppliers here once they are confirmed.</p>",
+      "image": {
+       "$image": "demo-atelier-2.webp"
+      }
+     },
+     "items": []
+    },
+    {
+     "id": "our-philosophy-3",
+     "type": "editorial-feature",
+     "settings": {
+      "ratio": "r45",
+      "bleed": true,
+      "flip": false,
+      "tone": "",
+      "cta": "Discover the Essential Collection",
+      "link": "/collections/the-essential-collection",
+      "heading": "Made to be kept",
+      "text": "<p>We design for the tenth wearing, not the first photograph. Care advice comes with every piece.</p>",
+      "image": {
+       "$image": "demo-tailoring.webp"
+      }
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "wishlist",
+   "title": "Wishlist",
+   "template": "plain",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "wishlist-0",
+     "type": "wishlist",
+     "settings": {},
+     "items": []
+    },
+    {
+     "id": "wishlist-1",
+     "type": "recently-viewed",
+     "settings": {
+      "heading": "Recently viewed",
+      "limit": 4
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact Us",
+   "template": "care",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "contact-0",
+     "type": "contact-form",
+     "settings": {
+      "details": "<p>Email: hello@example.com</p><p>Phone: add your number</p><p>Hours: add your opening hours and time zone</p><p>These details are placeholders. Edit them in this page’s Contact section.</p>",
+      "topics": "An order\nA product or size\nReturns and exchanges\nBespoke dressing\nPress\nSomething else"
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "faqs",
+   "title": "FAQs",
+   "template": "care",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "faqs-0",
+     "type": "faq",
+     "settings": {},
+     "items": [
+      {
+       "q": "How do I choose my size?",
+       "a": "<p>Start with the <a href=\"/size-guide/\">size guide</a>. Each product page also has a fit note that says whether the piece runs close or loose.</p>"
+      },
+      {
+       "q": "Which payment methods can I use?",
+       "a": "<p>Checkout shows every method available in your country before you pay.</p>"
+      },
+      {
+       "q": "Do I need an account to order?",
+       "a": "<p>No. You can check out as a guest. An account keeps your orders, addresses and wishlist together.</p>"
+      },
+      {
+       "q": "Can I change or cancel an order?",
+       "a": "<p><a href=\"/contact/\">Write to us</a> as soon as you can, with your order number. State here how long after ordering changes are possible.</p>"
+      },
+      {
+       "q": "How long does delivery take?",
+       "a": "<p>Checkout shows delivery methods, dates and costs for your address before you pay. See <a href=\"/shipping-delivery/\">Shipping and delivery</a>.</p>"
+      },
+      {
+       "q": "Will I pay import duties?",
+       "a": "<p>It depends on your country. Say here whether duties are included in the price or collected on delivery.</p>"
+      },
+      {
+       "q": "How do I return something?",
+       "a": "<p>See <a href=\"/returns-exchanges/\">Returns and exchanges</a> for the steps and the conditions.</p>"
+      },
+      {
+       "q": "How does the bespoke dress service work?",
+       "a": "<p>Send us your idea with the <a href=\"/bespoke-request/\">request form</a>. We review it, talk it through with you, and send a personal quotation. Nothing is made, and nothing is paid, until you approve.</p>"
+      },
+      {
+       "q": "How long does a bespoke dress take?",
+       "a": "<p>It depends on the design, the fabric and our calendar. We confirm a date with your quotation.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "size-guide",
+   "title": "Size Guide",
+   "template": "care",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "size-guide-0",
+     "type": "size-guide",
+     "settings": {
+      "text": "Measure close to the body, over light clothing. If you are between two sizes, the fit note on each product page says which to choose."
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "track-your-order",
+   "title": "Track Your Order",
+   "template": "care",
+   "body": "",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "track-your-order-0",
+     "type": "track-order",
+     "settings": {
+      "text": "Follow your parcel from our door to yours.",
+      "help": "<p>Your dispatch email has a tracking link that opens the carrier’s page.</p><p>If you have an account, every order and its tracking is listed there. Sign in with the email you ordered with.</p>"
+     },
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "shipping-delivery",
+   "title": "Shipping & Delivery",
+   "template": "care",
+   "body": "<p><em>Draft. Replace the parts in square brackets with your own terms before launch.</em></p>\n<h2>Methods and costs</h2>\n<p>Checkout shows every delivery method for your address, with its price and expected date, before you pay.</p>\n<h2>Where we ship</h2>\n<p>We ship to [countries].</p>\n<h2>When we dispatch</h2>\n<p>Orders placed before [time, time zone] on a working day leave us [the same day].</p>\n<h2>Duties and taxes</h2>\n<p>For orders to [countries outside your customs area], duties are [included in the price / collected on delivery].</p>\n<h2>Tracking</h2>\n<p>You receive a tracking link when your parcel leaves. You can also use <a href=\"/track-your-order/\">Track your order</a>.</p>",
+   "seo_description": null,
+   "sections": []
+  },
+  {
+   "slug": "returns-exchanges",
+   "title": "Returns & Exchanges",
+   "template": "care",
+   "body": "<p><em>Draft. Replace the parts in square brackets with your own terms before launch.</em></p>\n<h2>How long you have</h2>\n<p>You can return unworn pieces within [number] days of delivery. In the EU, customers have at least 14 days to withdraw from an online purchase.</p>\n<h2>How to return</h2>\n<p>Write to us with your order number and the pieces you would like to return. No account? <a href=\"/contact/\">Write to us</a> with your order number.</p>\n<h2>Exchanges</h2>\n<p>To change a size or colour, [describe your process].</p>\n<h2>Refunds</h2>\n<p>We refund the original payment method within [number] days of receiving the return.</p>\n<h2>Bespoke dresses</h2>\n<p>Pieces made to one person’s measurements follow the terms on the <a href=\"/bespoke/\">bespoke page</a> and in your quotation.</p>",
+   "seo_description": null,
+   "sections": []
+  },
+  {
+   "slug": "privacy-policy",
+   "title": "Privacy Policy",
+   "template": "legal",
+   "body": "<p><em>Draft. Replace the parts in square brackets with your own terms before launch.</em></p>\n<p>WordPress suggests privacy policy text under Settings, Privacy, including sections from WooCommerce and the NOE VALLEN Atelier plugin. Have it checked for the countries you sell to.</p>\n<h2>Bespoke requests</h2>\n<p>When you send a bespoke request we store your contact details, design choices, reference images and, if you give them, your body measurements. We use them only to answer your request and make your dress. They are visible only to our design team. We delete them [number] months after the request is closed, or sooner if you ask.</p>\n<h2>Your rights</h2>\n<p>You can ask to see, correct or delete your data at [privacy email].</p>\n<h2>Who we are</h2>\n<p>[Company name, address, registration number]</p>",
+   "seo_description": null,
+   "sections": []
+  },
+  {
+   "slug": "terms-conditions",
+   "title": "Terms & Conditions",
+   "template": "legal",
+   "body": "<p><em>Draft. Replace the parts in square brackets with your own terms before launch.</em></p>\n<p>Have your terms checked by a lawyer for the countries you sell to.</p>\n<h2>Orders and prices</h2>\n<p>[How an order becomes a contract, how prices and taxes are shown]</p>\n<h2>Delivery and returns</h2>\n<p>See <a href=\"/shipping-delivery/\">Shipping and delivery</a> and <a href=\"/returns-exchanges/\">Returns and exchanges</a>.</p>\n<h2>Bespoke pieces</h2>\n<p>A bespoke request is not an order. An order exists once you have approved the design and price in writing and made the first payment.</p>\n<h2>Contact</h2>\n<p>[Company name, address, email]</p>",
+   "seo_description": null,
+   "sections": []
+  },
+  {
+   "slug": "cookie-settings",
+   "title": "Cookie Settings",
+   "template": "legal",
+   "body": "<p>Choose which cookies this site may use. You can change your mind here at any time.</p>",
+   "seo_description": null,
+   "sections": [
+    {
+     "id": "cookie-settings-0",
+     "type": "cookie-settings",
+     "settings": {},
+     "items": []
+    }
+   ]
+  },
+  {
+   "slug": "journal",
+   "title": "Journal",
+   "template": "plain",
+   "body": "<p>On dressing, making, and the clothes worth keeping.</p>",
+   "seo_description": "On dressing, making, and the clothes worth keeping.",
+   "sections": []
+  }
+ ],
+ "posts": [
+  {
+   "slug": "the-art-of-modern-dressing",
+   "title": "The Art of Modern Dressing",
+   "date": "2026-11-26",
+   "excerpt": "Getting dressed well is mostly a matter of leaving things out. A short method for doing it on an ordinary morning.",
+   "body": "<p>Begin with the piece you most want to wear. Not the safest one, and not the newest. Put it on, and let everything else answer to it.</p>\n<h2>One idea at a time</h2>\n<p>A strong shape wants plain company. If the trousers are wide, keep the top close. If the coat is long and heavy, wear something light at the neck. Two ideas in one outfit compete, and three cancel each other out.</p>\n<h2>Repeat a colour</h2>\n<p>Two shades from the same family look deliberate. Ivory with stone, charcoal with black, camel with tobacco. The eye reads them as one long line, and you look taller for it.</p>\n<h2>Stop early</h2>\n<p>When it already looks right, put the last accessory back. You can always wear it tomorrow.</p>",
+   "cover": "demo-journal-the-art-of-modern-dressing.webp"
+  },
+  {
+   "slug": "the-bespoke-experience",
+   "title": "The Bespoke Experience",
+   "date": "2026-11-19",
+   "excerpt": "What happens between the first message and the first fitting, and what to bring to each.",
+   "body": "<p>A bespoke dress starts as a conversation. You do not need a drawing, or measurements, or the right words for necklines. You need an occasion and a feeling about it.</p>\n<h2>The first message</h2>\n<p>Use the <a href=\"/bespoke-request/\">request form</a> to tell us when you will wear it and what you picture. Reference images help, even when they show something you would like to avoid.</p>\n<h2>The proposal</h2>\n<p>We come back with questions, then with a design, fabrics, a price and a date. Change anything. Nothing is cut until you say yes.</p>\n<h2>The fitting</h2>\n<p>Wear the shoes you plan to wear, and the underwear. Sit down, lift your arms, walk across the room. A dress has to survive dinner.</p>",
+   "cover": "demo-journal-the-bespoke-experience.webp"
+  },
+  {
+   "slug": "timeless-wardrobe-essentials",
+   "title": "Timeless Wardrobe Essentials",
+   "date": "2026-11-12",
+   "excerpt": "Eight pieces that cover most of a week, and how to tell when one of them is worth replacing.",
+   "body": "<p>A small wardrobe works when each piece goes with at least three others. These do.</p>\n<ul>\n<li>A white shirt with a proper collar</li>\n<li>A heavy T-shirt</li>\n<li>Grey wool trousers</li>\n<li>Dark straight jeans</li>\n<li>A fine knit in a neutral colour</li>\n<li>A blazer that fits across the shoulders</li>\n<li>A long coat</li>\n<li>One pair of good leather shoes</li>\n</ul>\n<h2>When to replace</h2>\n<p>Look at the collar, the cuffs and the knees. When those go, the piece has done its work. Everything else can usually be mended.</p>",
+   "cover": "demo-journal-timeless-wardrobe-essentials.webp"
+  },
+  {
+   "slug": "the-craft-behind-our-collections",
+   "title": "The Craft Behind Our Collections",
+   "date": "2026-11-05",
+   "excerpt": "Pattern, cloth, seam. Three decisions that settle how a garment will look in five years.",
+   "body": "<p>Most of what makes a garment last is decided before anyone sews it.</p>\n<h2>Pattern</h2>\n<p>A good pattern puts the strain where the cloth can take it. You notice it when you raise your arm and the jacket stays where it was.</p>\n<h2>Cloth</h2>\n<p>We hold a fabric up, let it hang and watch what it does. Some want to fall. Some want to stand. Arguing with either is expensive.</p>\n<h2>Seam</h2>\n<p>Turn a garment inside out before you buy it. The inside is where you find out whether somebody cared.</p>\n<p><em>Add your own workshop, people and methods here once you are ready to share them.</em></p>",
+   "cover": "demo-journal-the-craft-behind-our-collections.webp"
+  },
+  {
+   "slug": "styling-and-fashion-inspiration",
+   "title": "Styling and Fashion Inspiration",
+   "date": "2026-10-29",
+   "excerpt": "One wrap coat, worn three ways, from a cold platform to a late dinner.",
+   "body": "<p>A long coat is the easiest way to look finished. Here is one, three ways.</p>\n<h2>Over satin</h2>\n<p>Belted tightly over a slip dress, with bare ankles and flat shoes. The contrast of wool and satin does the work, so leave the jewellery at one piece.</p>\n<h2>Over a shirt</h2>\n<p>Open, over a white shirt and wide trousers. Push the sleeves up once. Carry the belt ends in the pockets.</p>\n<h2>On its own</h2>\n<p>Closed to the collar, with a roll-neck under it and nothing else showing. Best in the first week of real cold.</p>",
+   "cover": "demo-journal-styling-and-fashion-inspiration.webp"
+  }
+ ],
+ "menus": {
+  "primary": {
+   "name": "Main menu",
+   "items": [
+    {
+     "title": "Women",
+     "url": "/women",
+     "items": [
+      {
+       "title": "Discover",
+       "url": "/collections/women",
+       "items": [
+        {
+         "title": "New Arrivals",
+         "url": "/collections/women-new-arrivals",
+         "items": []
+        },
+        {
+         "title": "Bestsellers",
+         "url": "/collections/women-bestsellers",
+         "items": []
+        },
+        {
+         "title": "All Women’s Collections",
+         "url": "/collections/women",
+         "items": []
+        },
+        {
+         "title": "Editorial",
+         "url": "/journal",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Clothing",
+       "url": "/collections/women",
+       "items": [
+        {
+         "title": "Dresses",
+         "url": "/collections/women-dresses",
+         "items": []
+        },
+        {
+         "title": "Tops",
+         "url": "/collections/women-tops",
+         "items": []
+        },
+        {
+         "title": "Shirts",
+         "url": "/collections/women-shirts",
+         "items": []
+        },
+        {
+         "title": "Trousers",
+         "url": "/collections/women-trousers",
+         "items": []
+        },
+        {
+         "title": "Skirts",
+         "url": "/collections/women-skirts",
+         "items": []
+        },
+        {
+         "title": "Blazers",
+         "url": "/collections/women-blazers",
+         "items": []
+        },
+        {
+         "title": "Jackets & Coats",
+         "url": "/collections/women-jackets-coats",
+         "items": []
+        },
+        {
+         "title": "Knitwear",
+         "url": "/collections/women-knitwear",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Special Services",
+       "url": "/bespoke",
+       "items": [
+        {
+         "title": "Bespoke Dresses",
+         "url": "/bespoke",
+         "items": []
+        },
+        {
+         "title": "Custom-Made Creations",
+         "url": "/bespoke-request",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Accessories",
+       "url": "/collections/women-accessories",
+       "items": [
+        {
+         "title": "Bags",
+         "url": "/collections/women-bags",
+         "items": []
+        },
+        {
+         "title": "Shoes",
+         "url": "/collections/women-shoes",
+         "items": []
+        },
+        {
+         "title": "Belts",
+         "url": "/collections/women-belts",
+         "items": []
+        },
+        {
+         "title": "Jewellery",
+         "url": "/collections/women-jewellery",
+         "items": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Men",
+     "url": "/men",
+     "items": [
+      {
+       "title": "Discover",
+       "url": "/collections/men",
+       "items": [
+        {
+         "title": "New Arrivals",
+         "url": "/collections/men-new-arrivals",
+         "items": []
+        },
+        {
+         "title": "Bestsellers",
+         "url": "/collections/men-bestsellers",
+         "items": []
+        },
+        {
+         "title": "All Men’s Collections",
+         "url": "/collections/men",
+         "items": []
+        },
+        {
+         "title": "Editorial",
+         "url": "/journal",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Clothing",
+       "url": "/collections/men",
+       "items": [
+        {
+         "title": "Shirts",
+         "url": "/collections/men-shirts",
+         "items": []
+        },
+        {
+         "title": "T-Shirts",
+         "url": "/collections/men-t-shirts",
+         "items": []
+        },
+        {
+         "title": "Polos",
+         "url": "/collections/men-polos",
+         "items": []
+        },
+        {
+         "title": "Trousers",
+         "url": "/collections/men-trousers",
+         "items": []
+        },
+        {
+         "title": "Jeans",
+         "url": "/collections/men-jeans",
+         "items": []
+        },
+        {
+         "title": "Shorts",
+         "url": "/collections/men-shorts",
+         "items": []
+        },
+        {
+         "title": "Blazers",
+         "url": "/collections/men-blazers",
+         "items": []
+        },
+        {
+         "title": "Suits",
+         "url": "/collections/men-suits",
+         "items": []
+        },
+        {
+         "title": "Jackets & Coats",
+         "url": "/collections/men-jackets-coats",
+         "items": []
+        },
+        {
+         "title": "Knitwear",
+         "url": "/collections/men-knitwear",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Accessories",
+       "url": "/collections/men-accessories",
+       "items": [
+        {
+         "title": "Bags",
+         "url": "/collections/men-bags",
+         "items": []
+        },
+        {
+         "title": "Belts",
+         "url": "/collections/men-belts",
+         "items": []
+        },
+        {
+         "title": "Wallets",
+         "url": "/collections/men-wallets",
+         "items": []
+        },
+        {
+         "title": "Shoes",
+         "url": "/collections/men-shoes",
+         "items": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Collections",
+     "url": "/collections",
+     "items": [
+      {
+       "title": "The Collections",
+       "url": "/collections",
+       "items": [
+        {
+         "title": "The Essential Collection",
+         "url": "/collections/the-essential-collection",
+         "items": []
+        },
+        {
+         "title": "Modern Tailoring",
+         "url": "/collections/modern-tailoring",
+         "items": []
+        },
+        {
+         "title": "The Evening Collection",
+         "url": "/collections/the-evening-collection",
+         "items": []
+        },
+        {
+         "title": "The Signature Collection",
+         "url": "/collections/the-signature-collection",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "New in the house",
+       "url": "/collections/new-arrivals",
+       "items": [
+        {
+         "title": "All New Arrivals",
+         "url": "/collections/new-arrivals",
+         "items": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Our Story",
+     "url": "/our-story",
+     "items": []
+    },
+    {
+     "title": "Journal",
+     "url": "/journal",
+     "items": []
+    }
+   ]
+  },
+  "care": {
+   "name": "Customer Care",
+   "items": [
+    {
+     "title": "Contact Us",
+     "url": "/contact",
+     "items": []
+    },
+    {
+     "title": "FAQs",
+     "url": "/faqs",
+     "items": []
+    },
+    {
+     "title": "Shipping & Delivery",
+     "url": "/shipping-delivery",
+     "items": []
+    },
+    {
+     "title": "Returns & Exchanges",
+     "url": "/returns-exchanges",
+     "items": []
+    },
+    {
+     "title": "Size Guide",
+     "url": "/size-guide",
+     "items": []
+    },
+    {
+     "title": "Track Your Order",
+     "url": "/track-your-order",
+     "items": []
+    }
+   ]
+  },
+  "brand": {
+   "name": "The Brand",
+   "items": [
+    {
+     "title": "Our Story",
+     "url": "/our-story",
+     "items": []
+    },
+    {
+     "title": "Our Philosophy",
+     "url": "/our-philosophy",
+     "items": []
+    },
+    {
+     "title": "Journal",
+     "url": "/journal",
+     "items": []
+    },
+    {
+     "title": "Bespoke Service",
+     "url": "/bespoke",
+     "items": []
+    }
+   ]
+  },
+  "legal": {
+   "name": "Legal",
+   "items": [
+    {
+     "title": "Privacy Policy",
+     "url": "/privacy-policy",
+     "items": []
+    },
+    {
+     "title": "Terms & Conditions",
+     "url": "/terms-conditions",
+     "items": []
+    },
+    {
+     "title": "Cookie Settings",
+     "url": "/cookie-settings",
+     "items": []
+    }
+   ]
+  },
+  "suggestions": {
+   "name": "Search suggestions",
+   "items": [
+    {
+     "title": "New arrivals",
+     "url": "/collections/new-arrivals",
+     "items": []
+    },
+    {
+     "title": "Dresses",
+     "url": "/collections/women-dresses",
+     "items": []
+    },
+    {
+     "title": "Tailoring",
+     "url": "/collections/modern-tailoring",
+     "items": []
+    },
+    {
+     "title": "Coats for him",
+     "url": "/collections/men-jackets-coats",
+     "items": []
+    },
+    {
+     "title": "Bespoke dresses",
+     "url": "/bespoke",
+     "items": []
+    }
+   ]
+  }
+ },
+ "alts": {
+  "demo-hero.webp": "An ivory gown and a long charcoal coat standing in a sunlit plaster hall",
+  "demo-hero-m.webp": "An ivory gown and a long charcoal coat standing in a sunlit plaster hall",
+  "demo-women.webp": "A champagne satin dress beside a tall arch",
+  "demo-men.webp": "A long charcoal overcoat in a shadowed stone room",
+  "demo-philosophy.webp": "Folds of champagne satin in low sun",
+  "demo-essential.webp": "An ivory shirt and stone trousers on a rail against a plaster wall",
+  "demo-tailoring.webp": "A charcoal double-breasted blazer in raking light",
+  "demo-evening.webp": "A satin slip dress in a shaft of evening light",
+  "demo-signature.webp": "A camel wrap coat standing in an archway",
+  "demo-atelier-1.webp": "An ivory gown on an atelier form, its train spread over the floor",
+  "demo-atelier-2.webp": "Close view of the draped bodice",
+  "demo-atelier-3.webp": "The gown seen from behind, its train falling to the floor",
+  "demo-atelier-4.webp": "Fabric swatches in ivory, champagne, burgundy and black",
+  "demo-atelier-5.webp": "Pencil sketches of a dress on the work table",
+  "demo-atelier-6.webp": "Shears, chalk and pins beside cut cloth",
+  "demo-women-hero.webp": "A satin dress and an ivory gown in a pale plaster court",
+  "demo-women-hero-m.webp": "A satin dress and an ivory gown in a pale plaster court",
+  "demo-men-hero.webp": "A long overcoat and a tailored suit in a dark stone hall",
+  "demo-men-hero-m.webp": "A long overcoat and a tailored suit in a dark stone hall",
+  "demo-men-essential.webp": "A white poplin shirt in hard side light",
+  "demo-bespoke-hero.webp": "An ivory gown on an atelier form in a sunlit room",
+  "demo-bespoke-hero-m.webp": "An ivory gown on an atelier form in a sunlit room",
+  "demo-story.webp": "Empty plaster hall with a rail of ivory and stone garments",
+  "demo-story-m.webp": "Empty plaster hall with a rail of ivory and stone garments",
+  "demo-menu-women.webp": "A satin dress in an arched doorway",
+  "demo-menu-men.webp": "A tailored coat in a stone corridor",
+  "demo-journal-the-art-of-modern-dressing.webp": "The Art of Modern Dressing",
+  "demo-journal-the-bespoke-experience.webp": "The Bespoke Experience",
+  "demo-journal-timeless-wardrobe-essentials.webp": "Timeless Wardrobe Essentials",
+  "demo-journal-the-craft-behind-our-collections.webp": "The Craft Behind Our Collections",
+  "demo-journal-styling-and-fashion-inspiration.webp": "Styling and Fashion Inspiration",
+  "demo-bias-slip-dress-1.webp": "Bias Slip Dress, front view",
+  "demo-bias-slip-dress-2.webp": "Bias Slip Dress, back view",
+  "demo-bias-slip-dress-3.webp": "Bias Slip Dress, close-up of the fabric and construction",
+  "demo-bias-slip-dress-c-black.webp": "Bias Slip Dress in Black",
+  "demo-strapless-evening-gown-1.webp": "Strapless Evening Gown, front view",
+  "demo-strapless-evening-gown-2.webp": "Strapless Evening Gown, back view",
+  "demo-strapless-evening-gown-3.webp": "Strapless Evening Gown, close-up of the fabric and construction",
+  "demo-strapless-evening-gown-c-black.webp": "Strapless Evening Gown in Black",
+  "demo-long-sleeve-column-dress-1.webp": "Long-Sleeve Column Dress, front view",
+  "demo-long-sleeve-column-dress-2.webp": "Long-Sleeve Column Dress, back view",
+  "demo-long-sleeve-column-dress-3.webp": "Long-Sleeve Column Dress, close-up of the fabric and construction",
+  "demo-long-sleeve-column-dress-c-espresso.webp": "Long-Sleeve Column Dress in Espresso",
+  "demo-square-neck-midi-dress-1.webp": "Square-Neck Midi Dress, front view",
+  "demo-square-neck-midi-dress-2.webp": "Square-Neck Midi Dress, back view",
+  "demo-square-neck-midi-dress-3.webp": "Square-Neck Midi Dress, close-up of the fabric and construction",
+  "demo-square-neck-midi-dress-c-ivory.webp": "Square-Neck Midi Dress in Ivory",
+  "demo-funnel-neck-top-1.webp": "Funnel-Neck Top, front view",
+  "demo-funnel-neck-top-2.webp": "Funnel-Neck Top, back view",
+  "demo-funnel-neck-top-3.webp": "Funnel-Neck Top, close-up of the fabric and construction",
+  "demo-funnel-neck-top-c-taupe.webp": "Funnel-Neck Top in Taupe",
+  "demo-fluid-silk-shirt-1.webp": "Fluid Silk Shirt, front view",
+  "demo-fluid-silk-shirt-2.webp": "Fluid Silk Shirt, back view",
+  "demo-fluid-silk-shirt-3.webp": "Fluid Silk Shirt, close-up of the fabric and construction",
+  "demo-fluid-silk-shirt-c-champagne.webp": "Fluid Silk Shirt in Champagne",
+  "demo-fluid-silk-shirt-c-black.webp": "Fluid Silk Shirt in Black",
+  "demo-wide-leg-trousers-1.webp": "Wide-Leg Trousers, front view",
+  "demo-wide-leg-trousers-2.webp": "Wide-Leg Trousers, back view",
+  "demo-wide-leg-trousers-3.webp": "Wide-Leg Trousers, close-up of the fabric and construction",
+  "demo-wide-leg-trousers-c-black.webp": "Wide-Leg Trousers in Black",
+  "demo-wide-leg-trousers-c-ivory.webp": "Wide-Leg Trousers in Ivory",
+  "demo-full-satin-skirt-1.webp": "Full Satin Skirt, front view",
+  "demo-full-satin-skirt-2.webp": "Full Satin Skirt, back view",
+  "demo-full-satin-skirt-3.webp": "Full Satin Skirt, close-up of the fabric and construction",
+  "demo-full-satin-skirt-c-black.webp": "Full Satin Skirt in Black",
+  "demo-double-breasted-blazer-1.webp": "Double-Breasted Blazer, front view",
+  "demo-double-breasted-blazer-2.webp": "Double-Breasted Blazer, back view",
+  "demo-double-breasted-blazer-3.webp": "Double-Breasted Blazer, close-up of the fabric and construction",
+  "demo-double-breasted-blazer-c-stone.webp": "Double-Breasted Blazer in Stone",
+  "demo-belted-wrap-coat-1.webp": "Belted Wrap Coat, front view",
+  "demo-belted-wrap-coat-2.webp": "Belted Wrap Coat, back view",
+  "demo-belted-wrap-coat-3.webp": "Belted Wrap Coat, close-up of the fabric and construction",
+  "demo-belted-wrap-coat-c-black.webp": "Belted Wrap Coat in Black",
+  "demo-roll-neck-sweater-1.webp": "Roll-Neck Sweater, front view",
+  "demo-roll-neck-sweater-2.webp": "Roll-Neck Sweater, back view",
+  "demo-roll-neck-sweater-3.webp": "Roll-Neck Sweater, close-up of the fabric and construction",
+  "demo-roll-neck-sweater-c-taupe.webp": "Roll-Neck Sweater in Taupe",
+  "demo-soft-leather-shoulder-bag-1.webp": "Soft Leather Shoulder Bag, front view",
+  "demo-soft-leather-shoulder-bag-2.webp": "Soft Leather Shoulder Bag, back view",
+  "demo-soft-leather-shoulder-bag-3.webp": "Soft Leather Shoulder Bag, close-up of the fabric and construction",
+  "demo-soft-leather-shoulder-bag-c-ivory.webp": "Soft Leather Shoulder Bag in Ivory",
+  "demo-leather-slipper-flats-1.webp": "Leather Slipper Flats, front view",
+  "demo-leather-slipper-flats-2.webp": "Leather Slipper Flats, back view",
+  "demo-leather-slipper-flats-3.webp": "Leather Slipper Flats, close-up of the fabric and construction",
+  "demo-leather-slipper-flats-c-champagne.webp": "Leather Slipper Flats in Champagne",
+  "demo-slim-leather-belt-1.webp": "Slim Leather Belt, front view",
+  "demo-slim-leather-belt-2.webp": "Slim Leather Belt, back view",
+  "demo-slim-leather-belt-3.webp": "Slim Leather Belt, close-up of the fabric and construction",
+  "demo-slim-leather-belt-c-cognac.webp": "Slim Leather Belt in Cognac",
+  "demo-sculpted-cuff-1.webp": "Sculpted Cuff, front view",
+  "demo-sculpted-cuff-2.webp": "Sculpted Cuff, back view",
+  "demo-sculpted-cuff-3.webp": "Sculpted Cuff, close-up of the fabric and construction",
+  "demo-sculpted-cuff-c-silver.webp": "Sculpted Cuff in Silver",
+  "demo-long-overcoat-1.webp": "Long Overcoat, front view",
+  "demo-long-overcoat-2.webp": "Long Overcoat, back view",
+  "demo-long-overcoat-3.webp": "Long Overcoat, close-up of the fabric and construction",
+  "demo-long-overcoat-c-camel.webp": "Long Overcoat in Camel",
+  "demo-two-piece-suit-1.webp": "Two-Piece Suit, front view",
+  "demo-two-piece-suit-2.webp": "Two-Piece Suit, back view",
+  "demo-two-piece-suit-3.webp": "Two-Piece Suit, close-up of the fabric and construction",
+  "demo-two-piece-suit-c-navy.webp": "Two-Piece Suit in Navy",
+  "demo-single-breasted-blazer-1.webp": "Single-Breasted Blazer, front view",
+  "demo-single-breasted-blazer-2.webp": "Single-Breasted Blazer, back view",
+  "demo-single-breasted-blazer-3.webp": "Single-Breasted Blazer, close-up of the fabric and construction",
+  "demo-single-breasted-blazer-c-taupe.webp": "Single-Breasted Blazer in Taupe",
+  "demo-poplin-shirt-1.webp": "Poplin Shirt, front view",
+  "demo-poplin-shirt-2.webp": "Poplin Shirt, back view",
+  "demo-poplin-shirt-3.webp": "Poplin Shirt, close-up of the fabric and construction",
+  "demo-poplin-shirt-c-pale-blue.webp": "Poplin Shirt in Pale Blue",
+  "demo-heavy-cotton-t-shirt-1.webp": "Heavy Cotton T-Shirt, front view",
+  "demo-heavy-cotton-t-shirt-2.webp": "Heavy Cotton T-Shirt, back view",
+  "demo-heavy-cotton-t-shirt-3.webp": "Heavy Cotton T-Shirt, close-up of the fabric and construction",
+  "demo-heavy-cotton-t-shirt-c-black.webp": "Heavy Cotton T-Shirt in Black",
+  "demo-heavy-cotton-t-shirt-c-taupe.webp": "Heavy Cotton T-Shirt in Taupe",
+  "demo-knitted-polo-1.webp": "Knitted Polo, front view",
+  "demo-knitted-polo-2.webp": "Knitted Polo, back view",
+  "demo-knitted-polo-3.webp": "Knitted Polo, close-up of the fabric and construction",
+  "demo-knitted-polo-c-ivory.webp": "Knitted Polo in Ivory",
+  "demo-crew-neck-sweater-1.webp": "Crew-Neck Sweater, front view",
+  "demo-crew-neck-sweater-2.webp": "Crew-Neck Sweater, back view",
+  "demo-crew-neck-sweater-3.webp": "Crew-Neck Sweater, close-up of the fabric and construction",
+  "demo-crew-neck-sweater-c-navy.webp": "Crew-Neck Sweater in Navy",
+  "demo-pleated-wool-trousers-1.webp": "Pleated Wool Trousers, front view",
+  "demo-pleated-wool-trousers-2.webp": "Pleated Wool Trousers, back view",
+  "demo-pleated-wool-trousers-3.webp": "Pleated Wool Trousers, close-up of the fabric and construction",
+  "demo-pleated-wool-trousers-c-stone.webp": "Pleated Wool Trousers in Stone",
+  "demo-straight-leg-jeans-1.webp": "Straight-Leg Jeans, front view",
+  "demo-straight-leg-jeans-2.webp": "Straight-Leg Jeans, back view",
+  "demo-straight-leg-jeans-3.webp": "Straight-Leg Jeans, close-up of the fabric and construction",
+  "demo-straight-leg-jeans-c-black.webp": "Straight-Leg Jeans in Black",
+  "demo-tailored-shorts-1.webp": "Tailored Shorts, front view",
+  "demo-tailored-shorts-2.webp": "Tailored Shorts, back view",
+  "demo-tailored-shorts-3.webp": "Tailored Shorts, close-up of the fabric and construction",
+  "demo-tailored-shorts-c-navy.webp": "Tailored Shorts in Navy",
+  "demo-soft-leather-tote-1.webp": "Soft Leather Tote, front view",
+  "demo-soft-leather-tote-2.webp": "Soft Leather Tote, back view",
+  "demo-soft-leather-tote-3.webp": "Soft Leather Tote, close-up of the fabric and construction",
+  "demo-soft-leather-tote-c-tobacco.webp": "Soft Leather Tote in Tobacco",
+  "demo-leather-belt-1.webp": "Leather Belt, front view",
+  "demo-leather-belt-2.webp": "Leather Belt, back view",
+  "demo-leather-belt-3.webp": "Leather Belt, close-up of the fabric and construction",
+  "demo-leather-belt-c-black.webp": "Leather Belt in Black",
+  "demo-folded-card-wallet-1.webp": "Folded Card Wallet, front view",
+  "demo-folded-card-wallet-2.webp": "Folded Card Wallet, back view",
+  "demo-folded-card-wallet-3.webp": "Folded Card Wallet, close-up of the fabric and construction",
+  "demo-folded-card-wallet-c-black.webp": "Folded Card Wallet in Black",
+  "demo-leather-loafers-1.webp": "Leather Loafers, front view",
+  "demo-leather-loafers-2.webp": "Leather Loafers, back view",
+  "demo-leather-loafers-3.webp": "Leather Loafers, close-up of the fabric and construction",
+  "demo-leather-loafers-c-black.webp": "Leather Loafers in Black"
+ },
+ "stories": {
+  "story1_image": "demo-menu-women.webp",
+  "story2_image": "demo-menu-men.webp",
+  "story3_image": "demo-signature.webp"
+ }
+}
