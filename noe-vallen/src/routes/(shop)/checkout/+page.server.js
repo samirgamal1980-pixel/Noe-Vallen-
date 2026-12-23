@@ -7,6 +7,7 @@ import { provider, startPayment, PaymentError } from '$lib/server/payments.js';
 import { subscribe } from '$lib/server/forms.js';
 import { allow, TOO_MANY } from '$lib/server/rate.js';
 import { isEmail, countryName } from '$lib/util.js';
+import { whatsappNumber, whatsappOrderUrl } from '$lib/server/whatsapp.js';
 
 export async function load({ locals, cookies }) {
 	const [s, user, bag] = await Promise.all([settings(), locals.user(), bagView(cookies, { recs: false })]);
@@ -15,6 +16,7 @@ export async function load({ locals, cookies }) {
 	return {
 		bag,
 		ready: !!provider(),
+		whatsappReady: !!whatsappNumber(),
 		countries: s.shipping.countries.map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1])),
 		rates: s.shipping.rates,
 		prefill: { email: user?.email || '', name: last?.shipping_address?.name || user?.name || '', phone: last?.phone || user?.phone || '', ...(last?.shipping_address || {}) },
@@ -36,7 +38,10 @@ export const actions = {
 		};
 		const back = (message, field) => fail(422, { message, field, v });
 		if (!allow(ev, 'checkout', 20, 30)) return back(TOO_MANY);
-		if (!provider()) return back('Payments are not connected yet, so orders cannot be placed.');
+		const method = str(f, 'method', 20);
+		const viaWhatsApp = method === 'whatsapp';
+		if (viaWhatsApp && !whatsappNumber()) return back('WhatsApp checkout is not available right now.');
+		if (!viaWhatsApp && !provider()) return back('Payments are not connected yet, so orders cannot be placed.');
 		if (!isEmail(v.email)) return back('Enter your email address.', 'email');
 		for (const [k, label] of [['name', 'your full name'], ['line1', 'the street and house number'], ['postcode', 'the postcode'], ['city', 'the town or city']]) if (!v[k]) return back(`Enter ${label}.`, k);
 		const s = await settings();
@@ -55,6 +60,13 @@ export const actions = {
 		}
 		if (v.letters) await subscribe(v.email, 'checkout').catch(() => {});
 		cookies.set('nv_order', order.id, { path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 3 });
+		if (viaWhatsApp) {
+			await sql`update orders set payment_provider = 'whatsapp', updated_at = now() where id = ${order.id}`;
+			await event(order.id, 'payment', 'Customer requested Instapay payment instructions through WhatsApp.');
+			const url = whatsappOrderUrl(order, bag.lines.map((l) => ({ ...l, quantity: l.qty })));
+			if (!url) return back('WhatsApp checkout is not available right now.');
+			redirect(303, url);
+		}
 		let pay;
 		try {
 			pay = await startPayment(order, bag.lines.map((l) => ({ title: [l.title, l.colour, l.size].filter(Boolean).join(', '), unit: l.unit, qty: l.qty })), {

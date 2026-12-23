@@ -1,6 +1,6 @@
 import { error, fail } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
-import { orderItems, event, mailShipped, mailConfirmation } from '$lib/server/orders.js';
+import { orderItems, event, mailShipped, mailConfirmation, markWhatsAppPaid } from '$lib/server/orders.js';
 import { str } from '$lib/server/admin.js';
 
 export async function load({ params }) {
@@ -13,6 +13,12 @@ export async function load({ params }) {
 }
 
 export const actions = {
+	whatsappPaid: async ({ params, locals }) => {
+		const user = await locals.user();
+		const marked = await markWhatsAppPaid(params.id, user.email);
+		if (!marked) return fail(409, { message: 'Only pending WhatsApp orders can be marked as paid.' });
+		return { done: 'WhatsApp payment confirmed and order marked as paid.' };
+	},
 	ship: async ({ request, params, locals }) => {
 		const f = await request.formData();
 		const tracking = str(f, 'tracking', 200);

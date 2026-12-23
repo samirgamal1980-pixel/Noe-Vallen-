@@ -36,7 +36,7 @@
 		<form class="checkout" method="POST" novalidate onsubmit={() => (sending = true)}>
 			<div>
 				<h1 class="d1" style="margin-block-end:clamp(28px,4vw,50px)">Checkout</h1>
-				{#if !data.ready}<p class="notice notice--err">Payments are not connected yet, so orders cannot be placed. (Shop owner: set PAYMENT_PROVIDER and its key, as described in the launch guide.)</p>{/if}
+				{#if !data.ready && !data.whatsappReady}<p class="notice notice--err">Payments are not connected yet, so orders cannot be placed. (Shop owner: set PAYMENT_PROVIDER and its key, or configure WhatsApp checkout, as described in the launch guide.)</p>{/if}
 				{#if form?.message}<p class="notice notice--err" role="alert">{form.message}</p>{/if}
 				<section>
 					<fieldset>
@@ -101,8 +101,10 @@
 				<section style="display:grid;gap:14px">
 					<label class="check"><input type="checkbox" name="letters" value="yes" /><span>Send me the letters: new collections and stories. You confirm by email first.</span></label>
 					<label class="check"><input type="checkbox" name="terms" value="yes" required aria-invalid={bad('terms')} /><span>I accept the <a class="link" href="/terms-conditions" target="_blank">terms and conditions</a> and have read the <a class="link" href="/privacy-policy" target="_blank">privacy policy</a>.</span></label>
-					<button class={['btn btn--full', sending && 'is-busy']} type="submit" disabled={!data.ready || !rates.length}><span>Continue to payment, {m(total)}</span></button>
-					<p class="micro quiet">You pay on our payment provider's secure page. Card details go straight to the provider; this site never sees or stores them.</p>
+					{#if data.ready}<button class={['btn btn--full', sending && 'is-busy']} type="submit" name="method" value="provider" disabled={!rates.length}><span>Continue to payment, {m(total)}</span></button>{/if}
+					{#if data.whatsappReady}<button class={['btn btn--full', sending && 'is-busy']} type="submit" name="method" value="whatsapp" disabled={!rates.length}><span>Instapay via WhatsApp</span></button>{/if}
+					{#if data.ready}<p class="micro quiet">You pay on our payment provider's secure page. Card details go straight to the provider; this site never sees or stores them.</p>{/if}
+					{#if data.whatsappReady}<p class="micro quiet">Your order will be saved as awaiting payment. WhatsApp will open with your order details; tap Send to share them, and we’ll reply with Instapay instructions. Payment is confirmed after we receive it.</p>{/if}
 				</section>
 			</div>
 			<aside class="summary" aria-label="Your order">

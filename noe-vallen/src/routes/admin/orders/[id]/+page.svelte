@@ -54,6 +54,10 @@
 		</div>
 		<div class="ad-box">
 			<h2>Payment</h2>
+			{#if o.status === 'pending' && o.payment_provider === 'whatsapp'}
+				<p class="ad-box ad-warn">Customer chose Instapay via WhatsApp. Send the payment instructions in the chat and confirm payment here only after verifying the funds arrived.</p>
+				<form method="POST" action="?/whatsappPaid" use:enhance><button class="ad-btn">Confirm WhatsApp payment received</button></form>
+			{/if}
 			<dl class="ad-dl">
 				<dt>Placed</dt><dd>{when(o.created_at)}</dd>
 				{#if o.paid_at}<dt>Paid</dt><dd>{when(o.paid_at)}</dd>{/if}
@@ -71,7 +75,7 @@
 				<form method="POST" action="?/status" use:enhance class="ad-form"><input type="hidden" name="to" value="refunded" /><label class="ad-field"><span>Refund note</span><input name="note" /></label><div><button class="ad-btn ad-btn--line ad-btn--small">Mark as refunded</button></div></form>
 				{#if o.kind === 'shop'}<form method="POST" action="?/resend" use:enhance><button class="ad-link">Send the confirmation again</button></form>{/if}
 			{/if}
-			{#if o.status === 'pending'}<p class="ad-quiet">Payment link for the customer: <code style="word-break:break-all">{page.url.origin}/order/{o.number}?key={o.access_key}</code></p>{/if}
+			{#if o.status === 'pending' && o.payment_provider !== 'whatsapp'}<p class="ad-quiet">Payment link for the customer: <code style="word-break:break-all">{page.url.origin}/order/{o.number}?key={o.access_key}</code></p>{/if}
 		</div>
 	</div>
 </div>

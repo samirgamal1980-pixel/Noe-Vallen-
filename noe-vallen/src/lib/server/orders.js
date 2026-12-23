@@ -76,13 +76,26 @@ export async function markPaid(orderId, st) {
 	const next = o.kind === 'bespoke' ? 'completed' : 'paid';
 	const [u] = await sql`update orders set status = ${next}, paid_at = now(), updated_at = now() where id = ${o.id} and status in ('pending', 'failed') returning *`;
 	if (!u) return;
-	await event(o.id, 'paid', `Paid: ${money(o.total, o.currency)}`);
+	await finishPayment(u, `Paid: ${money(o.total, o.currency)}`);
+}
+
+/** Record an owner-confirmed WhatsApp payment for a pending shop order. */
+export async function markWhatsAppPaid(orderId, actor) {
+	const [o] = await sql`update orders set status = 'paid', paid_at = now(), updated_at = now()
+		where id = ${orderId} and kind = 'shop' and payment_provider = 'whatsapp' and status = 'pending' returning *`;
+	if (!o) return false;
+	await finishPayment(o, `WhatsApp payment confirmed manually. By ${actor}`);
+	return true;
+}
+
+async function finishPayment(o, detail) {
+	await event(o.id, 'paid', detail);
 	if (o.kind === 'shop') {
 		await sql`select nv_take_stock(${o.id})`;
-		await mailConfirmation(u);
-		await mailTeamOrder(u);
+		await mailConfirmation(o);
+		await mailTeamOrder(o);
 	} else {
-		await bespokePaid(u);
+		await bespokePaid(o);
 	}
 }
 

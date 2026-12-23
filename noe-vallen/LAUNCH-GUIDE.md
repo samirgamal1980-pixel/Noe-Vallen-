@@ -69,6 +69,7 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
    | `DATABASE_URL` | the session pooler string, step 1.3 |
    | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | your mailbox, step 3 |
    | `PAYMENT_PROVIDER` and its keys | step 4; leave empty for now |
+   | `WHATSAPP_NUMBER` | Your shop's WhatsApp number with country code, digits only (e.g. `31612345678`) |
 
 4. **Deploy, then connect your domain** to the web app in hPanel and make sure SSL is active.
 
@@ -83,7 +84,7 @@ Until SMTP is set, the shop writes each email to the server log instead of sendi
 
 ## 4. Payments
 
-Choose one provider and set `PAYMENT_PROVIDER` to `mollie` or `stripe`. Until it is set, checkout says payments are not connected and takes no orders.
+Choose one provider and set `PAYMENT_PROVIDER` to `mollie` or `stripe`. Alternatively, set `WHATSAPP_NUMBER` to accept orders for manual Instapay instructions in WhatsApp. WhatsApp orders are saved as pending; after you verify receipt, mark them paid in Admin → Orders. Until either option is configured, checkout takes no orders.
 
 - **Mollie** (iDEAL, cards, Bancontact and more).
   1. Copy the API key from Mollie's dashboard (**Developers → API keys**) into `MOLLIE_API_KEY`. Use the `test_` key first, then the `live_` key once Mollie has approved your account.
