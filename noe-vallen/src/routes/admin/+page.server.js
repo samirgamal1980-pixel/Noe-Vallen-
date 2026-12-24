@@ -1,5 +1,6 @@
 import { sql } from '$lib/server/db.js';
 import { provider } from '$lib/server/payments.js';
+import { whatsappNumber } from '$lib/server/whatsapp.js';
 import { env } from '$env/dynamic/private';
 
 export async function load() {
@@ -18,6 +19,7 @@ export async function load() {
 		t, low, recent,
 		checks: {
 			payments: !!provider(),
+			whatsapp: !!whatsappNumber(),
 			mail: !!env.SMTP_HOST,
 			site: !!env.PUBLIC_SITE_URL,
 			test: String(env.MOLLIE_API_KEY || env.STRIPE_SECRET_KEY || '').match(/^(test_|sk_test_)/) ? true : false

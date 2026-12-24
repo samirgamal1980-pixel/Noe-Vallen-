@@ -4,7 +4,7 @@ This guide takes the shop from this folder to a live site:
 
 - **Supabase** holds the database, the customer accounts and the photographs.
 - **Hostinger** runs the SvelteKit app as a Node.js web app.
-- **Mollie or Stripe** takes the payments.
+- **WhatsApp** handles shop payment instructions; Mollie or Stripe can handle bespoke payment links.
 - **A mailbox on your domain** sends the emails.
 
 Allow about an hour. Nothing here needs a credit card until you choose a payment provider and a hosting plan.
@@ -12,25 +12,29 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
 ## What you get
 
 - **The shop.** Home, Women and Men pages, collections with filters and sorting, product pages with colours, sizes and a size guide, search, the bag, wishlist, recently viewed pieces and the journal.
-- **Checkout.** You pay on Mollie's or Stripe's own secure page. Card details never reach your server.
+- **Checkout.** Shop checkout opens WhatsApp with order details: InstaPay instructions for Egypt and bank-transfer instructions internationally. Payments are manually verified.
 - **Customer accounts.** Orders, bespoke requests, wishlist, password reset and account deletion.
 - **The bespoke dress service.** An eight-step request form with private reference images and private measurements.
 - **The atelier desk.** Nine statuses, internal notes, quotations split into deposit and final payment, and payment links.
 - **Newsletter.** Sign-ups are confirmed by email, and you can export them as a CSV file.
 - **Back-in-stock emails, contact form and reviews.** Reviews come from verified buyers only, after your team publishes them.
-- **Admin at `/admin`.** Orders, the atelier desk, products, collections, pages built from sections, the journal, menus, photographs, reviews, messages, the team, settings and the demo content.
+- **Admin at `/admin`.** Orders, the atelier desk, products, collections, finance, pages built from sections, the journal, menus, photographs, reviews, messages, the team, settings and the demo content.
 
 ## 1. Create the Supabase project
 
 1. At supabase.com, create a project. Pick the region closest to your customers (for the Netherlands, a European one). Write the database password down.
 2. **Create the tables.**
    1. Open **SQL Editor → New query**.
-   2. Paste the whole of `supabase/migrations/20261221000000_noe_vallen.sql` and press **Run**.
+   2. Run every migration in `supabase/migrations/` in timestamp order, once each. For this project, run `20261221000000_noe_vallen.sql`, then `20261224180000_finance_foundation.sql`.
 
-   This creates:
+   The initial migration creates:
    - the tables (every one locked against the public Data API);
    - the account trigger;
    - the two storage buckets: `media`, which is public and holds your photographs, and `bespoke`, which is private and holds the customers' reference images.
+
+   The finance migration adds optional product costs, order cost snapshots, refund timestamps, and owner-managed audited expenses.
+
+   For an existing installation, do not rerun migrations it already has. Back up the database, then apply only the newer timestamped files before deploying code that uses them.
 3. **Collect the keys and the connection string.**
    - Under **Project Settings → API Keys**, copy:
      - the **Project URL**;
@@ -68,7 +72,7 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
    | `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` | from Supabase, step 1.3 |
    | `DATABASE_URL` | the session pooler string, step 1.3 |
    | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | your mailbox, step 3 |
-   | `PAYMENT_PROVIDER` and its keys | step 4; leave empty for now |
+   | `PAYMENT_PROVIDER` and its keys | step 4; optional for bespoke payment links |
    | `WHATSAPP_NUMBER` | Your shop's WhatsApp number with country code, digits only (e.g. `31612345678`) |
 
 4. **Deploy, then connect your domain** to the web app in hPanel and make sure SSL is active.
@@ -94,7 +98,7 @@ Set `WHATSAPP_NUMBER` to accept shop orders via WhatsApp. Customers in Egypt rec
   2. In **Developers → Webhooks**, add the endpoint `https://www.noevallen.com/api/webhooks/stripe`, with the events `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
   3. Put its signing secret (`whsec_…`) in `STRIPE_WEBHOOK_SECRET`.
 
-Place a test order with the test key before switching to live. Refunds are made in the provider's dashboard. Afterwards, mark the order as refunded in the admin.
+Test bespoke payment links with a test key before switching to live. Shop transfer payments are verified manually in WhatsApp and Admin → Orders. Refunds must be issued manually through the original payment method before marking the order refunded; partial refunds are not supported in the admin.
 
 ## 5. Your owner account
 
@@ -140,6 +144,7 @@ Without the demo, start with **Pages → New page**:
 ## Day to day
 
 - **Orders → To send.** Paid orders waiting to be shipped. "Mark as shipped" emails the customer, with tracking if you add it.
+- **Finance.** The owner can review verified shop cash activity by date and currency and add, edit or void audited expenses. Enter product and variant costs for new orders to capture cost snapshots. Historical orders have no cost snapshots, so their profit cannot be calculated from this page. This is an operational view, not accounting or tax reporting.
 - **Atelier desk.**
   1. Open a request to see everything the customer sent, including the private measurements and images.
   2. Set statuses, with or without an email to the customer, and add internal notes.

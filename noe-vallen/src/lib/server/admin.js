@@ -45,3 +45,9 @@ export const cents = (v) => {
 	const n = parseFloat(String(v ?? '').replace(',', '.'));
 	return Number.isFinite(n) ? Math.round(n * 100) : null;
 };
+export const strictCents = (v) => {
+	const raw = String(v ?? '').trim();
+	if (!/^(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})$/.test(raw)) return null;
+	const amount = cents(raw);
+	return Number.isSafeInteger(amount) && amount <= 2147483647 ? amount : null;
+};

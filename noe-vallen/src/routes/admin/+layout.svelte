@@ -3,21 +3,12 @@
 	import { page } from '$app/state';
 	let { data, children } = $props();
 	const nav = $derived([
-		['/admin', 'Overview'],
-		['/admin/orders', 'Orders', data.counts.orders],
-		['/admin/bespoke', 'Atelier desk', data.counts.bespoke],
-		['/admin/products', 'Products'],
-		['/admin/collections', 'Collections'],
-		['/admin/pages', 'Pages'],
-		['/admin/journal', 'Journal'],
-		['/admin/menus', 'Menus'],
-		['/admin/media', 'Photographs'],
-		['/admin/reviews', 'Reviews', data.counts.reviews],
-		['/admin/messages', 'Messages', data.counts.messages],
-		['/admin/letters', 'Newsletter'],
-		['/admin/team', 'Team'],
-		['/admin/settings', 'Settings'],
-		['/admin/demo', 'Demo content']
+		{ label: 'Overview', links: [['/admin', 'Dashboard']] },
+		{ label: 'Operations', links: [['/admin/orders', 'Orders', data.counts.orders], ['/admin/bespoke', 'Atelier desk', data.counts.bespoke]] },
+		{ label: 'Catalogue', links: [['/admin/products', 'Products'], ['/admin/collections', 'Collections'], ['/admin/reviews', 'Reviews', data.counts.reviews]] },
+		{ label: 'Content', links: [['/admin/pages', 'Pages'], ['/admin/journal', 'Journal'], ['/admin/menus', 'Menus'], ['/admin/media', 'Photographs']] },
+		{ label: 'Customer care', links: [['/admin/messages', 'Messages', data.counts.messages], ['/admin/letters', 'Newsletter']] },
+		{ label: 'Business', links: [...(data.user.role === 'owner' ? [['/admin/finance', 'Finance']] : []), ['/admin/team', 'Team'], ['/admin/settings', 'Settings'], ['/admin/demo', 'Demo content']] }
 	]);
 	const on = (href) => (href === '/admin' ? page.url.pathname === '/admin' : page.url.pathname.startsWith(href));
 </script>
@@ -28,11 +19,16 @@
 	<aside class="ad-side">
 		<a class="ad-brand" href="/">{data.wordmark}</a>
 		<nav aria-label="Admin">
-			<ul>
-				{#each nav as [href, label, n]}
-					<li><a {href} aria-current={on(href) ? 'page' : undefined}>{label}{#if n}<span class="ad-n">{n}</span>{/if}</a></li>
-				{/each}
-			</ul>
+			{#each nav as group}
+				<section class="ad-nav-group">
+					<h2>{group.label}</h2>
+					<ul>
+						{#each group.links as [href, label, n]}
+							<li><a {href} aria-current={on(href) ? 'page' : undefined}>{label}{#if n}<span class="ad-n">{n}</span>{/if}</a></li>
+						{/each}
+					</ul>
+				</section>
+			{/each}
 		</nav>
 		<p class="ad-who">{data.user.email}<br /><a href="/account">Your account</a> · <a href="/">View the shop</a></p>
 	</aside>

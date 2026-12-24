@@ -6,17 +6,18 @@
 </script>
 
 <h1>Overview</h1>
-{#if !data.checks.payments || !data.checks.mail || data.checks.test || data.t.demo}
+{#if !data.checks.whatsapp || !data.checks.mail || data.checks.test || data.t.demo}
 	<div class="ad-box ad-warn">
 		<h2>Before you open the shop</h2>
 		<ul>
-			{#if !data.checks.payments}<li>Payments are not connected: set PAYMENT_PROVIDER and the provider's key. Checkout refuses orders until then.</li>{/if}
-			{#if data.checks.test}<li>The payment key is a test key: no real money moves.</li>{/if}
+			{#if !data.checks.whatsapp}<li>Shop checkout is unavailable: set WHATSAPP_NUMBER so customers can request payment instructions.</li>{/if}
+			{#if data.checks.test}<li>The bespoke payment provider is using a test key: no real money moves for hosted payment links.</li>{/if}
 			{#if !data.checks.mail}<li>Email is not set up (SMTP_HOST): emails are written to the server log instead of being sent.</li>{/if}
 			{#if data.t.demo}<li>Demo content is in the shop. <a href="/admin/demo">Remove it</a> when your own products are ready.</li>{/if}
 		</ul>
 	</div>
 {/if}
+{#if !data.checks.payments}<p class="ad-box ad-quiet">Hosted payment links for bespoke orders are not configured. Shop orders use WhatsApp.</p>{/if}
 <div class="ad-stats">
 	<div><b>{m(data.t.revenue)}</b><span>Sales, last 30 days</span></div>
 	<div><b>{data.t.orders}</b><span>Orders, last 30 days</span></div>

@@ -33,10 +33,12 @@ export const actions = {
 		const to = str(f, 'to', 20);
 		const allowed = { completed: ['paid', 'shipped'], cancelled: ['pending', 'failed'], refunded: ['paid', 'shipped', 'completed'] };
 		if (!allowed[to]) return fail(422, { message: 'Unknown status.' });
-		const [o] = await sql`update orders set status = ${to}, updated_at = now() where id = ${params.id} and status = any(${allowed[to]}) returning id`;
+		const [o] = await sql`update orders set status = ${to},
+			refunded_at = case when ${to} = 'refunded' then now() else refunded_at end,
+			updated_at = now() where id = ${params.id} and status = any(${allowed[to]}) returning id`;
 		if (!o) return fail(409, { message: 'This change is not possible for the order as it is now.' });
 		const note = str(f, 'note', 500);
-		await event(o.id, to, `Marked ${to}${note ? `: ${note}` : ''}. By ${(await locals.user()).email}${to === 'refunded' ? '. Refund the money in the payment provider’s dashboard.' : ''}`);
+		await event(o.id, to, `Marked ${to}${note ? `: ${note}` : ''}. By ${(await locals.user()).email}${to === 'refunded' ? '. Refund through the original payment method before recording this full refund.' : ''}`);
 		return { done: `Marked as ${to}.` };
 	},
 	resend: async ({ params }) => {

@@ -23,7 +23,7 @@
 		const cs = gen.colours.split(',').map((x) => x.trim()).filter(Boolean);
 		const ss = gen.sizes.split(',').map((x) => x.trim()).filter(Boolean);
 		const have = new Set(variants.map((v) => (v.colour + '|' + v.size).toLowerCase()));
-		for (const c of cs.length ? cs : ['']) for (const sz of ss.length ? ss : ['']) if (!have.has((c + '|' + sz).toLowerCase())) variants.push({ id: null, colour: c, size: sz, sku: '', price: '', stock: 0 });
+		for (const c of cs.length ? cs : ['']) for (const sz of ss.length ? ss : ['']) if (!have.has((c + '|' + sz).toLowerCase())) variants.push({ id: null, colour: c, size: sz, sku: '', price: '', cost_price: '', stock: 0 });
 	}
 	function move(list, i, d) {
 		const j = i + d;
@@ -76,9 +76,9 @@
 
 			<div class="ad-box">
 				<h2>Variants</h2>
-				<p class="ad-quiet">One row for each colour and size you sell. Leave the price empty to use the product's price.</p>
+				<p class="ad-quiet">One row for each colour and size you sell. Leave price empty to use the product price; leave cost override empty to use the product's default unit cost.</p>
 				<table class="ad-table ad-vars">
-					<thead><tr><th>Colour</th><th>Size</th><th>SKU</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+					<thead><tr><th>Colour</th><th>Size</th><th>SKU</th><th>Price</th><th>Cost override</th><th>Stock</th><th></th></tr></thead>
 					<tbody>
 						{#each variants as v, i}
 							<tr>
@@ -86,6 +86,7 @@
 								<td><input class="ad-in" bind:value={v.size} style="width:70px" aria-label="Size" /></td>
 								<td><input class="ad-in" bind:value={v.sku} aria-label="SKU" /></td>
 								<td><input class="ad-in" bind:value={v.price} inputmode="decimal" style="width:90px" aria-label="Price" /></td>
+								<td><input class="ad-in" bind:value={v.cost_price} inputmode="decimal" style="width:90px" aria-label="Unit cost override" /></td>
 								<td><input class="ad-in" type="number" min="0" bind:value={v.stock} style="width:80px" aria-label="Stock" /></td>
 								<td><button class="ad-link ad-link--danger" type="button" onclick={() => variants.splice(i, 1)}>Remove</button></td>
 							</tr>
@@ -94,7 +95,7 @@
 				</table>
 				<datalist id="colours">{#each data.colours as c}<option value={c.name}></option>{/each}</datalist>
 				<div class="ad-tools" style="margin-top:12px">
-					<button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={() => variants.push({ id: null, colour: colourNames[0] || '', size: '', sku: '', price: '', stock: 0 })}>Add a row</button>
+					<button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={() => variants.push({ id: null, colour: colourNames[0] || '', size: '', sku: '', price: '', cost_price: '', stock: 0 })}>Add a row</button>
 					<span class="ad-quiet">or make every combination of</span>
 					<input class="ad-in" style="width:180px" bind:value={gen.colours} placeholder="Colours: Ivory, Black" aria-label="Colours" />
 					<input class="ad-in" style="width:160px" bind:value={gen.sizes} aria-label="Sizes" />
@@ -107,6 +108,7 @@
 				<label class="ad-field"><span>Status</span><select name="status" bind:value={p.status}><option value="active">For sale</option><option value="draft">Draft (hidden)</option><option value="archived">Archived (hidden)</option></select></label>
 				<div class="ad-grid2">
 					<label class="ad-field"><span>Price ({page.data.currency})</span><input name="price" inputmode="decimal" value={(p.price / 100).toString()} required /></label>
+					<label class="ad-field"><span>Default unit cost ({page.data.currency})</span><input name="cost_price" inputmode="decimal" value={p.cost_price == null ? '' : (p.cost_price / 100).toString()} /><small>Optional. New orders save a cost snapshot; unknown costs make profit figures incomplete.</small></label>
 					<label class="ad-field"><span>Was (optional)</span><input name="compare_at" inputmode="decimal" value={p.compare_at ? (p.compare_at / 100).toString() : ''} /></label>
 				</div>
 				<label class="ad-field"><span>Address</span><input name="slug" bind:value={p.slug} placeholder="made from the name" /><small>/products/{p.slug || '…'}</small></label>

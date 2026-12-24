@@ -65,7 +65,7 @@
 				{#if o.payment_id}<dt>Payment</dt><dd><code>{o.payment_id}</code></dd>{/if}
 				{#if o.tracking}<dt>Tracking</dt><dd>{o.tracking}</dd>{/if}
 			</dl>
-			<p class="ad-quiet" style="margin-top:10px">Refunds are made in your payment provider's dashboard. Mark the order as refunded here afterwards.</p>
+			<p class="ad-quiet" style="margin-top:10px">Issue a refund through the original payment method first, then mark the full refund here. Partial refunds are not supported.</p>
 		</div>
 		<div class="ad-box ad-form">
 			<h2>Change</h2>

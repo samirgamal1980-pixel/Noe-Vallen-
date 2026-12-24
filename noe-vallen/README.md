@@ -6,7 +6,7 @@ To put it online, follow **LAUNCH-GUIDE.md**.
 
 ## Run it on your computer
 
-1. Make a Supabase project and run `supabase/migrations/20261221000000_noe_vallen.sql` in its SQL editor (or a local Supabase: `supabase init`, then `supabase start`, which runs that migration).
+1. Make a Supabase project and run every file in `supabase/migrations/` in timestamp order (or use local Supabase: `supabase init`, then `supabase start`).
 2. Copy `.env.example` to `.env` and fill it in. For local work use `PUBLIC_SITE_URL=http://localhost:5173` and `ORIGIN=http://localhost:5173`.
 3. Install and start the app:
 
@@ -43,7 +43,7 @@ For production, run `npm run build`, then `node build`.
 - **Accounts.** Supabase Auth, with the session in cookies (`@supabase/ssr`, in `src/hooks.server.js`). Roles live in `profiles.role`: `customer`, `staff` or `owner`.
 - **Images.** Photographs are resized with `sharp` into WebP in four widths and stored in the public `media` bucket. Bespoke reference images go to the private `bespoke` bucket and are served only to the team.
 - **Bag.** The bag is a cookie of variant ids and quantities. Prices and stock always come from the database.
-- **Payments.** Payments go through Mollie or Stripe on their hosted pages (`src/lib/server/payments.js`). The webhook only receives an id or a signed event, and the payment is always fetched from the provider before an order is marked paid.
+- **Payments.** Shop orders use WhatsApp for payment instructions (InstaPay in Egypt, bank transfer internationally) and are marked paid only after manual verification. Mollie or Stripe hosted links remain available for bespoke orders (`src/lib/server/payments.js`).
 - **Email.** Email goes out through your SMTP mailbox with `nodemailer` (`src/lib/server/mail.js`). Without SMTP, emails are written to the log.
 
 ## Notes

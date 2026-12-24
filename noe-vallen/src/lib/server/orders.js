@@ -30,7 +30,7 @@ export async function createShopOrder({ bag, f, user }) {
 	const address = { name: f.name, line1: f.line1, line2: f.line2, postcode: f.postcode, city: f.city, region: f.region, country: f.country };
 	return sql.begin(async (tx) => {
 		// stock is checked again inside the transaction, with the rows locked
-		const vs = await tx`select id, stock from variants where id = any(${bag.lines.map((l) => l.key)}) for update`;
+		const vs = await tx`select v.id, v.stock, coalesce(v.cost_price, p.cost_price) as cost_price from variants v join products p on p.id = v.product_id where v.id = any(${bag.lines.map((l) => l.key)}) for update of v`;
 		for (const l of bag.lines) {
 			const v = vs.find((x) => x.id === l.key);
 			if (!v || v.stock < l.qty) throw new Error(`${l.title}${l.size ? ', ' + l.size : ''} is no longer available in that quantity. Change it in your bag, then check out again.`);
@@ -39,8 +39,9 @@ export async function createShopOrder({ bag, f, user }) {
 			values ('shop', ${user?.id || null}, ${f.email.toLowerCase()}, ${f.phone || null}, ${s.site.currency}, ${bag.subtotal}, ${rate.price}, ${bag.subtotal + rate.price},
 				${rate.name}, ${tx.json(address)}, ${tx.json(f.billing || address)}, ${f.note || null}) returning *`;
 		for (const l of bag.lines) {
-			await tx`insert into order_items (order_id, product_id, variant_id, title, colour, size, sku, image, unit_price, quantity)
-				values (${o.id}, ${l.product_id}, ${l.key}, ${l.title}, ${l.colour || null}, ${l.size || null}, ${l.sku || null}, ${l.image?.path ? l.image.path : null}, ${l.unit}, ${l.qty})`;
+			const variant = vs.find((v) => v.id === l.key);
+			await tx`insert into order_items (order_id, product_id, variant_id, title, colour, size, sku, image, unit_price, unit_cost_snapshot, quantity)
+				values (${o.id}, ${l.product_id}, ${l.key}, ${l.title}, ${l.colour || null}, ${l.size || null}, ${l.sku || null}, ${l.image?.path ? l.image.path : null}, ${l.unit}, ${variant.cost_price}, ${l.qty})`;
 		}
 		await tx`insert into order_events (order_id, kind, detail) values (${o.id}, 'created', 'Order placed, waiting for payment')`;
 		return o;
