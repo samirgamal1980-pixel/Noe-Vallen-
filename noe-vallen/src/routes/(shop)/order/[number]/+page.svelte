@@ -44,6 +44,7 @@
 		{/if}
 	</header>
 	{#if o.status === 'pending'}
+		{#if o.kind !== 'shop' || o.payment_provider !== 'whatsapp'}
 		<form method="POST" action="?/pay&key={data.key}" style="display:grid;gap:12px;max-width:420px">
 			{#if form?.message}<p class="err" role="alert">{form.message}</p>{/if}
 			{#if data.ready}
@@ -53,6 +54,9 @@
 				<p class="notice">Online payment is not available yet. We will contact you about this payment.</p>
 			{/if}
 		</form>
+		{:else}
+			<p class="lede measure">Your order is saved. Please continue the WhatsApp chat to receive {o.shipping_address?.country === 'EG' ? 'InstaPay' : 'bank transfer'} instructions.</p>
+		{/if}
 	{/if}
 	<div class="ordergrid">
 		<div>

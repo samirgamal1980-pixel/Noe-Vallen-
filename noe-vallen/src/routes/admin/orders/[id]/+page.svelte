@@ -55,7 +55,7 @@
 		<div class="ad-box">
 			<h2>Payment</h2>
 			{#if o.status === 'pending' && o.payment_provider === 'whatsapp'}
-				<p class="ad-box ad-warn">Customer chose Instapay via WhatsApp. Send the payment instructions in the chat and confirm payment here only after verifying the funds arrived.</p>
+				<p class="ad-box ad-warn">Customer chose {o.shipping_address?.country === 'EG' ? 'InstaPay' : 'bank transfer'} via WhatsApp. Send the payment instructions in the chat and confirm payment here only after verifying the funds arrived.</p>
 				<form method="POST" action="?/whatsappPaid" use:enhance><button class="ad-btn">Confirm WhatsApp payment received</button></form>
 			{/if}
 			<dl class="ad-dl">

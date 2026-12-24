@@ -84,7 +84,7 @@ Until SMTP is set, the shop writes each email to the server log instead of sendi
 
 ## 4. Payments
 
-Choose one provider and set `PAYMENT_PROVIDER` to `mollie` or `stripe`. Alternatively, set `WHATSAPP_NUMBER` to accept orders for manual Instapay instructions in WhatsApp. WhatsApp orders are saved as pending; after you verify receipt, mark them paid in Admin → Orders. Until either option is configured, checkout takes no orders.
+Set `WHATSAPP_NUMBER` to accept shop orders via WhatsApp. Customers in Egypt receive InstaPay instructions; international customers receive bank transfer instructions. Orders are saved as pending; after you verify receipt, mark them paid in Admin → Orders. Configure `PAYMENT_PROVIDER` and its matching key only if you also want hosted payment links for bespoke orders. Shop checkout requires `WHATSAPP_NUMBER`.
 
 - **Mollie** (iDEAL, cards, Bancontact and more).
   1. Copy the API key from Mollie's dashboard (**Developers → API keys**) into `MOLLIE_API_KEY`. Use the `test_` key first, then the `live_` key once Mollie has approved your account.
@@ -163,7 +163,7 @@ Without the demo, start with **Pages → New page**:
 
 ## Troubleshooting
 
-- **"Payments are not connected yet" at checkout.** Set `PAYMENT_PROVIDER` and the matching key, then redeploy or restart the app.
+- **WhatsApp checkout is not available.** Set `WHATSAPP_NUMBER` to the international WhatsApp number (digits only, with country code), then redeploy or restart the app.
 - **Form posts fail with "Cross-site".** `ORIGIN` must be exactly the address in the browser, with `https://` and with or without `www` as you use it.
 - **Bespoke requests with images fail.** Set `BODY_SIZE_LIMIT=12M`.
 - **Confirmation emails do not arrive.** Check Supabase's SMTP settings, and that your address is in Supabase's Redirect URLs.

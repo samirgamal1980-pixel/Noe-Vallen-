@@ -3,7 +3,6 @@ import { sql } from '$lib/server/db.js';
 import { bagView } from '$lib/server/bag.js';
 import { settings } from '$lib/server/settings.js';
 import { createShopOrder, event } from '$lib/server/orders.js';
-import { provider, startPayment, PaymentError } from '$lib/server/payments.js';
 import { subscribe } from '$lib/server/forms.js';
 import { allow, TOO_MANY } from '$lib/server/rate.js';
 import { isEmail, countryName } from '$lib/util.js';
@@ -15,7 +14,6 @@ export async function load({ locals, cookies }) {
 	if (user) [last] = await sql`select shipping_address, phone from orders where user_id = ${user.id} and kind = 'shop' order by created_at desc limit 1`;
 	return {
 		bag,
-		ready: !!provider(),
 		whatsappReady: !!whatsappNumber(),
 		countries: s.shipping.countries.map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1])),
 		rates: s.shipping.rates,
@@ -38,10 +36,7 @@ export const actions = {
 		};
 		const back = (message, field) => fail(422, { message, field, v });
 		if (!allow(ev, 'checkout', 20, 30)) return back(TOO_MANY);
-		const method = str(f, 'method', 20);
-		const viaWhatsApp = method === 'whatsapp';
-		if (viaWhatsApp && !whatsappNumber()) return back('WhatsApp checkout is not available right now.');
-		if (!viaWhatsApp && !provider()) return back('Payments are not connected yet, so orders cannot be placed.');
+		if (!whatsappNumber()) return back('WhatsApp checkout is not available right now.');
 		if (!isEmail(v.email)) return back('Enter your email address.', 'email');
 		for (const [k, label] of [['name', 'your full name'], ['line1', 'the street and house number'], ['postcode', 'the postcode'], ['city', 'the town or city']]) if (!v[k]) return back(`Enter ${label}.`, k);
 		const s = await settings();
@@ -60,25 +55,11 @@ export const actions = {
 		}
 		if (v.letters) await subscribe(v.email, 'checkout').catch(() => {});
 		cookies.set('nv_order', order.id, { path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 3 });
-		if (viaWhatsApp) {
-			await sql`update orders set payment_provider = 'whatsapp', updated_at = now() where id = ${order.id}`;
-			await event(order.id, 'payment', 'Customer requested Instapay payment instructions through WhatsApp.');
-			const url = whatsappOrderUrl(order, bag.lines.map((l) => ({ ...l, quantity: l.qty })));
-			if (!url) return back('WhatsApp checkout is not available right now.');
-			redirect(303, url);
-		}
-		let pay;
-		try {
-			pay = await startPayment(order, bag.lines.map((l) => ({ title: [l.title, l.colour, l.size].filter(Boolean).join(', '), unit: l.unit, qty: l.qty })), {
-				description: `${s.site.wordmark} order ${order.number}`,
-				back: `/order/${order.number}?key=${order.access_key}`
-			});
-		} catch (e) {
-			if (e instanceof PaymentError) redirect(303, `/order/${order.number}?key=${order.access_key}&problem=1`);
-			throw e;
-		}
-		await sql`update orders set payment_provider = ${provider()}, payment_id = ${pay.id}, updated_at = now() where id = ${order.id}`;
-		await event(order.id, 'payment', `Payment started (${pay.id})`);
-		redirect(303, pay.url);
+		await sql`update orders set payment_provider = 'whatsapp', updated_at = now() where id = ${order.id}`;
+		const paymentMethod = v.country === 'EG' ? 'InstaPay' : 'bank transfer';
+		await event(order.id, 'payment', `Customer requested ${paymentMethod} instructions through WhatsApp.`);
+		const url = whatsappOrderUrl(order, bag.lines.map((l) => ({ ...l, quantity: l.qty })));
+		if (!url) return back('WhatsApp checkout is not available right now.');
+		redirect(303, url);
 	}
 };

@@ -33,7 +33,7 @@ export async function load({ params, url, locals, cookies }) {
 		order: {
 			number: o.number, kind: o.kind, status: o.status, email: o.email, currency: o.currency, subtotal: o.subtotal, shipping: o.shipping, total: o.total,
 			shipping_method: o.shipping_method, shipping_address: o.shipping_address, billing_address: o.billing_address, tracking: o.tracking,
-			created_at: o.created_at, paid_at: o.paid_at, started: !!o.payment_id
+			created_at: o.created_at, paid_at: o.paid_at, started: !!o.payment_id, payment_provider: o.payment_provider
 		},
 		items: items.map((i) => ({ title: i.title, colour: i.colour, size: i.size, qty: i.quantity, total: i.unit_price * i.quantity, image: i.image ? src({ path: i.image, widths: [540] }, 540) : null })),
 		request,
@@ -49,6 +49,7 @@ export const actions = {
 	pay: async ({ params, url, locals }) => {
 		const o = await find(params, url, locals);
 		if (o.status !== 'pending') return fail(409, { message: 'This order does not need paying.' });
+		if (o.kind === 'shop' && o.payment_provider === 'whatsapp') return fail(409, { message: 'Shop orders are paid by WhatsApp. Continue your WhatsApp chat for payment instructions.' });
 		if (!provider()) return fail(503, { message: 'Payments are not connected yet.' });
 		const s = await settings();
 		const items = await orderItems(o.id);
