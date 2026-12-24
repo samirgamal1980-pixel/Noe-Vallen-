@@ -5,7 +5,8 @@ import { settings } from '$lib/server/settings.js';
 import { createShopOrder, event } from '$lib/server/orders.js';
 import { subscribe } from '$lib/server/forms.js';
 import { allow, TOO_MANY } from '$lib/server/rate.js';
-import { isEmail, countryName } from '$lib/util.js';
+import { COUNTRIES } from '$lib/countries.js';
+import { isEmail } from '$lib/util.js';
 import { whatsappNumber, whatsappOrderUrl } from '$lib/server/whatsapp.js';
 
 export async function load({ locals, cookies }) {
@@ -15,7 +16,7 @@ export async function load({ locals, cookies }) {
 	return {
 		bag,
 		whatsappReady: !!whatsappNumber(),
-		countries: s.shipping.countries.map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1])),
+		countries: COUNTRIES.map(([code, name]) => [code, name]).sort((a, b) => a[1].localeCompare(b[1])),
 		rates: s.shipping.rates,
 		prefill: { email: user?.email || '', name: last?.shipping_address?.name || user?.name || '', phone: last?.phone || user?.phone || '', ...(last?.shipping_address || {}) },
 		seo: { title: 'Checkout', noindex: true }
