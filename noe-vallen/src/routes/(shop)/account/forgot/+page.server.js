@@ -10,7 +10,8 @@ export const actions = {
 		const email = String(f.get('email') || '').trim();
 		if (!isEmail(email)) return fail(422, { email, message: 'Enter an email address, for example name@example.com.' });
 		if (!allow(ev, 'forgot', 5, 60)) return fail(429, { email, message: TOO_MANY });
-		await ev.locals.supabase.auth.resetPasswordForEmail(email, { redirectTo: abs('/auth/confirm?next=/account/reset') });
+		const { error } = await ev.locals.supabase.auth.resetPasswordForEmail(email, { redirectTo: abs('/auth/confirm?next=/account/reset') });
+		if (error) console.error('[auth] Supabase password reset email failed:', error.code, error.message);
 		return { sent: email }; // the same answer whether or not the address has an account
 	}
 };
