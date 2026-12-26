@@ -1,6 +1,6 @@
 import { error, fail } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
-import { orderItems, event, mailShipped, mailConfirmation, markWhatsAppPaid } from '$lib/server/orders.js';
+import { cancelUnpaidShopOrder, orderItems, event, mailShipped, mailConfirmation, markWhatsAppPaid } from '$lib/server/orders.js';
 import { str } from '$lib/server/admin.js';
 
 export async function load({ params }) {
@@ -31,14 +31,30 @@ export const actions = {
 	status: async ({ request, params, locals }) => {
 		const f = await request.formData();
 		const to = str(f, 'to', 20);
-		const allowed = { completed: ['paid', 'shipped'], cancelled: ['pending', 'failed'], refunded: ['paid', 'shipped', 'completed'] };
+		const allowed = { completed: ['paid', 'shipped'], refunded: ['paid', 'shipped', 'completed'] };
+		const actor = (await locals.user()).email;
+		const note = str(f, 'note', 500);
+		if (to === 'cancelled') {
+			const [existing] = await sql`select kind from orders where id = ${params.id}`;
+			if (!existing) return fail(404, { message: 'Order not found.' });
+			let cancelled = false;
+			if (existing.kind === 'shop') {
+				cancelled = await cancelUnpaidShopOrder(params.id);
+			} else {
+				const [o] = await sql`update orders set status = 'cancelled', updated_at = now()
+					where id = ${params.id} and status in ('pending', 'failed') returning id`;
+				cancelled = !!o;
+			}
+			if (!cancelled) return fail(409, { message: 'This change is not possible for the order as it is now.' });
+			await event(params.id, to, `Marked ${to}${note ? `: ${note}` : ''}. By ${actor}`);
+			return { done: `Marked as ${to}.` };
+		}
 		if (!allowed[to]) return fail(422, { message: 'Unknown status.' });
 		const [o] = await sql`update orders set status = ${to},
 			refunded_at = case when ${to} = 'refunded' then now() else refunded_at end,
 			updated_at = now() where id = ${params.id} and status = any(${allowed[to]}) returning id`;
 		if (!o) return fail(409, { message: 'This change is not possible for the order as it is now.' });
-		const note = str(f, 'note', 500);
-		await event(o.id, to, `Marked ${to}${note ? `: ${note}` : ''}. By ${(await locals.user()).email}${to === 'refunded' ? '. Refund through the original payment method before recording this full refund.' : ''}`);
+		await event(o.id, to, `Marked ${to}${note ? `: ${note}` : ''}. By ${actor}${to === 'refunded' ? '. Refund through the original payment method before recording this full refund.' : ''}`);
 		return { done: `Marked as ${to}.` };
 	},
 	resend: async ({ params }) => {

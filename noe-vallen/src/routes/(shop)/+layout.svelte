@@ -8,6 +8,7 @@
 	import BagDrawer from '$lib/components/BagDrawer.svelte';
 	import SearchDialog from '$lib/components/SearchDialog.svelte';
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
+	import VisitorAnalytics from '$lib/components/VisitorAnalytics.svelte';
 	import { ui, wishLoad, consentLoad } from '$lib/state.svelte.js';
 
 	let { data, children } = $props();
@@ -46,5 +47,6 @@
 
 <BagDrawer bag={data.bag} site={data.site} />
 <SearchDialog site={data.site} />
+<VisitorAnalytics />
 {#if data.site.cookie}<CookieBanner text={data.site.cookie} />{/if}
 <div class={['toast', ui.toastOn && 'is-on']} role="status" aria-live="polite">{ui.toast}</div>

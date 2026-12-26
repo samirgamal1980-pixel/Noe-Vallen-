@@ -25,7 +25,7 @@ export async function cards(ids) {
 	if (!ids.length) return [];
 	const [products, variants, images, map, s] = await Promise.all([
 		sql`select id, slug, title, price, compare_at from products where id = any(${ids}) and status = 'active'`,
-		sql`select id, product_id, colour, size, price, stock from variants where product_id = any(${ids}) order by sort, size`,
+		sql`select id, product_id, colour, size, price, stock - reserved as stock from variants where product_id = any(${ids}) order by sort, size`,
 		sql`select pi.product_id, pi.colour, ${MEDIA()} from product_images pi join media m on m.id = pi.media_id where pi.product_id = any(${ids}) order by pi.sort`,
 		colours(),
 		settings()
@@ -117,7 +117,7 @@ async function summaries(where) {
 			coalesce(max(coalesce(v.price, p.price)), p.price)::int as max_price,
 			coalesce(array_remove(array_agg(distinct v.colour), ''), '{}') as colours,
 			coalesce(array_remove(array_agg(distinct v.size), ''), '{}') as sizes,
-			coalesce(bool_or(v.stock > 0), false) as in_stock,
+			coalesce(bool_or(v.stock - v.reserved > 0), false) as in_stock,
 			(select count(*)::int from order_items i join orders o on o.id = i.order_id where i.product_id = p.id and o.status in ('paid', 'shipped', 'completed')) as sold,
 			(select string_agg(c.title, ' ') from product_categories pc join categories c on c.id = pc.category_id where pc.product_id = p.id) as cats
 		from products p left join variants v on v.product_id = p.id
@@ -228,7 +228,7 @@ export async function product(slug, { preview = false } = {}) {
 	const [p] = await sql`select * from products where slug = ${slug} and (status = 'active' or ${preview})`;
 	if (!p) return null;
 	const [variants, images, cats, links, reviews, map] = await Promise.all([
-		sql`select id, colour, size, sku, coalesce(price, ${p.price})::int as price, stock from variants where product_id = ${p.id} order by sort, size`,
+		sql`select id, colour, size, sku, coalesce(price, ${p.price})::int as price, stock - reserved as stock from variants where product_id = ${p.id} order by sort, size`,
 		sql`select pi.colour, ${MEDIA()} from product_images pi join media m on m.id = pi.media_id where pi.product_id = ${p.id} order by pi.sort`,
 		sql`with recursive up as (
 				select c.id, c.slug, c.title, c.parent_id, c.kind, 0 as d, c.id as start from categories c join product_categories pc on pc.category_id = c.id where pc.product_id = ${p.id}

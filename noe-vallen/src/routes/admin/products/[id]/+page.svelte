@@ -78,7 +78,7 @@
 				<h2>Variants</h2>
 				<p class="ad-quiet">One row for each colour and size you sell. Leave price empty to use the product price; leave cost override empty to use the product's default unit cost.</p>
 				<table class="ad-table ad-vars">
-					<thead><tr><th>Colour</th><th>Size</th><th>SKU</th><th>Price</th><th>Cost override</th><th>Stock</th><th></th></tr></thead>
+					<thead><tr><th>Colour</th><th>Size</th><th>SKU</th><th>Price</th><th>Cost override</th><th>On hand</th><th></th></tr></thead>
 					<tbody>
 						{#each variants as v, i}
 							<tr>
@@ -87,7 +87,7 @@
 								<td><input class="ad-in" bind:value={v.sku} aria-label="SKU" /></td>
 								<td><input class="ad-in" bind:value={v.price} inputmode="decimal" style="width:90px" aria-label="Price" /></td>
 								<td><input class="ad-in" bind:value={v.cost_price} inputmode="decimal" style="width:90px" aria-label="Unit cost override" /></td>
-								<td><input class="ad-in" type="number" min="0" bind:value={v.stock} style="width:80px" aria-label="Stock" /></td>
+								<td><input class="ad-in" type="number" min="0" bind:value={v.stock} style="width:80px" aria-label="On-hand stock" /><small class="ad-quiet">{v.reserved || 0} reserved</small></td>
 								<td><button class="ad-link ad-link--danger" type="button" onclick={() => variants.splice(i, 1)}>Remove</button></td>
 							</tr>
 						{/each}

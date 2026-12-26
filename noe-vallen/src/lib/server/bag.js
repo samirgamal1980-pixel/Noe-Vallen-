@@ -29,7 +29,7 @@ export function writeBag(cookies, lines) {
 
 async function variantsFor(ids) {
 	if (!ids.length) return [];
-	return sql`select v.id, v.product_id, v.colour, v.size, v.sku, v.stock, coalesce(v.price, p.price)::int as price,
+	return sql`select v.id, v.product_id, v.colour, v.size, v.sku, v.stock - v.reserved as stock, coalesce(v.price, p.price)::int as price,
 			p.title, p.slug, p.status,
 			(select json_build_object('id', m.id, 'path', m.path, 'width', m.width, 'height', m.height, 'widths', m.widths, 'alt', m.alt)
 				from product_images pi join media m on m.id = pi.media_id

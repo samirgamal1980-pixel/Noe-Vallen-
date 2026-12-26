@@ -12,20 +12,20 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
 ## What you get
 
 - **The shop.** Home, Women and Men pages, collections with filters and sorting, product pages with colours, sizes and a size guide, search, the bag, wishlist, recently viewed pieces and the journal.
-- **Checkout.** Shop checkout opens WhatsApp with order details: InstaPay instructions for Egypt and bank-transfer instructions internationally. Payments are manually verified.
+- **Checkout.** Shop checkout opens WhatsApp with order details: InstaPay instructions for Egypt and bank-transfer instructions internationally. Payments are manually verified. Variant inventory is reserved when the order is placed, released on cancellation/expiry, and deducted from on-hand stock when paid.
 - **Customer accounts.** Orders, bespoke requests, wishlist, password reset and account deletion.
 - **The bespoke dress service.** An eight-step request form with private reference images and private measurements.
 - **The atelier desk.** Nine statuses, internal notes, quotations split into deposit and final payment, and payment links.
 - **Newsletter.** Sign-ups are confirmed by email, and you can export them as a CSV file.
 - **Back-in-stock emails, contact form and reviews.** Reviews come from verified buyers only, after your team publishes them.
-- **Admin at `/admin`.** Orders, the atelier desk, products, collections, finance, pages built from sections, the journal, menus, photographs, reviews, messages, the team, settings and the demo content.
+- **Admin at `/admin`.** Orders, the atelier desk, products, collections, finance, consent-based visitor counts, pages built from sections, the journal, menus, photographs, reviews, messages, the team, settings and the demo content.
 
 ## 1. Create the Supabase project
 
 1. At supabase.com, create a project. Pick the region closest to your customers (for the Netherlands, a European one). Write the database password down.
 2. **Create the tables.**
    1. Open **SQL Editor → New query**.
-   2. Run every migration in `supabase/migrations/` in timestamp order, once each. For this project, run `20261221000000_noe_vallen.sql`, then `20261224180000_finance_foundation.sql`.
+   2. Run every migration in `supabase/migrations/` in timestamp order, once each. For this project, run `20261221000000_noe_vallen.sql`, `20261224180000_finance_foundation.sql`, `20261226115000_site_visitors.sql`, then `20261226122000_stock_reservations.sql`.
 
    The initial migration creates:
    - the tables (every one locked against the public Data API);
@@ -33,6 +33,10 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
    - the two storage buckets: `media`, which is public and holds your photographs, and `bespoke`, which is private and holds the customers' reference images.
 
    The finance migration adds optional product costs, order cost snapshots, refund timestamps, and owner-managed audited expenses.
+
+   The visitor migration adds owner-only daily and monthly counts. Analytics is recorded only after a visitor allows analytics cookies; it stores a random first-party visitor ID and visit date, not IP addresses or page URLs. Records older than 400 days are cleaned up monthly.
+
+   The stock migration tracks reserved quantities separately from on-hand inventory, prevents unpaid orders from overselling available variants, consumes reservations on payment and releases them on cancellation or expiry. It backfills existing unpaid orders only where stock is available; any older unpaid order that cannot be reserved is flagged for owner review if payment later arrives. Test it in staging with `supabase/tests/stock_reservations.sql` before deploying the matching application code.
 
    For an existing installation, do not rerun migrations it already has. Back up the database, then apply only the newer timestamped files before deploying code that uses them.
 3. **Collect the keys and the connection string.**
@@ -140,6 +144,7 @@ Without the demo, start with **Pages → New page**:
    Have the legal texts checked for the countries you sell to.
 5. **Settings → Products:** the size tables.
 6. **Remove the demo**, add your own products and photographs, and test a real order with a small amount.
+7. Before any production order, apply and verify all pending migrations in staging, run the stock-reservation SQL test there, and confirm a full checkout/cancellation/expiry flow. The SQL test rolls back its sample records.
 
 ## Day to day
 
@@ -160,6 +165,7 @@ Without the demo, start with **Pages → New page**:
   - Measurements and reference images are only visible in the atelier desk and the customer's own account. They never appear in emails.
   - Closed requests are deleted with their images after the period you set (24 months by default).
   - Customers can delete their account under Account details.
+  - Visitor counts are collected only when analytics consent is enabled. Visitors can withdraw consent in Cookie settings; this removes that browser's recorded visitor rows and cookie.
 - **Security.**
   - The browser never reads the database directly. Every table has Row Level Security switched on with no public access, and the shop's server reads the database through `DATABASE_URL`.
   - Cross-site form posts are refused.

@@ -15,6 +15,9 @@
 	<span class={['ad-badge', o.status === 'paid' && 'ad-badge--hot']}>{STATUS[o.status]}</span>
 </div>
 {#if form?.message}<p class="ad-box ad-err">{form.message}</p>{:else if form?.done}<p class="ad-ok" role="status">{form.done}</p>{/if}
+{#if o.kind === 'shop' && ['paid', 'shipped', 'completed'].includes(o.status) && !o.stock_held}
+	<p class="ad-box ad-warn" role="alert">Payment is confirmed, but stock could not be allocated automatically. Resolve inventory before fulfilling this order.</p>
+{/if}
 <div class="ad-cols ad-cols--wide">
 	<div>
 		<div class="ad-box">

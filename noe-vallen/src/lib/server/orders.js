@@ -30,10 +30,12 @@ export async function createShopOrder({ bag, f, user }) {
 	const address = { name: f.name, line1: f.line1, line2: f.line2, postcode: f.postcode, city: f.city, region: f.region, country: f.country };
 	return sql.begin(async (tx) => {
 		// stock is checked again inside the transaction, with the rows locked
-		const vs = await tx`select v.id, v.stock, coalesce(v.cost_price, p.cost_price) as cost_price from variants v join products p on p.id = v.product_id where v.id = any(${bag.lines.map((l) => l.key)}) for update of v`;
+		const vs = await tx`select v.id, v.stock - v.reserved as stock, coalesce(v.cost_price, p.cost_price) as cost_price from variants v join products p on p.id = v.product_id where v.id = any(${bag.lines.map((l) => l.key)}) order by v.id for update of v`;
+		const quantities = new Map();
+		for (const line of bag.lines) quantities.set(line.key, (quantities.get(line.key) || 0) + line.qty);
 		for (const l of bag.lines) {
 			const v = vs.find((x) => x.id === l.key);
-			if (!v || v.stock < l.qty) throw new Error(`${l.title}${l.size ? ', ' + l.size : ''} is no longer available in that quantity. Change it in your bag, then check out again.`);
+			if (!v || v.stock < quantities.get(l.key)) throw new Error(`${l.title}${l.size ? ', ' + l.size : ''} is no longer available in that quantity. Change it in your bag, then check out again.`);
 		}
 		const [o] = await tx`insert into orders (kind, user_id, email, phone, currency, subtotal, shipping, total, shipping_method, shipping_address, billing_address, note)
 			values ('shop', ${user?.id || null}, ${f.email.toLowerCase()}, ${f.phone || null}, ${s.site.currency}, ${bag.subtotal}, ${rate.price}, ${bag.subtotal + rate.price},
@@ -43,7 +45,7 @@ export async function createShopOrder({ bag, f, user }) {
 			await tx`insert into order_items (order_id, product_id, variant_id, title, colour, size, sku, image, unit_price, unit_cost_snapshot, quantity)
 				values (${o.id}, ${l.product_id}, ${l.key}, ${l.title}, ${l.colour || null}, ${l.size || null}, ${l.sku || null}, ${l.image?.path ? l.image.path : null}, ${l.unit}, ${variant.cost_price}, ${l.qty})`;
 		}
-		await tx`insert into order_events (order_id, kind, detail) values (${o.id}, 'created', 'Order placed, waiting for payment')`;
+		await tx`insert into order_events (order_id, kind, detail) values (${o.id}, 'created', 'Order placed, stock reserved; waiting for payment')`;
 		return o;
 	});
 }
@@ -68,31 +70,57 @@ export async function syncOrder(order) {
 
 /** A payment has arrived. Safe to call more than once: the second call changes nothing. */
 export async function markPaid(orderId, st) {
-	const [o] = await sql`select * from orders where id = ${orderId}`;
-	if (!o) return;
-	if (st.amount !== o.total || String(st.currency).toUpperCase() !== o.currency) {
-		await event(o.id, 'payment', `A payment of ${money(st.amount, st.currency || o.currency)} did not match the order total. Check it with the payment provider.`);
-		return;
-	}
-	const next = o.kind === 'bespoke' ? 'completed' : 'paid';
-	const [u] = await sql`update orders set status = ${next}, paid_at = now(), updated_at = now() where id = ${o.id} and status in ('pending', 'failed') returning *`;
-	if (!u) return;
-	await finishPayment(u, `Paid: ${money(o.total, o.currency)}`);
+	const paid = await sql.begin(async (tx) => {
+		const [o] = await tx`select * from orders where id = ${orderId} for update`;
+		if (!o) return null;
+		if (st.amount !== o.total || String(st.currency).toUpperCase() !== o.currency) {
+			await tx`insert into order_events (order_id, kind, detail)
+				values (${o.id}, 'payment', ${`A payment of ${money(st.amount, st.currency || o.currency)} did not match the order total. Check it with the payment provider.`})`;
+			return null;
+		}
+		const next = o.kind === 'bespoke' ? 'completed' : 'paid';
+		const [updated] = await tx`update orders set status = ${next}, paid_at = now(), updated_at = now()
+			where id = ${o.id} and status in ('pending', 'failed') returning *`;
+		if (!updated) return null;
+		if (updated.kind === 'shop') {
+			const [stock] = await tx`select public.nv_take_stock(${updated.id}) as taken`;
+			if (!stock?.taken) await tx`insert into order_events (order_id, kind, detail)
+				values (${updated.id}, 'inventory', 'Payment confirmed, but stock could not be allocated automatically. Owner review is required before fulfillment.')`;
+		}
+		await tx`insert into order_events (order_id, kind, detail)
+			values (${updated.id}, 'paid', ${`Paid: ${money(o.total, o.currency)}`})`;
+		return updated;
+	});
+	if (paid) await finishPayment(paid);
 }
 
 /** Record an owner-confirmed WhatsApp payment for a pending shop order. */
 export async function markWhatsAppPaid(orderId, actor) {
-	const [o] = await sql`update orders set status = 'paid', paid_at = now(), updated_at = now()
-		where id = ${orderId} and kind = 'shop' and payment_provider = 'whatsapp' and status = 'pending' returning *`;
-	if (!o) return false;
-	await finishPayment(o, `WhatsApp payment confirmed manually. By ${actor}`);
+	const paid = await sql.begin(async (tx) => {
+		const [o] = await tx`select * from orders where id = ${orderId} for update`;
+		if (!o || o.kind !== 'shop' || o.payment_provider !== 'whatsapp' || o.status !== 'pending') return null;
+		const [updated] = await tx`update orders set status = 'paid', paid_at = now(), updated_at = now()
+			where id = ${o.id} and status = 'pending' returning *`;
+		if (!updated) return null;
+		const [stock] = await tx`select public.nv_take_stock(${updated.id}) as taken`;
+		if (!stock?.taken) await tx`insert into order_events (order_id, kind, detail)
+			values (${updated.id}, 'inventory', 'Payment confirmed, but stock could not be allocated automatically. Owner review is required before fulfillment.')`;
+		await tx`insert into order_events (order_id, kind, detail)
+			values (${updated.id}, 'paid', ${`WhatsApp payment confirmed manually. By ${actor}`})`;
+		return updated;
+	});
+	if (!paid) return false;
+	await finishPayment(paid);
 	return true;
 }
 
-async function finishPayment(o, detail) {
-	await event(o.id, 'paid', detail);
+export async function cancelUnpaidShopOrder(orderId) {
+	const [result] = await sql`select public.nv_cancel_unpaid_shop_order(${orderId}::uuid) as cancelled`;
+	return !!result?.cancelled;
+}
+
+async function finishPayment(o) {
 	if (o.kind === 'shop') {
-		await sql`select nv_take_stock(${o.id})`;
 		await mailConfirmation(o);
 		await mailTeamOrder(o);
 	} else {

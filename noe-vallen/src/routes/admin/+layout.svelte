@@ -8,7 +8,7 @@
 		{ label: 'Catalogue', links: [['/admin/products', 'Products'], ['/admin/collections', 'Collections'], ['/admin/reviews', 'Reviews', data.counts.reviews]] },
 		{ label: 'Content', links: [['/admin/pages', 'Pages'], ['/admin/journal', 'Journal'], ['/admin/menus', 'Menus'], ['/admin/media', 'Photographs']] },
 		{ label: 'Customer care', links: [['/admin/messages', 'Messages', data.counts.messages], ['/admin/letters', 'Newsletter']] },
-		{ label: 'Business', links: [...(data.user.role === 'owner' ? [['/admin/finance', 'Finance']] : []), ['/admin/team', 'Team'], ['/admin/settings', 'Settings'], ['/admin/demo', 'Demo content']] }
+		{ label: 'Business', links: [...(data.user.role === 'owner' ? [['/admin/finance', 'Finance'], ['/admin/visitors', 'Visitors']] : []), ['/admin/team', 'Team'], ['/admin/settings', 'Settings'], ['/admin/demo', 'Demo content']] }
 	]);
 	const on = (href) => (href === '/admin' ? page.url.pathname === '/admin' : page.url.pathname.startsWith(href));
 </script>

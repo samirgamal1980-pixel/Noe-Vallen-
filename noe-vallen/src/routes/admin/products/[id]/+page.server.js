@@ -21,7 +21,7 @@ export async function load({ params }) {
 	if (!p) error(404, 'Product not found');
 	const [images, variants, pc, links] = await Promise.all([
 		sql`select pi.colour, m.id, m.path, m.width, m.height, m.widths, m.alt from product_images pi join media m on m.id = pi.media_id where pi.product_id = ${p.id} order by pi.sort`,
-		sql`select id, colour, size, sku, price, cost_price, stock from variants where product_id = ${p.id} order by sort, size`,
+		sql`select id, colour, size, sku, price, cost_price, stock, reserved from variants where product_id = ${p.id} order by sort, size`,
 		sql`select category_id from product_categories where product_id = ${p.id}`,
 		sql`select linked_id, kind from product_links where product_id = ${p.id} order by sort`
 	]);
@@ -94,7 +94,11 @@ export const actions = {
 				// park existing combinations so a swap of two sizes does not clash
 				await tx`update variants set colour = colour || '#' || id, size = size || '#' where product_id = ${id}`;
 				for (const x of variants) {
-					if (x.id) await tx`update variants set colour = ${x.colour}, size = ${x.size}, sku = ${x.sku}, price = ${x.price}, cost_price = ${x.cost_price}, stock = ${x.stock}, sort = ${x.sort} where id = ${x.id} and product_id = ${id}`;
+					if (x.id) {
+						const [updated] = await tx`update variants set colour = ${x.colour}, size = ${x.size}, sku = ${x.sku}, price = ${x.price}, cost_price = ${x.cost_price}, stock = ${x.stock}, sort = ${x.sort}
+							where id = ${x.id} and product_id = ${id} and reserved <= ${x.stock} returning id`;
+						if (!updated) throw Object.assign(new Error('A variant no longer exists or its on-hand stock is below the quantity reserved for pending orders.'), { code: 'NV_STOCK_RESERVED' });
+					}
 					else await tx`insert into variants (product_id, colour, size, sku, price, cost_price, stock, sort) values (${id}, ${x.colour}, ${x.size}, ${x.sku}, ${x.price}, ${x.cost_price}, ${x.stock}, ${x.sort})`;
 				}
 				await tx`delete from product_images where product_id = ${id}`;
@@ -106,6 +110,7 @@ export const actions = {
 			});
 		} catch (e) {
 			if (e.code === '23505') return fail(422, { message: 'Another product already uses this address.' });
+			if (e.code === '23503' || e.code === '23514' || e.code === 'NV_STOCK_RESERVED') return fail(409, { message: 'A variant cannot be removed or set below its reserved quantity while an unpaid order is open. Cancel the order or adjust the stock after it is resolved.' });
 			throw e;
 		}
 		refresh();

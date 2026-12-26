@@ -1,7 +1,7 @@
 // Background tasks of the running server: payment checks, stock alerts, clean-up.
 import { building } from '$app/environment';
 import { sql } from './db.js';
-import { syncOrder } from './orders.js';
+import { cancelUnpaidShopOrder, event, syncOrder } from './orders.js';
 import { sendStockAlerts } from './forms.js';
 import { retention } from './bespoke.js';
 import { provider } from './payments.js';
@@ -19,7 +19,12 @@ async function every10() {
 
 async function daily() {
 	// Unpaid shop orders are cancelled after three days; payment links for bespoke work stay open.
-	await sql`update orders set status = 'cancelled', updated_at = now() where kind = 'shop' and status = 'pending' and created_at < now() - interval '3 days'`;
+	const expired = await sql`select id from orders where kind = 'shop' and status = 'pending' and created_at < now() - interval '3 days' order by created_at`;
+	for (const order of expired) {
+		if (await cancelUnpaidShopOrder(order.id)) {
+			await event(order.id, 'cancelled', 'Unpaid order expired after three days; reserved stock released.');
+		}
+	}
 	const n = await retention();
 	if (n) console.info(`[retention] ${n} closed bespoke request(s) deleted`);
 }

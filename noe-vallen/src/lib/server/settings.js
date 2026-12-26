@@ -31,7 +31,7 @@ export const DEFAULTS = {
 		sizes_men: 'Size|EU|Chest|Waist|Hips\nXS|44|86-89|73-76|89-92\nS|46|90-94|77-81|93-96\nM|48|95-99|82-86|97-100\nL|50|100-104|87-91|101-105\nXL|52|105-110|92-97|106-110',
 		sizes_note: 'Example measurements. Replace them with your own size chart before launch.',
 		cookie_banner: true,
-		cookie_text: 'We use essential cookies to run the shop. With your permission we also use cookies to understand visits and to show our collections elsewhere.',
+		cookie_text: 'We use essential cookies to run the shop. With your permission, we use a first-party analytics cookie to count unique visitors; we do not store IP addresses or page URLs. Marketing cookies help us show our collections elsewhere.',
 		show_demo: true,
 		demo_notice: 'Demo content: the products, prices, texts and computer-made images are placeholders.',
 		stories: [

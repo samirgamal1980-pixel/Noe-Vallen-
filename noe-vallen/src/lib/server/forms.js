@@ -46,7 +46,7 @@ export async function contact(m) {
 }
 
 export async function wantStock(email, variantId) {
-	const [v] = await sql`select v.id, v.stock, p.status from variants v join products p on p.id = v.product_id where v.id = ${variantId}`;
+	const [v] = await sql`select v.id, v.stock - v.reserved as stock, p.status from variants v join products p on p.id = v.product_id where v.id = ${variantId}`;
 	if (!v || v.status !== 'active') return 'gone';
 	await sql`insert into stock_alerts (email, variant_id) values (${email.trim().toLowerCase()}, ${variantId}) on conflict do nothing`;
 	return 'ok';
@@ -56,7 +56,7 @@ export async function wantStock(email, variantId) {
 export async function sendStockAlerts() {
 	const due = await sql`select a.id, a.email, v.colour, v.size, p.title, p.slug from stock_alerts a
 		join variants v on v.id = a.variant_id join products p on p.id = v.product_id
-		where a.sent_at is null and v.stock > 0 and p.status = 'active' limit 200`;
+		where a.sent_at is null and v.stock - v.reserved > 0 and p.status = 'active' limit 200`;
 	for (const a of due) {
 		const what = [a.title, a.colour, a.size].filter(Boolean).join(', ');
 		await send({

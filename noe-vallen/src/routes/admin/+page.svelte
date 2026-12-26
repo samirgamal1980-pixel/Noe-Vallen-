@@ -24,6 +24,7 @@
 	<div><b>{data.t.open_requests}</b><span>Open bespoke requests</span></div>
 	<div><b>{data.t.products}</b><span>Products for sale</span></div>
 	<div><b>{data.t.letters}</b><span>Newsletter readers</span></div>
+	{#if data.owner}<div><b>{data.visitors}</b><span><a href="/admin/visitors">Unique visitors, last 30 days</a></span></div>{/if}
 </div>
 <div class="ad-cols">
 	<section class="ad-box">
