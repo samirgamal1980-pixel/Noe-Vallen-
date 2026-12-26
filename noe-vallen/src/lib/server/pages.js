@@ -2,9 +2,10 @@
 import { error } from '@sveltejs/kit';
 import { sql } from './db.js';
 import { prepare } from './sections.js';
+import { canAccessAdminPath } from '$lib/admin-permissions.js';
 
 export async function loadPage(slug, { user } = {}) {
-	const staff = user && (user.role === 'staff' || user.role === 'owner');
+	const staff = user && canAccessAdminPath(user.role, '/admin/pages');
 	const [p] = await sql`select * from pages where slug = ${slug} and (status = 'published' or ${!!staff})`;
 	if (!p) error(404, 'Page not found');
 	const { sections, h1, overlay } = await prepare(p.sections);

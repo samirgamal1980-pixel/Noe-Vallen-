@@ -1,5 +1,6 @@
 import { sql } from '$lib/server/db.js';
 import { settings } from '$lib/server/settings.js';
+import { canAccessAdminPath } from '$lib/admin-permissions.js';
 
 export async function load({ locals }) {
 	const user = await locals.user();
@@ -11,5 +12,15 @@ export async function load({ locals }) {
 			(select count(*)::int from contact_messages where not handled) as messages`,
 		settings()
 	]);
-	return { user, counts: n, wordmark: s.site.wordmark, currency: s.site.currency };
+	return {
+		user,
+		counts: {
+			orders: canAccessAdminPath(user.role, '/admin/orders') ? n.orders : 0,
+			bespoke: canAccessAdminPath(user.role, '/admin/bespoke') ? n.bespoke : 0,
+			reviews: canAccessAdminPath(user.role, '/admin/reviews') ? n.reviews : 0,
+			messages: canAccessAdminPath(user.role, '/admin/messages') ? n.messages : 0
+		},
+		wordmark: s.site.wordmark,
+		currency: s.site.currency
+	};
 }

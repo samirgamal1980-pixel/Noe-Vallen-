@@ -5,6 +5,7 @@ import { orderItems, syncOrder, event } from '$lib/server/orders.js';
 import { provider, startPayment, PaymentError } from '$lib/server/payments.js';
 import { writeBag } from '$lib/server/bag.js';
 import { src } from '$lib/img.js';
+import { canAccessAdminPath } from '$lib/admin-permissions.js';
 
 async function find(params, url, locals) {
 	const n = parseInt(params.number, 10);
@@ -13,7 +14,7 @@ async function find(params, url, locals) {
 	if (!o) error(404, 'Order not found');
 	const user = await locals.user();
 	const key = url.searchParams.get('key') || '';
-	const mine = (key && key === o.access_key) || (user && (user.id === o.user_id || user.role === 'staff' || user.role === 'owner'));
+	const mine = (key && key === o.access_key) || (user && (user.id === o.user_id || canAccessAdminPath(user.role, '/admin/orders')));
 	if (!mine) error(404, 'Order not found');
 	return o;
 }

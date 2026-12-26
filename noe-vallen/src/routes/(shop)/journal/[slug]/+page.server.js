@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
 import { prepare } from '$lib/server/sections.js';
 import { demoPreview, previewJournalPost } from '$lib/server/demo-preview.js';
+import { canAccessAdminPath } from '$lib/admin-permissions.js';
 
 export async function load({ params, locals }) {
 	if (demoPreview()) {
@@ -10,7 +11,7 @@ export async function load({ params, locals }) {
 		error(404, 'Story not found');
 	}
 	const user = await locals.user();
-	const staff = user && (user.role === 'staff' || user.role === 'owner');
+	const staff = user && canAccessAdminPath(user.role, '/admin/journal');
 	const [p] = await sql`select p.*, m.path, m.width, m.height, m.widths, m.alt from posts p left join media m on m.id = p.cover_id
 		where p.slug = ${params.slug} and ((p.status = 'published' and p.published_at <= now()) or ${!!staff})`;
 	if (!p) error(404, 'Story not found');

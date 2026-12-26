@@ -107,13 +107,21 @@ export async function addToBag(id, qty = 1) {
 
 /* ---------- cookies: stored in this browser; other scripts can listen for the "nv:consent" event */
 export const consent = $state({ asked: true, choice: null });
+function writeConsentCookie(c) {
+	if (typeof document === 'undefined') return;
+	const value = `a${Number(!!c.analytics)}m${Number(!!c.marketing)}`;
+	const secure = location.protocol === 'https:' ? '; Secure' : '';
+	document.cookie = `nv_consent=${value}; Path=/; Max-Age=${60 * 60 * 24 * 400}; SameSite=Lax${secure}`;
+}
 export function consentLoad() {
 	consent.choice = read('consent', null);
 	consent.asked = !!consent.choice;
+	if (consent.choice) writeConsentCookie(consent.choice);
 }
 export function setConsent(c) {
 	consent.choice = { ...c, at: Date.now() };
 	consent.asked = true;
 	write('consent', consent.choice);
+	writeConsentCookie(consent.choice);
 	document.dispatchEvent(new CustomEvent('nv:consent', { detail: c }));
 }

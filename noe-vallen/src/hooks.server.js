@@ -1,8 +1,9 @@
 import { createServerClient } from '@supabase/ssr';
 import { env as pub } from '$env/dynamic/public';
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
 import { startJobs } from '$lib/server/jobs.js';
+import { canAccessAdminPath } from '$lib/admin-permissions.js';
 
 startJobs();
 
@@ -42,7 +43,7 @@ export async function handle({ event, resolve }) {
 	if (event.url.pathname.startsWith('/admin')) {
 		const u = await event.locals.user();
 		if (!u) redirect(303, '/account/login?next=' + encodeURIComponent(event.url.pathname + event.url.search));
-		if (u.role !== 'staff' && u.role !== 'owner') redirect(303, '/account');
+		if (!canAccessAdminPath(u.role, event.url.pathname)) error(403, 'Your team role does not have access to this admin area.');
 	}
 
 	const response = await resolve(event, {

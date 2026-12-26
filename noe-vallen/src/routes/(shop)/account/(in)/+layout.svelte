@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import { isAdminRole } from '$lib/admin-permissions.js';
 	let { data, children } = $props();
 	const links = [['/account', 'Overview'], ['/account/orders', 'Orders'], ['/account/bespoke', 'Bespoke requests'], ['/wishlist', 'Wishlist'], ['/account/details', 'Account details']];
 </script>
@@ -12,7 +13,7 @@
 		<nav class="acc-nav" aria-label="Account">
 			<ul>
 				{#each links as [href, label]}<li><a {href} aria-current={page.url.pathname === href ? 'page' : undefined}>{label}</a></li>{/each}
-				{#if data.me.role === 'owner' || data.me.role === 'staff'}<li><a href="/admin">Shop admin</a></li>{/if}
+				{#if isAdminRole(data.me.role)}<li><a href="/admin">Shop admin</a></li>{/if}
 				<li><form method="POST" action="/account/logout"><button type="submit" style="padding-block:12px">Sign out</button></form></li>
 			</ul>
 		</nav>

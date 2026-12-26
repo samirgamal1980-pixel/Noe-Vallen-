@@ -18,14 +18,14 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
 - **The atelier desk.** Nine statuses, internal notes, quotations split into deposit and final payment, and payment links.
 - **Newsletter.** Sign-ups are confirmed by email, and you can export them as a CSV file.
 - **Back-in-stock emails, contact form and reviews.** Reviews come from verified buyers only, after your team publishes them.
-- **Admin at `/admin`.** Orders, the atelier desk, products, collections, finance, consent-based visitor counts, pages built from sections, the journal, menus, photographs, reviews, messages, the team, settings and the demo content.
+- **Role-based Admin at `/admin`.** Owner, Super Admin, Store Manager, Marketing Manager and Support Agent access only their assigned areas. The owner controls team roles and finance. The Visitors & views report shows consent-based daily/monthly visitors and page/product views.
 
 ## 1. Create the Supabase project
 
 1. At supabase.com, create a project. Pick the region closest to your customers (for the Netherlands, a European one). Write the database password down.
 2. **Create the tables.**
    1. Open **SQL Editor → New query**.
-   2. Run every migration in `supabase/migrations/` in timestamp order, once each. For this project, run `20261221000000_noe_vallen.sql`, `20261224180000_finance_foundation.sql`, `20261226115000_site_visitors.sql`, then `20261226122000_stock_reservations.sql`.
+   2. Run every migration in `supabase/migrations/` in timestamp order, once each. For this project, run `20261221000000_noe_vallen.sql`, `20261224180000_finance_foundation.sql`, `20261226115000_site_visitors.sql`, `20261226122000_stock_reservations.sql`, then `20261226130000_analytics_and_admin_roles.sql`.
 
    The initial migration creates:
    - the tables (every one locked against the public Data API);
@@ -34,7 +34,11 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
 
    The finance migration adds optional product costs, order cost snapshots, refund timestamps, and owner-managed audited expenses.
 
-   The visitor migration adds owner-only daily and monthly counts. Analytics is recorded only after a visitor allows analytics cookies; it stores a random first-party visitor ID and visit date, not IP addresses or page URLs. Records older than 400 days are cleaned up monthly.
+   The visitor migration adds daily and monthly visitor counts. Analytics is recorded only after Analytics consent; it stores a random first-party visitor ID and visit date.
+
+   The analytics/roles migration adds page/product view events and granular admin roles, changes existing `staff` accounts to the least-privilege `store_manager` role, and adds a role-change audit log. Page paths and product views are recorded only after Analytics consent. A raw IP address is added to an event only when Marketing consent is also enabled; daily server cleanup clears IPs after 365 days and deletes view events after 400 days. Withdrawing Analytics deletes that browser's visitor and view history; withdrawing Marketing clears that browser's stored IP addresses.
+
+   Before enabling Marketing consent in production, configure `ADDRESS_HEADER` and `XFF_DEPTH` for Hostinger's trusted reverse-proxy chain. The app refuses to store marketing IPs in production if `ADDRESS_HEADER` is unset. Never trust a forwarding header unless the hosting proxy controls it. Review and legally validate the privacy policy before collecting this data.
 
    The stock migration tracks reserved quantities separately from on-hand inventory, prevents unpaid orders from overselling available variants, consumes reservations on payment and releases them on cancellation or expiry. It backfills existing unpaid orders only where stock is available; any older unpaid order that cannot be reserved is flagged for owner review if payment later arrives. Test it in staging with `supabase/tests/stock_reservations.sql` before deploying the matching application code.
 
@@ -78,6 +82,8 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
    | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | your mailbox, step 3 |
    | `PAYMENT_PROVIDER` and its keys | step 4; optional for bespoke payment links |
    | `WHATSAPP_NUMBER` | Your shop's WhatsApp number with country code, digits only (e.g. `31612345678`) |
+
+   For consented IP collection, also configure `ADDRESS_HEADER` to the trusted IP-forwarding header and `XFF_DEPTH` to match the verified proxy chain. Hostinger's exact proxy configuration must be confirmed in hPanel before choosing these values.
 
 4. **Deploy, then connect your domain** to the web app in hPanel and make sure SSL is active.
 
@@ -165,7 +171,7 @@ Without the demo, start with **Pages → New page**:
   - Measurements and reference images are only visible in the atelier desk and the customer's own account. They never appear in emails.
   - Closed requests are deleted with their images after the period you set (24 months by default).
   - Customers can delete their account under Account details.
-  - Visitor counts are collected only when analytics consent is enabled. Visitors can withdraw consent in Cookie settings; this removes that browser's recorded visitor rows and cookie.
+  - Visitor counts and page/product views are collected only with Analytics consent. Raw IP addresses are recorded only when Marketing consent is also enabled and are cleared after 365 days. Visitors can withdraw Analytics consent in Cookie settings to delete that browser's visitor and view history, or withdraw Marketing consent to clear its IP addresses. Have the privacy policy checked for the countries you sell to.
 - **Security.**
   - The browser never reads the database directly. Every table has Row Level Security switched on with no public access, and the shop's server reads the database through `DATABASE_URL`.
   - Cross-site form posts are refused.

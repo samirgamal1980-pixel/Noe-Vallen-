@@ -27,6 +27,16 @@ async function daily() {
 	}
 	const n = await retention();
 	if (n) console.info(`[retention] ${n} closed bespoke request(s) deleted`);
+	const [ips] = await sql`with cleared as (
+		update site_view_events set client_ip = null
+		where client_ip is not null and viewed_at < now() - interval '365 days'
+		returning 1
+	) select count(*)::int as count from cleared`;
+	const [views] = await sql`with removed as (
+		delete from site_view_events where viewed_at < now() - interval '400 days'
+		returning 1
+	) select count(*)::int as count from removed`;
+	if (ips.count || views.count) console.info(`[analytics retention] ${ips.count} IP address(es) cleared; ${views.count} old view event(s) deleted`);
 }
 
 export function startJobs() {

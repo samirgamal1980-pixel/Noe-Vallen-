@@ -1,6 +1,7 @@
 <script>
 	import '$lib/admin.css';
 	import { page } from '$app/state';
+	import { canAccessAdminPath, ROLE_LABELS } from '$lib/admin-permissions.js';
 	let { data, children } = $props();
 	const nav = $derived([
 		{ label: 'Overview', links: [['/admin', 'Dashboard']] },
@@ -8,8 +9,11 @@
 		{ label: 'Catalogue', links: [['/admin/products', 'Products'], ['/admin/collections', 'Collections'], ['/admin/reviews', 'Reviews', data.counts.reviews]] },
 		{ label: 'Content', links: [['/admin/pages', 'Pages'], ['/admin/journal', 'Journal'], ['/admin/menus', 'Menus'], ['/admin/media', 'Photographs']] },
 		{ label: 'Customer care', links: [['/admin/messages', 'Messages', data.counts.messages], ['/admin/letters', 'Newsletter']] },
-		{ label: 'Business', links: [...(data.user.role === 'owner' ? [['/admin/finance', 'Finance'], ['/admin/visitors', 'Visitors']] : []), ['/admin/team', 'Team'], ['/admin/settings', 'Settings'], ['/admin/demo', 'Demo content']] }
-	]);
+		{ label: 'Business', links: [['/admin/finance', 'Finance'], ['/admin/visitors', 'Visitors & views'], ['/admin/team', 'Team'], ['/admin/settings', 'Settings'], ['/admin/demo', 'Demo content']] }
+	].map((group) => ({
+		...group,
+		links: group.links.filter(([href]) => canAccessAdminPath(data.user.role, href))
+	})).filter((group) => group.links.length));
 	const on = (href) => (href === '/admin' ? page.url.pathname === '/admin' : page.url.pathname.startsWith(href));
 </script>
 
@@ -30,7 +34,7 @@
 				</section>
 			{/each}
 		</nav>
-		<p class="ad-who">{data.user.email}<br /><a href="/account">Your account</a> · <a href="/">View the shop</a></p>
+		<p class="ad-who">{data.user.email}<br />{ROLE_LABELS[data.user.role] || 'Team member'}<br /><a href="/account">Your account</a> · <a href="/">View the shop</a></p>
 	</aside>
 	<main class="ad-main" id="main">{@render children()}</main>
 </div>

@@ -5,6 +5,7 @@ import { settings } from '$lib/server/settings.js';
 import { abs } from '$lib/server/mail.js';
 import { src } from '$lib/img.js';
 import { demoPreview, previewProduct } from '$lib/server/demo-preview.js';
+import { canAccessAdminPath } from '$lib/admin-permissions.js';
 
 export async function load({ params, locals, url }) {
 	if (demoPreview()) {
@@ -29,7 +30,7 @@ export async function load({ params, locals, url }) {
 		}
 	}
 	const user = await locals.user();
-	const staff = user && (user.role === 'staff' || user.role === 'owner');
+	const staff = user && canAccessAdminPath(user.role, '/admin/products');
 	const d = await product(params.slug, { preview: !!staff });
 	if (!d) error(404, 'Product not found');
 	const s = await settings();

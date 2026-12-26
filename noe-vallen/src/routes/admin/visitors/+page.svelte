@@ -10,12 +10,13 @@
 	const monthlyTotal = $derived(data.monthly.at(-1)?.visitors || 0);
 </script>
 
-<div class="ad-bar"><h1>Visitors</h1></div>
-<p class="ad-box ad-quiet">Unique browser visitors who allowed analytics are counted once per day. Monthly totals deduplicate visitors within each month. Analytics use a random first-party cookie; no IP addresses or page URLs are stored. Counts begin when analytics is enabled and this feature is deployed.</p>
+<div class="ad-bar"><h1>Visitors &amp; views</h1></div>
+<p class="ad-box ad-quiet">Visitor and page/product totals include only browsers with Analytics consent. IP addresses are stored only when Marketing consent is also enabled; they are not shown in this report and are cleared after 365 days. View events are deleted after 400 days. Counts begin when this feature is deployed.</p>
 
 <div class="ad-stats">
 	<div><b>{dailyTotal}</b><span>Visitor-days in the last 30 days</span></div>
 	<div><b>{monthlyTotal}</b><span>Unique visitors this month</span></div>
+	<div><b>{data.pageViews}</b><span>Page views in the last 30 days</span></div>
 </div>
 
 <section class="ad-box">
@@ -23,6 +24,22 @@
 	<table class="ad-table">
 		<thead><tr><th scope="col">Date</th><th scope="col" class="num">Unique visitors</th></tr></thead>
 		<tbody>{#each data.daily as row (row.period)}<tr><td>{day(row.period)}</td><td class="num">{row.visitors}</td></tr>{/each}</tbody>
+	</table>
+</section>
+
+<section class="ad-box">
+	<h2>Most viewed pages · last 30 days</h2>
+	<table class="ad-table">
+		<thead><tr><th scope="col">Page</th><th scope="col" class="num">Visitors</th><th scope="col" class="num">Views</th></tr></thead>
+		<tbody>{#each data.pages as row (row.page_path)}<tr><td>{row.page_path}</td><td class="num">{row.visitors}</td><td class="num">{row.views}</td></tr>{/each}</tbody>
+	</table>
+</section>
+
+<section class="ad-box">
+	<h2>Most viewed products · last 30 days</h2>
+	<table class="ad-table">
+		<thead><tr><th scope="col">Product</th><th scope="col" class="num">Visitors</th><th scope="col" class="num">Views</th></tr></thead>
+		<tbody>{#each data.products as row (row.slug)}<tr><td>{row.title}</td><td class="num">{row.visitors}</td><td class="num">{row.views}</td></tr>{/each}</tbody>
 	</table>
 </section>
 

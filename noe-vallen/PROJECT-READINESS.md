@@ -11,11 +11,11 @@ This is a code-based snapshot and phased plan for the supplied project. It is no
 | Storefront | Product/collection pages, search, size/color variants, variant stock, image handling, cookie-backed bag, wishlist, editorial pages and reviews are present. | Product imagery/content, real stock, shipping terms, size/care information and legal pages need owner review before launch. |
 | Checkout and orders | Server-side order creation recalculates the bag, validates shipping and locks variant rows while checking stock. Orders, line-item snapshots and order events are stored. Customers can view their own orders by account or a secret order key; Admin has an order view. Local changes now reserve inventory in the database when a pending shop order is created, consume that reservation on payment, and release it on cancellation/expiry. | Shop orders use WhatsApp and are marked paid manually after the owner verifies funds. Hosted provider links are optional for bespoke orders, not a complete automatic shop checkout. The migration backfills older unpaid orders only when all their stock is available; a payment arriving for an unreserved legacy order with no available stock is recorded as paid and flagged for owner review. Stock migration and SQL acceptance script still require staging execution. |
 | Customer account | Supabase login, registration, password recovery, account details, order list, bespoke requests, wishlist and account deletion are implemented. | Saved addresses, returns/exchanges, session management, MFA, customer data export and a full support message history are not present or not verified. |
-| Administration | Owner/staff roles, role-aware navigation, products, orders, content, messages, newsletter, team and finance pages exist. Visitors are owner-only. | Staff currently share a broad admin role rather than granular resource permissions. Audit coverage is limited; do not grant staff access until each screen/action is reviewed. |
+| Administration | Owner, Super Admin, Store Manager, Marketing Manager and Support Agent roles now have route-level server authorization; owner-only finance/team/settings/demo pages and audited owner-managed role changes are enforced. | Role changes require the new migration. Existing staff are migrated to Store Manager; audit records are retained, but there is no audit-log viewer yet. |
 | Finance and marketing | Owner-managed expenses and sales/cost snapshots exist. Newsletter sign-up uses confirmation/unsubscribe flows. | Finance is explicitly an operational cash view, not accounting/tax reporting. Campaign management, attribution, customer segmentation and automation are not implemented. |
-| Privacy analytics | First-party visitor counting is being added: analytics consent gates collection; the identifier is random; withdrawal deletes that browser's visitor rows; IPs and page URLs are not stored. | This is daily/monthly unique-browser counting only—not sessions, page views, funnels or attribution. Legal review of cookie/retention disclosures is still needed. The new migration must be applied before deploying its code. |
+| Privacy analytics | Analytics consent gates visitor, page and product view events; a random first-party browser ID supports daily/monthly counts. Raw IPs are stored only with both Analytics and Marketing consent, cleared after 365 days, and event rows are removed after 400 days. Consent withdrawal deletes the visitor's analytics history or clears its IPs. | Reports are aggregate page/product counts, not identities, sessions, funnels or attribution. The app does not display IPs. Confirm Hostinger's trusted proxy header/depth, apply the migration before deployment, and legally review the privacy policy and retention disclosures. |
 | Email, jobs and operations | SMTP is configurable. The app starts payment checks, stock alerts and cleanup jobs from the Node process. | Actual email delivery/reset-link behavior, monitoring/alerting, backup restoration, and Hostinger's long-running process behavior need live verification. Multiple app instances could run duplicate in-process jobs. |
-| Tests | `npm run build` succeeds for the current worktree. | No automated test files or test script were found. A successful build does not verify checkout, payment, authorization, privacy consent or database migrations. |
+| Tests | `npm run build` and the focused `node --test src/lib/admin-permissions.test.js` role checks pass. | No broader automated suite exists. Builds and helper tests do not verify checkout, payment, production authorization, consent withdrawal or database migrations. |
 
 ## Retained architecture
 
@@ -32,14 +32,14 @@ flowchart LR
   DB --> Orders[Orders, items and events]
   DB --> Catalog[Products, variants and stock]
   DB --> Ops[Settings, content, expenses and messages]
-  DB --> Analytics[Consent-based anonymous visitor days]
+  DB --> Analytics[Consented visitor days and page/product views]
 ```
 
 Keep domain logic in the existing server modules and SvelteKit route handlers. Continue to enforce permissions in server loaders/actions, use parameterized SQL and migrations, and use the existing CSS/components for new screens. Keep analytics identifiers separate from customer profiles and transactional order truth.
 
 ## Existing schema and migration sequence
 
-The current schema already has profiles, products, categories/collections, product images, variants, orders, order items/events, wishlists, subscribers, stock alerts, contact messages, bespoke requests/images and settings. The finance migration adds costs, cost snapshots, refund timestamps, expenses and expense audit events. The visitor migration adds date-level anonymous visitor rows.
+The current schema already has profiles, products, categories/collections, product images, variants, orders, order items/events, wishlists, subscribers, stock alerts, contact messages, bespoke requests/images and settings. The finance migration adds costs, cost snapshots, refund timestamps, expenses and expense audit events. The visitor migration adds date-level visitor rows; the analytics/roles migration adds page/product events, consented IP storage, the role audit log and role constraints.
 
 ```mermaid
 erDiagram
@@ -58,13 +58,16 @@ On a new database, apply migrations in timestamp order. On an existing database,
 
 ## Current access model
 
-| Role | Current access |
+| Role | Admin access |
 |---|---|
 | Customer | Own account and orders; storefront features |
-| Staff | General `/admin` access to operational/content areas |
-| Owner | Staff access plus finance, team management and visitor analytics |
+| Support Agent | Orders and customer messages |
+| Store Manager | Orders, atelier requests, products, collections, reviews and messages |
+| Marketing Manager | Content, newsletter, reviews and aggregate visitor/page/product reports |
+| Super Admin | All operational/content areas and aggregate reports, but not finance, team, settings or demo controls |
+| Owner | All admin areas, including finance, team/role changes, settings and demo controls |
 
-The server denies customer access to `/admin`. The UI hides owner-only links, but backend authorization remains the security boundary. Granular staff roles and permissions are a priority before adding more staff.
+The server denies unauthorized roles on every `/admin` route, including form actions and media endpoints. The UI also hides unavailable areas, but server authorization remains the security boundary. Existing `staff` profiles are converted to Store Manager by the role migration.
 
 ## Risks and launch dependencies
 
@@ -94,7 +97,7 @@ The server denies customer access to `/admin`. The UI hides owner-only links, bu
 1. Granular staff permissions, authorization tests and audited role changes.
 2. Returns/exchanges, support ticket assignment/history, saved addresses and customer privacy export/deletion workflows.
 3. Admin filters/exports with permission checks; audit log for sensitive changes.
-4. Consent-aware event analytics and funnel reports only after event definitions, retention and privacy review are approved.
+4. Add conversion/funnel attribution only after event definitions, retention and privacy review are approved.
 5. Email delivery monitoring, external scheduled jobs, backup/restore runbook and production alerting.
 
 ### Advanced, only when justified
@@ -111,11 +114,11 @@ Develop and validate changes locally or in a separate staging Supabase project. 
 
 - Build and focused automated tests pass; migration applies cleanly to a staging copy.
 - Two concurrent checkouts cannot oversell the last variant; an expired/cancelled reservation restores available stock exactly once.
-- Only the account owner can use owner-only finance, team and visitor functions; customers cannot access another customer's order.
+- Only the owner can use finance, team, settings and demo controls; each admin role is restricted to its assigned sections, and customers cannot access another customer's order.
 - Payment status comes from a verified provider event or an explicitly audited manual verification, never a browser return alone.
 - Analytics remains off until consent, stops on withdrawal, and reports its date range, definition and data freshness.
 - A staging purchase, customer order view, owner fulfillment flow, email delivery and backup restore are demonstrated before production launch.
 
 ## Current worktree status
 
-The visitor-reporting and stock-reservation slices, their migrations, and a rollback-safe stock SQL acceptance script are present locally. `npm run build` passes, but the SQL acceptance script has not been run against staging and the migrations have not been applied to production. This work has not been deployed. The root `README.md` was already staged before this work and is intentionally not part of these changes.
+The visitor, page/product analytics, granular role, and stock-reservation slices and their migrations are local changes. Apply pending migrations in staging, verify the analytics consent/retention behavior and the stock SQL acceptance script, then deploy the matching app. The root `README.md` was already staged before this work and is intentionally not part of these changes.
