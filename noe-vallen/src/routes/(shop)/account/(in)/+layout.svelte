@@ -12,7 +12,7 @@
 		<nav class="acc-nav" aria-label="Account">
 			<ul>
 				{#each links as [href, label]}<li><a {href} aria-current={page.url.pathname === href ? 'page' : undefined}>{label}</a></li>{/each}
-				{#if data.me.role !== 'customer'}<li><a href="/admin">Shop admin</a></li>{/if}
+				{#if data.me.role === 'owner' || data.me.role === 'staff'}<li><a href="/admin">Shop admin</a></li>{/if}
 				<li><form method="POST" action="/account/logout"><button type="submit" style="padding-block:12px">Sign out</button></form></li>
 			</ul>
 		</nav>
