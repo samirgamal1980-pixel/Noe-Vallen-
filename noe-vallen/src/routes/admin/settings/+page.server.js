@@ -26,16 +26,16 @@ export const actions = {
 		const cur = (await settings()).site;
 		const colours = {};
 		for (const k of Object.keys(cur.colours)) colours[k] = hex(f.get('c_' + k)) || cur.colours[k];
-		const stories = (json(f, 'stories') || []).slice(0, 3).map((x) => ({ item: String(x.item || '').slice(0, 60), title: String(x.title || '').slice(0, 120), text: String(x.text || '').slice(0, 300), cta: String(x.cta || '').slice(0, 60), link: String(x.link || '').slice(0, 300), image: x.image?.path ? x.image : null }));
+		const stories = (json(f, 'stories') || []).slice(0, 3).map((x) => ({
+			item: String(x.item || '').slice(0, 60), title: String(x.title || '').slice(0, 120), text: String(x.text || '').slice(0, 300), cta: String(x.cta || '').slice(0, 60),
+			translations: { ar: { title: String(x.translations?.ar?.title || '').slice(0, 120), text: String(x.translations?.ar?.text || '').slice(0, 300), cta: String(x.translations?.ar?.cta || '').slice(0, 60) } },
+			link: String(x.link || '').slice(0, 300), image: x.image?.path ? x.image : null
+		}));
 		const filters = String(f.get('filters') || '').split('\n').map((l) => l.split(':').map((x) => x.trim())).filter((x) => x[0]).map(([label, key]) => ({ key: slugify(key || label), label })).slice(0, 12);
+		const arabicFilters = t(f, 'ar_filters', 3000).split('\n').map((label) => label.trim());
+		const currentArabic = cur.translations?.ar || {};
 		const email = t(f, 'store_email', 200);
 		if (email && !isEmail(email)) return fail(422, { message: 'The shop email address does not look right.' });
-		let currency = t(f, 'currency', 3).toUpperCase();
-		try {
-			new Intl.NumberFormat('en', { style: 'currency', currency });
-		} catch {
-			return fail(422, { message: 'Use a three-letter currency code, such as EUR.' });
-		}
 		await saveSettings('site', {
 			...cur,
 			wordmark: t(f, 'wordmark', 60) || 'NOE VALLEN',
@@ -50,8 +50,20 @@ export const actions = {
 			cookie_banner: f.get('cookie_banner') === 'on', cookie_text: t(f, 'cookie_text', 600),
 			show_demo: f.get('show_demo') === 'on', demo_notice: t(f, 'demo_notice', 300),
 			stories,
+			translations: { ar: {
+				...currentArabic,
+				seo_description: t(f, 'ar_seo_description', 400),
+				announce_text: t(f, 'ar_announce_text', 200),
+				delivery_note: t(f, 'ar_delivery_note', 300),
+				filters: Object.fromEntries(filters.map((filter, i) => [filter.key, arabicFilters[i] || ''])),
+				sizes_women: t(f, 'ar_sizes_women', 4000),
+				sizes_men: t(f, 'ar_sizes_men', 4000),
+				sizes_note: t(f, 'ar_sizes_note', 300),
+				cookie_text: t(f, 'ar_cookie_text', 600),
+				demo_notice: t(f, 'ar_demo_notice', 300)
+			} },
 			store: { name: t(f, 'store_name', 120), email, phone: t(f, 'store_phone', 60), address: t(f, 'store_address', 300) },
-			currency, locale: t(f, 'locale', 20) || 'en-IE'
+			currency: cur.currency, locale: t(f, 'locale', 20) || 'en-IE'
 		});
 		refresh();
 		return { saved: 'site' };
@@ -62,7 +74,14 @@ export const actions = {
 		if (!countries.length) return fail(422, { message: 'List at least one country code, such as NL.' });
 		const rates = (json(f, 'rates') || []).filter((r) => String(r.name || '').trim()).slice(0, 12).map((r, i) => {
 			const c = (v) => (v === '' || v == null ? null : Math.round(parseFloat(String(v).replace(',', '.')) * 100));
-			return { id: slugify(r.id || r.name) || 'rate-' + i, name: String(r.name).trim().slice(0, 80), note: String(r.note || '').slice(0, 120), price: Math.max(0, c(r.price) || 0), free_over: c(r.free_over), countries: String(r.countries || '').toUpperCase().split(/[\s,]+/).filter((x) => CODES.includes(x)) };
+			return {
+				id: slugify(r.id || r.name) || 'rate-' + i,
+				name: String(r.name).trim().slice(0, 80),
+				note: String(r.note || '').slice(0, 120),
+				translations: { ar: { name: String(r.arName || '').trim().slice(0, 80), note: String(r.arNote || '').trim().slice(0, 120) } },
+				price: Math.max(0, c(r.price) || 0), free_over: c(r.free_over),
+				countries: String(r.countries || '').toUpperCase().split(/[\s,]+/).filter((x) => CODES.includes(x))
+			};
 		});
 		if (!rates.length) return fail(422, { message: 'Add at least one delivery method.' });
 		await saveSettings('shipping', { countries: [...new Set(countries)], rates });

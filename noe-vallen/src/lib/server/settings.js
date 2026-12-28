@@ -40,14 +40,14 @@ export const DEFAULTS = {
 			story('Collections', 'The Signature Collection', 'The pieces that say the most with the least.', '/collections/the-signature-collection')
 		],
 		store: { name: 'NOE VALLEN', email: '', phone: '', address: '' },
-		currency: 'EUR',
+		currency: 'USD',
 		locale: 'en-IE'
 	},
 	shipping: {
 		countries: ['NL', 'BE', 'LU', 'DE', 'FR', 'AT', 'IT', 'ES', 'PT', 'IE', 'DK', 'SE', 'FI'],
 		rates: [
-			{ id: 'standard', name: 'Standard delivery', note: '[Delivery time]', price: 0, free_over: null, countries: [] },
-			{ id: 'express', name: 'Express delivery', note: '[Delivery time]', price: 2500, free_over: null, countries: [] }
+			{ id: 'standard', name: 'Standard delivery', note: '[Delivery time]', translations: { ar: { name: 'التوصيل العادي', note: '[مدة التوصيل]' } }, price: 0, free_over: null, countries: [] },
+			{ id: 'express', name: 'Express delivery', note: '[Delivery time]', translations: { ar: { name: 'التوصيل السريع', note: '[مدة التوصيل]' } }, price: 2500, free_over: null, countries: [] }
 		]
 	},
 	bespoke: {

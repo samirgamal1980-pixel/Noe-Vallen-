@@ -5,7 +5,7 @@
 	import Dialog from './Dialog.svelte';
 	import ProductCard from './ProductCard.svelte';
 	import { ui, openPanel } from '$lib/state.svelte.js';
-	import { money, plural } from '$lib/util.js';
+	import { moneyIn, plural } from '$lib/util.js';
 
 	/** data: the list from the server; head: { title, trail, description, search } */
 	let { list, title, trail = null, description = '', search = null, base, suggestions = [] } = $props();
@@ -13,8 +13,10 @@
 	let t;
 	const SORTS = [['featured', 'Featured'], ['newest', 'Newest'], ['bestselling', 'Bestselling'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low']];
 	const cur = $derived(page.data.site?.currency || 'EUR');
+	const baseCur = $derived(page.data.site?.baseCurrency || cur);
 	const loc = $derived(page.data.site?.locale || 'en-IE');
-	const sym = $derived(new Intl.NumberFormat(loc, { style: 'currency', currency: cur }).formatToParts(0).find((p) => p.type === 'currency')?.value || cur);
+	const rates = $derived(page.data.site?.exchangeRates || {});
+	const sym = $derived(new Intl.NumberFormat(loc, { style: 'currency', currency: baseCur }).formatToParts(0).find((p) => p.type === 'currency')?.value || baseCur);
 
 	function href(change) {
 		const u = new URL(page.url);
@@ -75,7 +77,7 @@
 	{#if list.active}
 		<div class="chips">
 			{#if list.price.min !== null || list.price.max !== null}
-				<a href={noPrice} data-sveltekit-noscroll>{money((list.price.min ?? 0) * 100, cur, loc)} to {money((list.price.max ?? list.price.top) * 100, cur, loc)}<span class="vh">, remove filter</span><Icon name="close" /></a>
+				<a href={noPrice} data-sveltekit-noscroll>{moneyIn((list.price.min ?? 0) * 100, baseCur, cur, loc, rates)} to {moneyIn((list.price.max ?? list.price.top) * 100, baseCur, cur, loc, rates)}<span class="vh">, remove filter</span><Icon name="close" /></a>
 			{/if}
 			{#each list.facets as f}
 				{#each f.values.filter((v) => v.active) as v}

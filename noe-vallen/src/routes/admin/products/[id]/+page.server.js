@@ -16,7 +16,7 @@ export async function load({ params }) {
 		sql`select name, hex from colours order by sort, name`
 	]);
 	const base = { cats, all, colours, filters: s.site.filters };
-	if (params.id === 'new') return { ...base, p: { id: null, title: '', slug: '', status: 'draft', summary: '', description: '', details: [], fit_note: '', care: '', attributes: {}, price: 0, cost_price: null, compare_at: null, primary_category_id: null, seo_title: '', seo_description: '', sort: 0 }, images: [], variants: [], categories: [], look: [], related: [] };
+	if (params.id === 'new') return { ...base, p: { id: null, title: '', slug: '', status: 'draft', summary: '', description: '', details: [], fit_note: '', care: '', attributes: {}, price: 0, cost_price: null, compare_at: null, primary_category_id: null, seo_title: '', seo_description: '', sort: 0, translations: { ar: {} } }, images: [], variants: [], categories: [], look: [], related: [] };
 	const [p] = await sql`select * from products where id = ${params.id}`.catch(() => []);
 	if (!p) error(404, 'Product not found');
 	const [images, variants, pc, links] = await Promise.all([
@@ -29,7 +29,12 @@ export async function load({ params }) {
 		...base,
 		p,
 		images: images.map((i) => ({ media: { id: i.id, path: i.path, width: i.width, height: i.height, widths: i.widths, alt: i.alt }, colour: i.colour || '' })),
-		variants: variants.map((v) => ({ ...v, price: v.price == null ? '' : (v.price / 100).toString(), cost_price: v.cost_price == null ? '' : (v.cost_price / 100).toString() })),
+		variants: variants.map((v) => ({
+			...v,
+			ar_colour: p.translations?.ar?.colours?.[v.colour] || '',
+			price: v.price == null ? '' : (v.price / 100).toString(),
+			cost_price: v.cost_price == null ? '' : (v.cost_price / 100).toString()
+		})),
 		categories: pc.map((c) => c.category_id),
 		look: links.filter((l) => l.kind === 'look').map((l) => l.linked_id),
 		related: links.filter((l) => l.kind === 'related').map((l) => l.linked_id)
@@ -66,6 +71,17 @@ export const actions = {
 			if (v.length) attributes[flt.key] = v;
 		}
 		const variants = (extra.variants || []).map((v, i) => ({ id: UUID.test(v.id || '') ? v.id : null, colour: String(v.colour || '').trim().slice(0, 60), size: String(v.size || '').trim().slice(0, 30), sku: String(v.sku || '').trim().slice(0, 80) || null, price: v.price === '' || v.price == null ? null : cents(v.price), cost_price: String(v.cost_price ?? '').trim() ? strictCents(v.cost_price) : null, stock: Math.max(0, parseInt(v.stock, 10) || 0), sort: i }));
+		const arabicAttributes = {};
+		const arabicColours = {};
+		for (const flt of s.site.filters) {
+			const values = str(f, 'ar_attr_' + flt.key, 400).split(',').map((x) => x.trim()).filter(Boolean);
+			if (values.length) arabicAttributes[flt.key] = values;
+		}
+		for (const variant of extra.variants || []) {
+			const colour = String(variant.colour || '').trim().slice(0, 60);
+			const label = String(variant.ar_colour || '').trim().slice(0, 60);
+			if (colour && label) arabicColours[colour] = label;
+		}
 		const keys = variants.map((v) => v.colour.toLowerCase() + '|' + v.size.toLowerCase());
 		if (new Set(keys).size !== keys.length) return fail(422, { message: 'Two variants have the same colour and size.' });
 		const status = ['active', 'draft', 'archived'].includes(f.get('status')) ? f.get('status') : 'draft';
@@ -76,18 +92,25 @@ export const actions = {
 			title, slug, status, price, cost_price: costPrice, compare_at: compare && compare > price ? compare : null,
 			summary: str(f, 'summary', 400) || null, description: cleanHtml(str(f, 'description', 20000)),
 			details: str(f, 'details', 4000).split('\n').map((x) => x.trim()).filter(Boolean), fit_note: str(f, 'fit_note', 600) || null, care: str(f, 'care', 600) || null,
-			seo_title: str(f, 'seo_title', 200) || null, seo_description: str(f, 'seo_description', 400) || null, sort: parseInt(f.get('sort'), 10) || 0
+			seo_title: str(f, 'seo_title', 200) || null, seo_description: str(f, 'seo_description', 400) || null, sort: parseInt(f.get('sort'), 10) || 0,
+			translations: { ar: {
+				title: str(f, 'ar_title', 200), summary: str(f, 'ar_summary', 400), description: cleanHtml(str(f, 'ar_description', 20000)),
+				details: str(f, 'ar_details', 4000).split('\n').map((x) => x.trim()).filter(Boolean),
+				fit_note: str(f, 'ar_fit_note', 600), care: str(f, 'ar_care', 600),
+				seo_title: str(f, 'ar_seo_title', 200), seo_description: str(f, 'ar_seo_description', 400),
+				attributes: arabicAttributes, colours: arabicColours
+			} }
 		};
 		let id = params.id;
 		try {
 			await sql.begin(async (tx) => {
 				if (id === 'new') {
-					[{ id }] = await tx`insert into products (title, slug, status, price, cost_price, compare_at, summary, description, details, fit_note, care, attributes, primary_category_id, seo_title, seo_description, sort)
-						values (${v.title}, ${v.slug}, ${v.status}, ${v.price}, ${v.cost_price}, ${v.compare_at}, ${v.summary}, ${v.description}, ${v.details}, ${v.fit_note}, ${v.care}, ${tx.json(attributes)}, ${primary}, ${v.seo_title}, ${v.seo_description}, ${v.sort}) returning id`;
+					[{ id }] = await tx`insert into products (title, slug, status, price, cost_price, compare_at, summary, description, details, fit_note, care, attributes, primary_category_id, seo_title, seo_description, sort, translations)
+						values (${v.title}, ${v.slug}, ${v.status}, ${v.price}, ${v.cost_price}, ${v.compare_at}, ${v.summary}, ${v.description}, ${v.details}, ${v.fit_note}, ${v.care}, ${tx.json(attributes)}, ${primary}, ${v.seo_title}, ${v.seo_description}, ${v.sort}, ${tx.json(v.translations)}) returning id`;
 				} else {
 					await tx`update products set title = ${v.title}, slug = ${v.slug}, status = ${v.status}, price = ${v.price}, cost_price = ${v.cost_price}, compare_at = ${v.compare_at}, summary = ${v.summary}, description = ${v.description},
 						details = ${v.details}, fit_note = ${v.fit_note}, care = ${v.care}, attributes = ${tx.json(attributes)}, primary_category_id = ${primary}, seo_title = ${v.seo_title},
-						seo_description = ${v.seo_description}, sort = ${v.sort}, updated_at = now() where id = ${id}`;
+						seo_description = ${v.seo_description}, sort = ${v.sort}, translations = ${tx.json(v.translations)}, updated_at = now() where id = ${id}`;
 				}
 				const keep = variants.filter((x) => x.id).map((x) => x.id);
 				await tx`delete from variants where product_id = ${id} and not (id = any(${keep}))`;
@@ -120,8 +143,8 @@ export const actions = {
 	},
 	duplicate: async ({ params }) => {
 		const [p] = await sql`select * from products where id = ${params.id}`;
-		const [n] = await sql`insert into products (title, slug, status, price, cost_price, compare_at, summary, description, details, fit_note, care, attributes, primary_category_id, sort)
-			values (${p.title + ' (copy)'}, ${p.slug + '-copy-' + Date.now().toString(36)}, 'draft', ${p.price}, ${p.cost_price}, ${p.compare_at}, ${p.summary}, ${p.description}, ${p.details}, ${p.fit_note}, ${p.care}, ${sql.json(p.attributes)}, ${p.primary_category_id}, ${p.sort}) returning id`;
+		const [n] = await sql`insert into products (title, slug, status, price, cost_price, compare_at, summary, description, details, fit_note, care, attributes, primary_category_id, sort, translations)
+			values (${p.title + ' (copy)'}, ${p.slug + '-copy-' + Date.now().toString(36)}, 'draft', ${p.price}, ${p.cost_price}, ${p.compare_at}, ${p.summary}, ${p.description}, ${p.details}, ${p.fit_note}, ${p.care}, ${sql.json(p.attributes)}, ${p.primary_category_id}, ${p.sort}, ${sql.json(p.translations || {})}) returning id`;
 		await sql`insert into variants (product_id, colour, size, price, cost_price, stock, sort) select ${n.id}, colour, size, price, cost_price, 0, sort from variants where product_id = ${p.id}`;
 		await sql`insert into product_images (product_id, media_id, colour, sort) select ${n.id}, media_id, colour, sort from product_images where product_id = ${p.id}`;
 		await sql`insert into product_categories select ${n.id}, category_id from product_categories where product_id = ${p.id}`;

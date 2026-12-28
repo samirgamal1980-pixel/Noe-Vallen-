@@ -1,4 +1,5 @@
 // Small helpers shared by the server and the browser.
+import { convertMinor, currencySymbol } from './currency.js';
 
 export const slugify = (s) =>
 	String(s || '')
@@ -16,14 +17,22 @@ export const esc = (s) =>
 export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim());
 
 /** "€390" for whole amounts, "€390.50" otherwise. Amounts are in cents. */
-export function money(cents, currency = 'EUR', locale = 'en-IE') {
+export function money(cents, currency = 'USD', locale = 'en-IE', currencyDisplay = 'symbol', symbolLanguage = locale) {
 	const n = (Number(cents) || 0) / 100;
 	const whole = Math.abs(n - Math.round(n)) < 0.005;
 	try {
-		return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }).format(n);
+		const formatter = new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+		if (currencyDisplay === 'narrowSymbol') {
+			return formatter.formatToParts(n).map((part) => part.type === 'currency' ? currencySymbol(currency, symbolLanguage) : part.value).join('');
+		}
+		return formatter.format(n);
 	} catch {
 		return `${currency} ${n.toFixed(whole ? 0 : 2)}`;
 	}
+}
+
+export function moneyIn(cents, from, to, locale = 'en-IE', rates = {}, currencyDisplay = 'symbol', symbolLanguage = locale) {
+	return money(convertMinor(cents, from, to, rates), to, locale, currencyDisplay, symbolLanguage);
 }
 
 export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;

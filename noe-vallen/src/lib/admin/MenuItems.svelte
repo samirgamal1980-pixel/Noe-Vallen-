@@ -13,6 +13,7 @@
 		<div class="ad-item" style={depth > 1 ? 'border-style:dotted' : ''}>
 			<div class="ad-grid2">
 				<label class="ad-field"><span>{names[depth - 1] || 'Link'}</span><input bind:value={it.title} /></label>
+				<label class="ad-field"><span>Arabic title</span><input bind:value={it.arTitle} dir="rtl" /></label>
 				<label class="ad-field"><span>Address</span><input bind:value={it.url} placeholder="/collections/women-dresses" /></label>
 			</div>
 			<div class="ad-tools">
@@ -23,5 +24,5 @@
 			{#if depth < max}<div style="padding-inline-start:16px"><Self bind:items={it.items} depth={depth + 1} {max} {names} /></div>{/if}
 		</div>
 	{/each}
-	<div><button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={() => items.push({ title: '', url: '', items: [] })}>Add {(names[depth - 1] || 'link').toLowerCase()}</button></div>
+	<div><button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={() => items.push({ title: '', arTitle: '', url: '', items: [] })}>Add {(names[depth - 1] || 'link').toLowerCase()}</button></div>
 </div>

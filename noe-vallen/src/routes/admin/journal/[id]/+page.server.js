@@ -20,13 +20,17 @@ export const actions = {
 			cover = JSON.parse(String(f.get('cover') || 'null'))?.id || null;
 		} catch {}
 		const day = /^\d{4}-\d\d-\d\d$/.test(str(f, 'day')) ? str(f, 'day') : new Date().toISOString().slice(0, 10);
-		const v = { title, slug: slugify(str(f, 'slug', 100) || title), excerpt: str(f, 'excerpt', 600), body: cleanHtml(str(f, 'body', 200000)), status: f.get('status') === 'published' ? 'published' : 'draft', at: day + 'T09:00:00Z' };
+		const v = {
+			title, slug: slugify(str(f, 'slug', 100) || title), excerpt: str(f, 'excerpt', 600), body: cleanHtml(str(f, 'body', 200000)),
+			status: f.get('status') === 'published' ? 'published' : 'draft', at: day + 'T09:00:00Z',
+			translations: { ar: { title: str(f, 'ar_title', 200), excerpt: str(f, 'ar_excerpt', 600), body: cleanHtml(str(f, 'ar_body', 200000)) } }
+		};
 		try {
 			if (params.id === 'new') {
-				const [p] = await sql`insert into posts (title, slug, excerpt, body, status, published_at, cover_id) values (${v.title}, ${v.slug}, ${v.excerpt}, ${v.body}, ${v.status}, ${v.at}, ${cover}) returning id`;
+				const [p] = await sql`insert into posts (title, slug, excerpt, body, status, published_at, cover_id, translations) values (${v.title}, ${v.slug}, ${v.excerpt}, ${v.body}, ${v.status}, ${v.at}, ${cover}, ${sql.json(v.translations)}) returning id`;
 				redirect(303, `/admin/journal/${p.id}?saved=1`);
 			}
-			await sql`update posts set title = ${v.title}, slug = ${v.slug}, excerpt = ${v.excerpt}, body = ${v.body}, status = ${v.status}, published_at = ${v.at}, cover_id = ${cover} where id = ${params.id}`;
+			await sql`update posts set title = ${v.title}, slug = ${v.slug}, excerpt = ${v.excerpt}, body = ${v.body}, status = ${v.status}, published_at = ${v.at}, cover_id = ${cover}, translations = ${sql.json(v.translations)} where id = ${params.id}`;
 		} catch (e) {
 			if (e.code === '23505') return fail(422, { message: 'Another story already uses this address.' });
 			throw e;

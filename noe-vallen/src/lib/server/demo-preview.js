@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { env } from '$env/dynamic/private';
+import { translateArabic } from '$lib/translations/ar.js';
 
 let demo;
 function readDemo() {
@@ -9,6 +10,14 @@ function readDemo() {
 }
 
 export const demoPreview = () => !env.DATABASE_URL;
+
+function localizePreview(value, language) {
+	if (language !== 'ar') return value;
+	if (typeof value === 'string') return translateArabic(value) || value;
+	if (Array.isArray(value)) return value.map((item) => localizePreview(item, language));
+	if (!value || typeof value !== 'object') return value;
+	return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localizePreview(item, language)]));
+}
 
 export const previewMedia = (file, alt = '') => file ? {
 	id: file,
@@ -19,8 +28,8 @@ export const previewMedia = (file, alt = '') => file ? {
 	alt
 } : null;
 
-export function previewMenus() {
-	return readDemo().menus;
+export function previewMenus(language = 'en') {
+	return localizePreview(readDemo().menus, language);
 }
 
 export function previewStories(stories) {
@@ -40,7 +49,7 @@ function replaceImages(value) {
 
 const colours = () => Object.fromEntries(readDemo().colours.map((c) => [c.name.toLowerCase(), c]));
 
-export function previewCard(product) {
+export function previewCard(product, language = 'en') {
 	const names = [...new Set(product.variants.map((v) => v.colour).filter(Boolean))];
 	const def = names[0] || '';
 	const firstFile = product.images.find((i) => i.colour === def)?.file || product.images[0]?.file;
@@ -49,7 +58,7 @@ export function previewCard(product) {
 	const min = prices.length ? Math.min(...prices) : product.price;
 	const max = prices.length ? Math.max(...prices) : product.price;
 	const map = colours();
-	return {
+	return localizePreview({
 		id: product.slug,
 		slug: product.slug,
 		url: `/products/${product.slug}`,
@@ -77,10 +86,10 @@ export function previewCard(product) {
 				ok: v.stock > 0
 			}))
 		}))
-	};
+	}, language);
 }
 
-export function previewPage(slug) {
+export function previewPage(slug, language = 'en') {
 	const d = readDemo();
 	const page = d.pages.find((p) => p.slug === slug);
 	if (!page) return null;
@@ -94,7 +103,7 @@ export function previewPage(slug) {
 			const products = d.products.filter((p) => p.categories.includes(category)).slice(0, limit);
 			s.data = {
 				cat: { url: `/collections/${category}`, title: s.settings.heading },
-				cards: products.map(previewCard)
+				cards: products.map((product) => previewCard(product, language))
 			};
 		}
 		if (s.type === 'signature-pieces') {
@@ -103,7 +112,7 @@ export function previewPage(slug) {
 			const products = d.products.filter((p) => p.categories.includes(category)).slice(0, limit);
 			s.data = {
 				cat: { url: `/collections/${category}`, title: s.settings.heading },
-				cards: products.map(previewCard)
+				cards: products.map((product) => previewCard(product, language))
 			};
 		}
 		if (s.type === 'collection-stories') {
@@ -142,13 +151,13 @@ export function previewPage(slug) {
 		if (s.type === 'hero') hasHero = true;
 		return s;
 	});
-	return {
+	return localizePreview({
 		page: { title: page.title, template: page.template, body: page.body || '', is_demo: true, status: 'published' },
 		sections,
 		h1,
 		overlay: sections[0]?.type === 'hero' && sections[0].settings.overlay ? sections[0].settings.tone || 'dark' : null,
 		seo: { title: page.seo_title || page.title, description: page.seo_description || '' }
-	};
+	}, language);
 }
 
 function readDemoPosts(d = readDemo()) {
@@ -162,9 +171,9 @@ function readDemoPosts(d = readDemo()) {
 	}));
 }
 
-export function previewJournal() {
+export function previewJournal(language = 'en') {
 	const posts = readDemoPosts();
-	return {
+	return localizePreview({
 		title: 'Journal',
 		intro: '',
 		posts,
@@ -172,27 +181,27 @@ export function previewJournal() {
 		pages: 1,
 		sections: [],
 		seo: { title: 'Journal', description: '' }
-	};
+	}, language);
 }
 
-export function previewJournalPost(slug) {
+export function previewJournalPost(slug, language = 'en') {
 	const post = readDemoPosts().find((item) => item.slug === slug);
-	return post ? {
+	return post ? localizePreview({
 		post: { title: post.title, excerpt: post.excerpt, body: post.body, date: post.date, cover: post.cover, status: 'published' },
 		prev: null,
 		next: null,
 		sections: [],
 		seo: { title: post.title, description: post.excerpt }
-	} : null;
+	}, language) : null;
 }
 
-export function previewCategory(slug) {
+export function previewCategory(slug, language = 'en') {
 	const d = readDemo();
 	const category = d.categories.find((c) => c.slug === slug);
 	if (!category) return null;
 	const products = d.products.filter((p) => p.categories.includes(slug));
-	const cards = products.map(previewCard);
-	return {
+	const cards = products.map((product) => previewCard(product, language));
+	return localizePreview({
 		category,
 		list: {
 			products: cards,
@@ -205,10 +214,10 @@ export function previewCategory(slug) {
 			price: { min: null, max: null, top: Math.max(...cards.map((c) => c.price), 0) / 100 },
 			all: cards.length
 	}
-	};
+	}, language);
 }
 
-export function previewProduct(slug) {
+export function previewProduct(slug, language = 'en') {
 	const d = readDemo();
 	const p = d.products.find((p) => p.slug === slug);
 	if (!p) return null;
@@ -230,7 +239,7 @@ export function previewProduct(slug) {
 		[p.categories.includes('women-dresses') ? 'Dresses' : p.primary, p.categories.includes('women-dresses') ? '/collections/women-dresses' : `/collections/${p.primary}`],
 		[p.title]
 	];
-	return {
+	return localizePreview({
 		product: {
 			id: p.slug,
 			slug: p.slug,
@@ -253,8 +262,8 @@ export function previewProduct(slug) {
 		dept: department,
 		trail,
 		look: [],
-		related: d.products.filter((x) => x.slug !== p.slug).slice(0, 4).map(previewCard),
+		related: d.products.filter((x) => x.slug !== p.slug).slice(0, 4).map((product) => previewCard(product, language)),
 		reviews: [],
 		rating: 0
-	};
+	}, language);
 }

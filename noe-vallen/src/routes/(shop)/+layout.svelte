@@ -9,6 +9,7 @@
 	import SearchDialog from '$lib/components/SearchDialog.svelte';
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
 	import VisitorAnalytics from '$lib/components/VisitorAnalytics.svelte';
+	import LanguageTranslate from '$lib/components/LanguageTranslate.svelte';
 	import { ui, wishLoad, consentLoad } from '$lib/state.svelte.js';
 
 	let { data, children } = $props();
@@ -39,6 +40,9 @@
 <div class={['app', !!overlay && 'has-overlay']} data-tone={overlay || 'dark'}>
 	<a class="skip" href="#main">Skip to content</a>
 	<Header site={data.site} user={data.user} count={data.bag.count} />
+	{#if data.currencyWarning}
+		<p class="notice notice--err" role="alert">{data.language === 'ar' ? 'تعذر تحويل العملة المختارة. تم عرض أسعار المتجر الأصلية؛ يرجى اختيار بلد أو منطقة أخرى.' : 'The selected currency is unavailable. Prices are shown in the store currency; please choose another country or region.'}</p>
+	{/if}
 	<main id="main" tabindex="-1">
 		{@render children()}
 	</main>
@@ -48,5 +52,6 @@
 <BagDrawer bag={data.bag} site={data.site} />
 <SearchDialog site={data.site} />
 <VisitorAnalytics />
+<LanguageTranslate />
 {#if data.site.cookie}<CookieBanner text={data.site.cookie} />{/if}
 <div class={['toast', ui.toastOn && 'is-on']} role="status" aria-live="polite">{ui.toast}</div>

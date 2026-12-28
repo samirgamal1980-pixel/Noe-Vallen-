@@ -1,11 +1,13 @@
 <script>
 	import { page } from '$app/state';
+	import { convertedLineSubtotal } from '$lib/currency.js';
 	import BagLines from '$lib/components/BagLines.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import { money } from '$lib/util.js';
 	let { form } = $props();
 	const bag = $derived(page.data.bag);
 	const site = $derived(page.data.site);
+	const subtotal = $derived(convertedLineSubtotal(bag.lines, site.baseCurrency, site.currency, site.exchangeRates));
 </script>
 
 <svelte:head><title>Shopping bag | {site.wordmark}</title></svelte:head>
@@ -22,11 +24,11 @@
 		<div class="cartpage" style="padding-block-end:var(--gap)">
 			<ul style="border-top:1px solid var(--line)"><BagLines lines={bag.lines} /></ul>
 			<div class="cartpage__side" style="display:grid;gap:18px">
-				<p class="sum"><span>Subtotal</span><span class="price">{money(bag.subtotal, site.currency, site.locale)} {site.currency}</span></p>
+				<p class="sum"><span>Subtotal</span><span class="price">{money(subtotal, site.currency, site.locale)} {site.currency}</span></p>
 				<p class="small quiet">{site.delivery_note}</p>
 				<a class="btn btn--full" href="/checkout"><span>Proceed to checkout</span></a>
 				<a class="link small" style="justify-self:center" href="/collections/new-arrivals">Continue shopping</a>
-				<p class="micro quiet">You pay on our payment provider's secure page. Card details go straight to the provider; this site never sees or stores them.</p>
+				<p class="micro quiet">At checkout, WhatsApp will open with your order details so we can send payment instructions. We confirm payment after it arrives.</p>
 			</div>
 		</div>
 		{#if bag.look.length}

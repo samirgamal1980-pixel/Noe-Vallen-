@@ -10,24 +10,69 @@ export const forgetSite = () => (cache = null);
 
 const prune = (items, counts) =>
 	(items || [])
-		.map((n) => ({ title: n.title, url: n.url || '', items: prune(n.items, counts) }))
+		.map((n) => ({ title: n.title, arTitle: n.arTitle || '', url: n.url || '', items: prune(n.items, counts) }))
 		.filter((n) => {
 			const m = /^\/collections\/([a-z0-9-]+)$/.exec(n.url);
 			// a link to an empty collection is hidden, unless it heads a group with links under it
 			return !m || n.items.length || (counts.get(m[1]) || 0) > 0;
 		});
 
-export async function site() {
-	if (cache && Date.now() - at < 15000) return cache;
+function localizeMenu(items, language) {
+	return (items || []).map(({ arTitle, items: children, ...item }) => ({
+		...item,
+		title: language === 'ar' ? arTitle?.trim() || item.title : item.title,
+		items: localizeMenu(children, language)
+	}));
+}
+
+function localize(site, language) {
+	const { translations, ...publicSite } = site;
+	const ar = translations?.ar || {};
+	const stories = site.stories.map(({ translations: storyTranslations, ...story }, index) => {
+		const translated = ar.stories?.[index] || storyTranslations?.ar || {};
+		return language === 'ar' ? {
+			...story,
+			title: translated.title || story.title,
+			text: translated.text || story.text,
+			cta: translated.cta || story.cta
+		} : story;
+	});
+	const menus = Object.fromEntries(Object.entries(site.menus).map(([key, menu]) => {
+		const { arName, ...publicMenu } = menu;
+		return [key, {
+			...publicMenu,
+			name: language === 'ar' ? arName?.trim() || menu.name : menu.name,
+			items: localizeMenu(menu.items, language)
+		}];
+	}));
+	const safeSite = { ...publicSite, stories, menus };
+	if (language !== 'ar') return safeSite;
+	return {
+		...safeSite,
+		seo_description: ar.seo_description || site.seo_description,
+		announce: site.announce ? { ...site.announce, text: ar.announce_text || site.announce.text } : null,
+		delivery_note: ar.delivery_note || site.delivery_note,
+		sizes: {
+			women: ar.sizes_women || site.sizes.women,
+			men: ar.sizes_men || site.sizes.men,
+			note: ar.sizes_note || site.sizes.note
+		},
+		cookie: site.cookie ? ar.cookie_text || site.cookie : '',
+		demo: site.demo ? ar.demo_notice || site.demo : '',
+	};
+}
+
+export async function site(language = 'en') {
+	if (cache && Date.now() - at < 15000) return localize(cache, language);
 	const [s, rows, counts, [demo]] = await Promise.all([
 		settings(),
-		sql`select key, name, items from menus`,
+		sql`select key, name, ar_name, items from menus`,
 		categoryCounts(),
 		sql`select exists (select 1 from products where is_demo) or exists (select 1 from pages where is_demo) as on`
 	]);
 	const preview = demoPreview();
-	const menus = preview ? previewMenus() : {};
-	if (!preview) for (const r of rows) menus[r.key] = { name: r.name, items: prune(r.items, counts) };
+	const menus = preview ? previewMenus(language) : {};
+	if (!preview) for (const r of rows) menus[r.key] = { name: r.name, arName: r.ar_name, items: prune(r.items, counts) };
 	const t = s.site;
 	cache = {
 		wordmark: t.wordmark,
@@ -50,8 +95,9 @@ export async function site() {
 		stories: preview ? previewStories(t.stories) : t.stories,
 		currency: t.currency,
 		locale: t.locale,
-		menus
+		menus,
+		translations: t.translations
 	};
 	at = Date.now();
-	return cache;
+	return localize(cache, language);
 }

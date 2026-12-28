@@ -22,7 +22,6 @@
 	let t;
 	let last = 0;
 	const hover = () => matchMedia('(hover: hover)').matches;
-
 	function show(id) {
 		openId = id;
 		onScroll();
@@ -102,7 +101,7 @@
 					</ul>
 				</nav>
 			</div>
-			<a class="wordmark" href="/" aria-label="{site.wordmark}, Home">
+			<a class="wordmark" href="/" aria-label="{site.wordmark}, Home" translate="no">
 				{#if site.logo}<Img media={site.logo} sizes="220px" eager alt={site.wordmark} max={540} />{:else}{site.wordmark}{/if}
 			</a>
 			<div class="tools">
@@ -142,7 +141,7 @@
 <div class={['scrim', !!openId && 'is-on']}></div>
 
 <Dialog bind:open={ui.menu} class="drawer drawer--start" label="Menu">
-	<div class="drawer__head"><span class="wordmark" style="font-size:22px">{site.wordmark}</span><button class="icon-btn" type="button" aria-label="Close" onclick={() => (ui.menu = false)}><Icon name="close" /></button></div>
+	<div class="drawer__head"><span class="wordmark" style="font-size:22px" translate="no">{site.wordmark}</span><button class="icon-btn" type="button" aria-label="Close" onclick={() => (ui.menu = false)}><Icon name="close" /></button></div>
 	<div class="drawer__body">
 		<nav class="mm" aria-label="Main">
 			{#each menu as n}

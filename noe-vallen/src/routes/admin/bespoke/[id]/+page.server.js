@@ -20,7 +20,7 @@ export async function load({ params }) {
 		r: { ...r, country_name: r.country ? countryName(r.country) : '' },
 		images, events, orders, paid: [...paid],
 		statuses: STATUSES, copy: STATUS_COPY, labels: MEASURE_LABELS,
-		conf: s.bespoke, currency: s.site.currency, payments: !!provider()
+		conf: s.bespoke, currency: r.quote?.currency || s.site.currency, payments: !!provider()
 	};
 }
 

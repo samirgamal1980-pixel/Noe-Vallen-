@@ -8,16 +8,26 @@ import { allow, TOO_MANY } from '$lib/server/rate.js';
 import { COUNTRIES } from '$lib/countries.js';
 import { isEmail } from '$lib/util.js';
 import { whatsappNumber, whatsappOrderUrl } from '$lib/server/whatsapp.js';
+import { convertMinor, preferredCurrency } from '$lib/currency.js';
+import { exchangeRates, CurrencyRatesUnavailable } from '$lib/server/currency.js';
+import { preferredLanguage } from '$lib/languages.js';
 
 export async function load({ locals, cookies }) {
 	const [s, user, bag] = await Promise.all([settings(), locals.user(), bagView(cookies, { recs: false })]);
+	const language = preferredLanguage(cookies.get('nv_language'));
+	const countryNames = language === 'ar' ? new Intl.DisplayNames(['ar'], { type: 'region' }) : null;
+	const rates = s.shipping.rates.map((rate) => ({
+		...rate,
+		name: language === 'ar' ? rate.translations?.ar?.name || rate.name : rate.name,
+		note: language === 'ar' ? rate.translations?.ar?.note || rate.note : rate.note
+	}));
 	let last = null;
 	if (user) [last] = await sql`select shipping_address, phone from orders where user_id = ${user.id} and kind = 'shop' order by created_at desc limit 1`;
 	return {
 		bag,
 		whatsappReady: !!whatsappNumber(),
-		countries: COUNTRIES.map(([code, name]) => [code, name]).sort((a, b) => a[1].localeCompare(b[1])),
-		rates: s.shipping.rates,
+		countries: COUNTRIES.map(([code, name]) => [code, countryNames?.of(code) || name]).sort((a, b) => a[1].localeCompare(b[1], language)),
+		rates,
 		prefill: { email: user?.email || '', name: last?.shipping_address?.name || user?.name || '', phone: last?.phone || user?.phone || '', ...(last?.shipping_address || {}) },
 		seo: { title: 'Checkout', noindex: true }
 	};
@@ -48,9 +58,19 @@ export const actions = {
 			if (!v.billing.name || !v.billing.line1 || !v.billing.city || !v.billing.country) return back('Complete the billing address, or tick “same as delivery”.', 'b_name');
 		}
 		const bag = await bagView(cookies, { recs: false });
+		const currency = preferredCurrency(cookies.get('nv_currency'), s.site.currency);
+		let fx = { rates: { [s.site.currency]: 1 }, asOf: null };
+		if (currency !== s.site.currency) {
+			try {
+				fx = await exchangeRates();
+			} catch (e) {
+				if (e instanceof CurrencyRatesUnavailable) return back(e.message);
+				throw e;
+			}
+		}
 		let order;
 		try {
-			order = await createShopOrder({ bag, f: v, user: await locals.user() });
+			order = await createShopOrder({ bag, f: v, user: await locals.user(), currency, exchangeRates: fx.rates, exchangeRateAsOf: fx.asOf });
 		} catch (e) {
 			return back(e.message);
 		}
@@ -59,7 +79,11 @@ export const actions = {
 		await sql`update orders set payment_provider = 'whatsapp', updated_at = now() where id = ${order.id}`;
 		const paymentMethod = v.country === 'EG' ? 'InstaPay' : 'bank transfer';
 		await event(order.id, 'payment', `Customer requested ${paymentMethod} instructions through WhatsApp.`);
-		const url = whatsappOrderUrl(order, bag.lines.map((l) => ({ ...l, quantity: l.qty })));
+		const url = whatsappOrderUrl(order, bag.lines.map((l) => ({
+			...l,
+			unit: convertMinor(l.unit, s.site.currency, currency, fx.rates),
+			quantity: l.qty
+		})));
 		if (!url) return back('WhatsApp checkout is not available right now.');
 		redirect(303, url);
 	}

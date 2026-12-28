@@ -23,10 +23,13 @@ export const actions = {
 		try {
 			image = JSON.parse(String(f.get('image') || 'null'))?.id || null;
 		} catch {}
-		const v = { title, slug, parent, kind, intro: str(f, 'intro', 1000) || null, sort: parseInt(f.get('sort'), 10) || 0 };
+		const v = {
+			title, slug, parent, kind, intro: str(f, 'intro', 1000) || null, sort: parseInt(f.get('sort'), 10) || 0,
+			translations: { ar: { title: str(f, 'ar_title', 120), intro: str(f, 'ar_intro', 1000), description: str(f, 'ar_description', 4000) } }
+		};
 		try {
 			if (params.id === 'new') {
-				const [c] = await sql`insert into categories (title, slug, parent_id, kind, intro, sort, image_id) values (${v.title}, ${v.slug}, ${v.parent}, ${v.kind}, ${v.intro}, ${v.sort}, ${image}) returning id`;
+				const [c] = await sql`insert into categories (title, slug, parent_id, kind, intro, sort, image_id, translations) values (${v.title}, ${v.slug}, ${v.parent}, ${v.kind}, ${v.intro}, ${v.sort}, ${image}, ${sql.json(v.translations)}) returning id`;
 				refresh();
 				redirect(303, `/admin/collections/${c.id}?saved=1`);
 			}
@@ -34,7 +37,7 @@ export const actions = {
 				const [loop] = await sql`with recursive up as (select id, parent_id from categories where id = ${parent} union all select c.id, c.parent_id from categories c join up on c.id = up.parent_id) select 1 from up where id = ${params.id}`;
 				if (loop) return fail(422, { message: 'A collection cannot sit inside itself.' });
 			}
-			await sql`update categories set title = ${v.title}, slug = ${v.slug}, parent_id = ${v.parent}, kind = ${v.kind}, intro = ${v.intro}, sort = ${v.sort}, image_id = ${image} where id = ${params.id}`;
+			await sql`update categories set title = ${v.title}, slug = ${v.slug}, parent_id = ${v.parent}, kind = ${v.kind}, intro = ${v.intro}, sort = ${v.sort}, image_id = ${image}, translations = ${sql.json(v.translations)} where id = ${params.id}`;
 		} catch (e) {
 			if (e.code === '23505') return fail(422, { message: 'Another collection already uses this address.' });
 			throw e;

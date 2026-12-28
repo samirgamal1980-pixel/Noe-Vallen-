@@ -6,10 +6,12 @@ import { abs } from '$lib/server/mail.js';
 import { src } from '$lib/img.js';
 import { demoPreview, previewProduct } from '$lib/server/demo-preview.js';
 import { canAccessAdminPath } from '$lib/admin-permissions.js';
+import { preferredLanguage } from '$lib/languages.js';
 
-export async function load({ params, locals, url }) {
+export async function load({ params, locals, url, cookies }) {
+	const language = preferredLanguage(cookies.get('nv_language'));
 	if (demoPreview()) {
-		const d = previewProduct(params.slug);
+		const d = previewProduct(params.slug, language);
 		if (d) {
 			return {
 				...d,
@@ -23,7 +25,7 @@ export async function load({ params, locals, url }) {
 					'@type': 'Product',
 					name: d.product.title,
 					description: d.product.description.replace(/<[^>]+>/g, '').trim(),
-					offers: { '@type': 'Offer', priceCurrency: 'EUR', price: (d.product.price / 100).toFixed(2), availability: 'https://schema.org/InStock' }
+					offers: { '@type': 'Offer', priceCurrency: 'USD', price: (d.product.price / 100).toFixed(2), availability: 'https://schema.org/InStock' }
 				},
 				seo: { title: d.product.title, description: d.product.summary || '' }
 			};
@@ -31,7 +33,7 @@ export async function load({ params, locals, url }) {
 	}
 	const user = await locals.user();
 	const staff = user && canAccessAdminPath(user.role, '/admin/products');
-	const d = await product(params.slug, { preview: !!staff });
+	const d = await product(params.slug, { preview: !!staff, language });
 	if (!d) error(404, 'Product not found');
 	const s = await settings();
 	const p = d.product;

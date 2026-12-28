@@ -41,7 +41,7 @@
 	<div class="card__media">
 		<a href={url} tabindex="-1" aria-hidden="true">
 			<span class="media r34">
-				{#key image?.path}<Img media={image} {sizes} alt={card.title + (current && card.colours.length > 1 ? ', ' + current.name : '')} max={960} />{/key}
+				{#key image?.path}<Img media={image} {sizes} alt={card.title + (current && card.colours.length > 1 ? ', ' + (current.label || current.name) : '')} max={960} />{/key}
 				{#if card.image2 && colour === (card.colours[0]?.slug || '')}<Img media={card.image2} {sizes} alt="{card.title}, another view" max={960} />{/if}
 			</span>
 		</a>
@@ -69,11 +69,11 @@
 		{#if card.colours.length > 1}
 			<div class="dots" role="group" aria-label="Colours">
 				{#each card.colours as c}
-					<button class="dot" type="button" aria-pressed={c.slug === colour} aria-label={c.name} style="--c:{c.hex}" onclick={() => (colour = c.slug)}><i></i></button>
+					<button class="dot" type="button" aria-pressed={c.slug === colour} aria-label={c.label || c.name} style="--c:{c.hex}" onclick={() => (colour = c.slug)}><i></i></button>
 				{/each}
 			</div>
 		{:else if card.colours.length}
-			<p class="micro quiet">{card.colours[0].name}</p>
+			<p class="micro quiet">{card.colours[0].label || card.colours[0].name}</p>
 		{/if}
 		{@render extra?.(card, quick)}
 	</div>

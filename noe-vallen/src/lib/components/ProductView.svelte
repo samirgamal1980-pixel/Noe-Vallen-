@@ -38,7 +38,7 @@
 
 	const current = $derived(find(sel.colour, sel.size));
 	const ok = $derived(!!current && current.stock > 0);
-	const colourName = $derived(data.colours.find((c) => c.slug === sel.colour)?.name || '');
+	const colourName = $derived(data.colours.find((c) => c.slug === sel.colour)?.label || '');
 	const shown = $derived.by(() => {
 		const mine = data.images.filter((m) => m.colour && slugify(m.colour) === sel.colour);
 		const any = data.images.filter((m) => !m.colour);
@@ -127,7 +127,7 @@
 						<p class="opt__head"><span>Colour: <span>{colourName}</span></span></p>
 						<div class="swatches">
 							{#each data.colours as c}
-								<label class="swatch"><input type="radio" name="colour" value={c.slug} checked={c.slug === sel.colour} aria-label={c.name} onchange={() => pickColour(c.slug)} /><i style="--c:{c.hex}"></i></label>
+								<label class="swatch"><input type="radio" name="colour" value={c.slug} checked={c.slug === sel.colour} aria-label={c.label} onchange={() => pickColour(c.slug)} /><i style="--c:{c.hex}"></i></label>
 							{/each}
 						</div>
 					</fieldset>

@@ -1,6 +1,7 @@
 <script>
 	import Icon from './Icon.svelte';
 	import Media from './Media.svelte';
+	import { convertMinor } from '$lib/currency.js';
 	import { money } from '$lib/util.js';
 	import { bagCall } from '$lib/state.svelte.js';
 	import { page } from '$app/state';
@@ -9,7 +10,10 @@
 	let busy = $state({});
 	let errors = $state({});
 	const cur = $derived(page.data.site?.currency || 'EUR');
+	const base = $derived(page.data.site?.baseCurrency || cur);
 	const loc = $derived(page.data.site?.locale || 'en-IE');
+	const rates = $derived(page.data.site?.exchangeRates || {});
+	const unitPrice = (amount) => convertMinor(amount, base, cur, rates);
 
 	async function set(l, qty) {
 		busy[l.key] = true;
@@ -28,9 +32,9 @@
 		<a href={l.url} tabindex="-1" aria-hidden="true"><Media media={l.image} ratio="r34" sizes="150px" alt={l.title} max={540} /></a>
 		<div class="line__b">
 			<div>
-				<div class="line__row" style="align-items:flex-start"><a href={l.url}>{l.title}</a><span class="price">{money(l.total, cur, loc)}</span></div>
+				<div class="line__row" style="align-items:flex-start"><a href={l.url}>{l.title}</a><span class="price">{money(unitPrice(l.unit) * l.qty, cur, loc)}</span></div>
 				{#if l.colour || l.size}<p class="small quiet">{#if l.colour}Colour: {l.colour}{/if}{#if l.colour && l.size}<br />{/if}{#if l.size}Size: {l.size}{/if}</p>{/if}
-				{#if l.qty > 1}<p class="small quiet">{money(l.unit, cur, loc)} each</p>{/if}
+				{#if l.qty > 1}<p class="small quiet">{money(unitPrice(l.unit), cur, loc)} each</p>{/if}
 			</div>
 			<div class="line__row">
 				<div class="qty">

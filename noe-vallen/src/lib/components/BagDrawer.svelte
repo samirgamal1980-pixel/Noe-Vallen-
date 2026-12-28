@@ -4,10 +4,12 @@
 	import BagLines from './BagLines.svelte';
 	import ProductCard from './ProductCard.svelte';
 	import { ui } from '$lib/state.svelte.js';
+	import { convertedLineSubtotal } from '$lib/currency.js';
 	import { money } from '$lib/util.js';
 	import { afterNavigate } from '$app/navigation';
 
 	let { bag, site } = $props();
+	const subtotal = $derived(convertedLineSubtotal(bag.lines, site.baseCurrency, site.currency, site.exchangeRates));
 	afterNavigate(() => (ui.bag = false));
 </script>
 
@@ -34,7 +36,7 @@
 	</div>
 	{#if bag.count}
 		<div class="drawer__foot" style="display:grid;gap:14px">
-			<p class="sum"><span>Subtotal</span><span class="price">{money(bag.subtotal, site.currency, site.locale)} {site.currency}</span></p>
+			<p class="sum"><span>Subtotal</span><span class="price">{money(subtotal, site.currency, site.locale)} {site.currency}</span></p>
 			<p class="micro quiet">{site.delivery_note}</p>
 			<a class="btn btn--full" href="/checkout"><span>Proceed to checkout</span></a>
 			<div class="line__row"><button class="link small" type="button" onclick={() => (ui.bag = false)}>Continue shopping</button><a class="link small" href="/bag">View bag</a></div>

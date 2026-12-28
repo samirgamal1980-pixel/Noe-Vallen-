@@ -14,7 +14,12 @@
 		<input type="hidden" name="key" value={m.key} />
 		<div class="ad-bar" style="margin:0"><h2 style="margin:0">{m.key === 'primary' ? 'Main menu' : m.key === 'suggestions' ? 'Search suggestions' : 'Footer: ' + m.name}</h2><button class="ad-btn ad-btn--small">Save</button></div>
 		<p class="ad-quiet">{HELP[m.key]}{form?.saved === m.key ? ' Saved.' : ''}</p>
-		{#if !['primary', 'suggestions'].includes(m.key)}<label class="ad-field" style="max-width:320px"><span>Heading</span><input name="name" bind:value={m.name} /></label>{:else}<input type="hidden" name="name" value={m.name} />{/if}
+		{#if !['primary', 'suggestions'].includes(m.key)}
+			<div class="ad-grid2" style="max-width:640px">
+				<label class="ad-field"><span>Heading</span><input name="name" bind:value={m.name} /></label>
+				<label class="ad-field"><span>Arabic heading</span><input name="ar_name" bind:value={m.ar_name} dir="rtl" /></label>
+			</div>
+		{:else}<input type="hidden" name="name" value={m.name} /><input type="hidden" name="ar_name" value={m.ar_name} />{/if}
 		<MenuItems bind:items={m.items} max={m.key === 'primary' ? 3 : 1} />
 		<input type="hidden" name="items" value={JSON.stringify(m.items)} />
 	</form>

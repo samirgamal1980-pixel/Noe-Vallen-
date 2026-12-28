@@ -5,6 +5,7 @@ import { settings } from './settings.js';
 import { send, abs, table, teamAddress, button } from './mail.js';
 import { paymentStatus } from './payments.js';
 import { bespokePaid } from './bespoke.js';
+import { convertMinor } from '$lib/currency.js';
 import { esc, money, countryName } from '$lib/util.js';
 
 /** Delivery choices for a country and an order subtotal. */
@@ -19,14 +20,20 @@ export async function shippingRates(country, subtotal) {
 export const event = (orderId, kind, detail = '') => sql`insert into order_events (order_id, kind, detail) values (${orderId}, ${kind}, ${detail})`;
 
 /** Create a pending shop order from the bag. Throws Error with a message for the customer. */
-export async function createShopOrder({ bag, f, user }) {
+export async function createShopOrder({ bag, f, user, currency, exchangeRates = {}, exchangeRateAsOf = null }) {
 	if (!bag.lines.length) throw new Error('Your bag is empty.');
 	const bad = bag.lines.find((l) => l.problem);
 	if (bad) throw new Error(`${bad.title}: ${bad.problem} Change it in your bag, then check out again.`);
-	const rates = await shippingRates(f.country, bag.subtotal);
-	const rate = rates.find((r) => r.id === f.shipping);
+	const shippingOptions = await shippingRates(f.country, bag.subtotal);
+	const rate = shippingOptions.find((r) => r.id === f.shipping);
 	if (!rate) throw new Error('Choose a delivery method.');
 	const s = await settings();
+	const baseCurrency = s.site.currency;
+	const targetCurrency = currency || baseCurrency;
+	const convert = (amount) => convertMinor(amount, baseCurrency, targetCurrency, exchangeRates);
+	const pricedLines = bag.lines.map((line) => ({ ...line, unit: convert(line.unit) }));
+	const subtotal = pricedLines.reduce((sum, line) => sum + line.unit * line.qty, 0);
+	const shipping = convert(rate.price);
 	const address = { name: f.name, line1: f.line1, line2: f.line2, postcode: f.postcode, city: f.city, region: f.region, country: f.country };
 	return sql.begin(async (tx) => {
 		// stock is checked again inside the transaction, with the rows locked
@@ -38,14 +45,18 @@ export async function createShopOrder({ bag, f, user }) {
 			if (!v || v.stock < quantities.get(l.key)) throw new Error(`${l.title}${l.size ? ', ' + l.size : ''} is no longer available in that quantity. Change it in your bag, then check out again.`);
 		}
 		const [o] = await tx`insert into orders (kind, user_id, email, phone, currency, subtotal, shipping, total, shipping_method, shipping_address, billing_address, note)
-			values ('shop', ${user?.id || null}, ${f.email.toLowerCase()}, ${f.phone || null}, ${s.site.currency}, ${bag.subtotal}, ${rate.price}, ${bag.subtotal + rate.price},
+			values ('shop', ${user?.id || null}, ${f.email.toLowerCase()}, ${f.phone || null}, ${targetCurrency}, ${subtotal}, ${shipping}, ${subtotal + shipping},
 				${rate.name}, ${tx.json(address)}, ${tx.json(f.billing || address)}, ${f.note || null}) returning *`;
-		for (const l of bag.lines) {
+		for (const l of pricedLines) {
 			const variant = vs.find((v) => v.id === l.key);
+			const cost = variant.cost_price == null ? null : convert(variant.cost_price);
 			await tx`insert into order_items (order_id, product_id, variant_id, title, colour, size, sku, image, unit_price, unit_cost_snapshot, quantity)
-				values (${o.id}, ${l.product_id}, ${l.key}, ${l.title}, ${l.colour || null}, ${l.size || null}, ${l.sku || null}, ${l.image?.path ? l.image.path : null}, ${l.unit}, ${variant.cost_price}, ${l.qty})`;
+				values (${o.id}, ${l.product_id}, ${l.key}, ${l.title}, ${l.colour || null}, ${l.size || null}, ${l.sku || null}, ${l.image?.path ? l.image.path : null}, ${l.unit}, ${cost}, ${l.qty})`;
 		}
-		await tx`insert into order_events (order_id, kind, detail) values (${o.id}, 'created', 'Order placed, stock reserved; waiting for payment')`;
+		const conversion = targetCurrency === baseCurrency
+			? ''
+			: ` Currency conversion: 1 ${baseCurrency} = ${(exchangeRates[targetCurrency] / exchangeRates[baseCurrency]).toFixed(6)} ${targetCurrency}; rates updated ${exchangeRateAsOf || 'date unavailable'}.`;
+		await tx`insert into order_events (order_id, kind, detail) values (${o.id}, 'created', ${`Order placed, stock reserved; waiting for payment.${conversion}`})`;
 		return o;
 	});
 }

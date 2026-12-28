@@ -5,6 +5,7 @@
 	let { data, form } = $props();
 	const start = () => structuredClone(data.c);
 	let c = $state(start());
+	let ar = $state({ ...(c.translations?.ar || {}) });
 </script>
 
 <form class="ad-form" method="POST" action="?/save" use:enhance={() => async ({ update }) => update({ reset: false })}>
@@ -18,6 +19,11 @@
 			<label class="ad-field"><span>Inside</span><select name="parent" value={c.parent_id || ''}><option value="">Nothing (top level)</option>{#each data.all as x}<option value={x.id}>{x.title}</option>{/each}</select></label>
 		</div>
 		<label class="ad-field"><span>Introduction</span><textarea name="intro" bind:value={c.intro}></textarea><small>Shown under the name on the collection page.</small></label>
+		<h2>Arabic translation</h2>
+		<p class="ad-quiet">Leave a field blank to show its English version on the Arabic storefront.</p>
+		<label class="ad-field"><span>Name</span><input name="ar_title" bind:value={ar.title} dir="rtl" /></label>
+		<label class="ad-field"><span>Introduction</span><textarea name="ar_intro" bind:value={ar.intro} dir="rtl"></textarea></label>
+		<label class="ad-field"><span>Description</span><textarea name="ar_description" bind:value={ar.description} dir="rtl"></textarea></label>
 		<ImagePicker bind:value={c.image} label="Banner photograph (optional)" help="Shown wide above the collection, and in “Shop by category”." folder="collections" />
 		<input type="hidden" name="image" value={JSON.stringify(c.image)} />
 		<label class="ad-field"><span>Order</span><input name="sort" type="number" bind:value={c.sort} /></label>

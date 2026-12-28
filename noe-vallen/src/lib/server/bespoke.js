@@ -178,7 +178,7 @@ export async function saveQuote(id, q, { email, author }) {
 		const before = old.quote?.stages || [];
 		for (const n of paid) if (!stages[n] || stages[n].amount !== before[n]?.amount) throw new FormError('A paid payment cannot be changed. Keep it as it is.');
 	}
-	const quote = { currency: s.site.currency, total, summary: String(q.summary || '').slice(0, 4000), stages, updated_at: new Date().toISOString() };
+	const quote = { currency: old.quote?.currency || s.site.currency, total, summary: String(q.summary || '').slice(0, 4000), stages, updated_at: new Date().toISOString() };
 	await sql`update bespoke_requests set quote = ${sql.json(quote)}, updated_at = now() where id = ${id}`;
 	await eventRow(id, 'quote', `${money(total, quote.currency)} in ${stages.length} payment${stages.length === 1 ? '' : 's'}`, author);
 	if (email) {

@@ -2,6 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
 import { cleanHtml, str, refresh } from '$lib/server/admin.js';
 import { SECTIONS } from '$lib/sections/schema.js';
+import { sectionTranslationValues } from '$lib/localization.js';
 import { slugify } from '$lib/util.js';
 
 const RESERVED = new Set(['admin', 'account', 'api', 'auth', 'bag', 'checkout', 'collections', 'forms', 'journal', 'newsletter', 'order', 'products', 'search', 'sitemap.xml', 'robots.txt']);
@@ -44,23 +45,30 @@ export const actions = {
 			body: cleanHtml(str(f, 'body', 200000)), seo_title: str(f, 'seo_title', 200) || null, seo_description: str(f, 'seo_description', 400) || null
 		};
 		let sections;
+		let translatedSections;
 		try {
 			sections = cleanSections(JSON.parse(String(f.get('sections') || '[]')));
+			translatedSections = cleanSections(JSON.parse(String(f.get('ar_sections') || '[]')));
 		} catch {
-			return fail(422, { message: 'The sections could not be read. Reload the page and try again.' });
+			return fail(422, { message: 'The sections or Arabic translations could not be read. Reload the page and try again.' });
 		}
+		const translations = { ar: {
+			title: str(f, 'ar_title', 200), body: cleanHtml(str(f, 'ar_body', 200000)),
+			seo_title: str(f, 'ar_seo_title', 200), seo_description: str(f, 'ar_seo_description', 400),
+			sections: sectionTranslationValues(sections, translatedSections)
+		} };
 		if (!v.title) return fail(422, { message: 'Give the page a title.' });
 		if (!['sections', 'care', 'legal', 'plain'].includes(v.template)) v.template = 'sections';
 		if (params.id === 'new' && !v.slug) v.slug = slugify(v.title);
 		if (!v.slug || RESERVED.has(v.slug)) return fail(422, { message: 'Choose another address: this one is taken by the shop.' });
 		try {
 			if (params.id === 'new') {
-				const [p] = await sql`insert into pages (slug, title, template, sections, body, status, seo_title, seo_description) values (${v.slug}, ${v.title}, ${v.template}, ${sql.json(sections)}, ${v.body}, ${v.status}, ${v.seo_title}, ${v.seo_description}) returning id`;
+				const [p] = await sql`insert into pages (slug, title, template, sections, body, status, seo_title, seo_description, translations) values (${v.slug}, ${v.title}, ${v.template}, ${sql.json(sections)}, ${v.body}, ${v.status}, ${v.seo_title}, ${v.seo_description}, ${sql.json(translations)}) returning id`;
 				refresh();
 				redirect(303, `/admin/pages/${p.id}?saved=1`);
 			}
 			await sql`update pages set slug = ${v.slug}, title = ${v.title}, template = ${v.template}, sections = ${sql.json(sections)}, body = ${v.body}, status = ${v.status},
-				seo_title = ${v.seo_title}, seo_description = ${v.seo_description}, updated_at = now() where id = ${params.id}`;
+				seo_title = ${v.seo_title}, seo_description = ${v.seo_description}, translations = ${sql.json(translations)}, updated_at = now() where id = ${params.id}`;
 		} catch (e) {
 			if (e.code === '23505') return fail(422, { message: 'Another page already uses this address.' });
 			throw e;

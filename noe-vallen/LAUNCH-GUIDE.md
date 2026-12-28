@@ -17,6 +17,7 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
 - **The bespoke dress service.** An eight-step request form with private reference images and private measurements.
 - **The atelier desk.** Nine statuses, internal notes, quotations split into deposit and final payment, and payment links.
 - **Newsletter.** Sign-ups are confirmed by email, and you can export them as a CSV file.
+- **Languages.** English is the default; a local manual Arabic pack translates common interface labels without an external translation service or usage fees. Product and editorial copy may remain in English until separately translated.
 - **Back-in-stock emails, contact form and reviews.** Reviews come from verified buyers only, after your team publishes them.
 - **Role-based Admin at `/admin`.** Owner, Super Admin, Store Manager, Marketing Manager and Support Agent access only their assigned areas. The owner controls team roles and finance. The Visitors & views report shows consent-based daily/monthly visitors and page/product views.
 
@@ -137,6 +138,7 @@ Without the demo, start with **Pages → New page**:
 1. **Settings → The shop:**
    - the name, shop email and address for email footers;
    - currency, social links and the announcement.
+   - Visitors can choose a country or region and an available language in the footer. For supported Arabic-speaking countries, the footer also offers a direct English/Arabic switch without changing the country or currency. Listed countries use their currency when exchange rates are available; the International option uses English and USD. This selection does not change delivery availability.
 2. **Settings → Delivery:** the countries you deliver to and the delivery methods with their prices. The defaults are examples marked "[Delivery time]".
 3. **Settings → Atelier desk:**
    - where new bespoke requests and contact messages go;

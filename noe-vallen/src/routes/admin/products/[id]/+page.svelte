@@ -8,6 +8,7 @@
 	const init = () => structuredClone({ p: data.p, images: data.images, variants: data.variants, categories: data.categories, look: data.look, related: data.related });
 	const s = init();
 	let p = $state(s.p);
+	let ar = $state({ ...(p.translations?.ar || {}), detailsText: (p.translations?.ar?.details || []).join('\n') });
 	let images = $state(s.images);
 	let variants = $state(s.variants);
 	let categories = $state(s.categories);
@@ -23,7 +24,7 @@
 		const cs = gen.colours.split(',').map((x) => x.trim()).filter(Boolean);
 		const ss = gen.sizes.split(',').map((x) => x.trim()).filter(Boolean);
 		const have = new Set(variants.map((v) => (v.colour + '|' + v.size).toLowerCase()));
-		for (const c of cs.length ? cs : ['']) for (const sz of ss.length ? ss : ['']) if (!have.has((c + '|' + sz).toLowerCase())) variants.push({ id: null, colour: c, size: sz, sku: '', price: '', cost_price: '', stock: 0 });
+		for (const c of cs.length ? cs : ['']) for (const sz of ss.length ? ss : ['']) if (!have.has((c + '|' + sz).toLowerCase())) variants.push({ id: null, colour: c, ar_colour: '', size: sz, sku: '', price: '', cost_price: '', stock: 0 });
 	}
 	function move(list, i, d) {
 		const j = i + d;
@@ -53,6 +54,23 @@
 					<label class="ad-field"><span>Fit note</span><textarea name="fit_note" bind:value={p.fit_note}></textarea></label>
 					<label class="ad-field"><span>Care</span><textarea name="care" bind:value={p.care}></textarea></label>
 				</div>
+				<h2>Arabic translation</h2>
+				<p class="ad-quiet">Leave a field blank to show its English version on the Arabic storefront.</p>
+				<label class="ad-field"><span>Name</span><input name="ar_title" bind:value={ar.title} dir="rtl" /></label>
+				<label class="ad-field"><span>Line under the price</span><input name="ar_summary" bind:value={ar.summary} dir="rtl" /></label>
+				<label class="ad-field"><span>Description</span><textarea class="ad-rich" name="ar_description" bind:value={ar.description} dir="rtl"></textarea></label>
+				<label class="ad-field"><span>Details, one per line</span><textarea name="ar_details" bind:value={ar.detailsText} dir="rtl"></textarea></label>
+				<div class="ad-grid2">
+					<label class="ad-field"><span>Fit note</span><textarea name="ar_fit_note" bind:value={ar.fit_note} dir="rtl"></textarea></label>
+					<label class="ad-field"><span>Care</span><textarea name="ar_care" bind:value={ar.care} dir="rtl"></textarea></label>
+				</div>
+				{#if data.filters.length}
+					<h3>Arabic product attributes</h3>
+					<div class="ad-grid2">
+						{#each data.filters as flt}<label class="ad-field"><span>{flt.label}</span><input name="ar_attr_{flt.key}" value={[].concat(ar.attributes?.[flt.key] || []).join(', ')} dir="rtl" /></label>{/each}
+					</div>
+					<small class="ad-quiet">Separate multiple translated values with commas, in the same order as the English values.</small>
+				{/if}
 				<h3>Filters</h3>
 				<div class="ad-grid2">
 					{#each data.filters as flt}<label class="ad-field"><span>{flt.label}</span><input name="attr_{flt.key}" value={attr(flt.key)} placeholder="Separate several with commas" /></label>{/each}
@@ -82,7 +100,7 @@
 					<tbody>
 						{#each variants as v, i}
 							<tr>
-								<td><input class="ad-in" bind:value={v.colour} list="colours" aria-label="Colour" /></td>
+								<td><input class="ad-in" bind:value={v.colour} list="colours" aria-label="Colour" /><input class="ad-in" bind:value={v.ar_colour} placeholder="Arabic colour" aria-label="Arabic colour" dir="rtl" /></td>
 								<td><input class="ad-in" bind:value={v.size} style="width:70px" aria-label="Size" /></td>
 								<td><input class="ad-in" bind:value={v.sku} aria-label="SKU" /></td>
 								<td><input class="ad-in" bind:value={v.price} inputmode="decimal" style="width:90px" aria-label="Price" /></td>
@@ -95,7 +113,7 @@
 				</table>
 				<datalist id="colours">{#each data.colours as c}<option value={c.name}></option>{/each}</datalist>
 				<div class="ad-tools" style="margin-top:12px">
-					<button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={() => variants.push({ id: null, colour: colourNames[0] || '', size: '', sku: '', price: '', cost_price: '', stock: 0 })}>Add a row</button>
+					<button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={() => variants.push({ id: null, colour: colourNames[0] || '', ar_colour: '', size: '', sku: '', price: '', cost_price: '', stock: 0 })}>Add a row</button>
 					<span class="ad-quiet">or make every combination of</span>
 					<input class="ad-in" style="width:180px" bind:value={gen.colours} placeholder="Colours: Ivory, Black" aria-label="Colours" />
 					<input class="ad-in" style="width:160px" bind:value={gen.sizes} aria-label="Sizes" />
@@ -136,6 +154,8 @@
 			<div class="ad-box ad-form">
 				<label class="ad-field"><span>Title for search engines</span><input name="seo_title" bind:value={p.seo_title} /></label>
 				<label class="ad-field"><span>Description for search engines</span><textarea name="seo_description" bind:value={p.seo_description}></textarea></label>
+				<label class="ad-field"><span>Arabic title for search engines</span><input name="ar_seo_title" bind:value={ar.seo_title} dir="rtl" /></label>
+				<label class="ad-field"><span>Arabic description for search engines</span><textarea name="ar_seo_description" bind:value={ar.seo_description} dir="rtl"></textarea></label>
 			</div>
 		</div>
 	</div>

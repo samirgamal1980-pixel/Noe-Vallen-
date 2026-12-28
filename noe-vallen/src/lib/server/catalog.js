@@ -2,6 +2,7 @@
 import { sql } from './db.js';
 import { settings } from './settings.js';
 import { slugify } from '$lib/util.js';
+import { localizedRecord } from '$lib/localization.js';
 
 const MEDIA = () => sql`m.id, m.path, m.width, m.height, m.widths, m.alt`;
 const media = (r) => (r && r.path ? { id: r.id, path: r.path, width: r.width, height: r.height, widths: r.widths, alt: r.alt || '' } : null);
@@ -20,11 +21,11 @@ export const forgetColours = () => (colourCache = null);
 export const swatch = (map, name) => map.get(String(name).toLowerCase())?.hex || '#B9AF9F';
 
 /** Product cards for these product ids, in the same order. Only active products. */
-export async function cards(ids) {
+export async function cards(ids, language = 'en') {
 	ids = [...new Set(ids.filter(Boolean))];
 	if (!ids.length) return [];
 	const [products, variants, images, map, s] = await Promise.all([
-		sql`select id, slug, title, price, compare_at from products where id = any(${ids}) and status = 'active'`,
+		sql`select id, slug, title, translations, price, compare_at from products where id = any(${ids}) and status = 'active'`,
 		sql`select id, product_id, colour, size, price, stock - reserved as stock from variants where product_id = any(${ids}) order by sort, size`,
 		sql`select pi.product_id, pi.colour, ${MEDIA()} from product_images pi join media m on m.id = pi.media_id where pi.product_id = any(${ids}) order by pi.sort`,
 		colours(),
@@ -34,14 +35,14 @@ export async function cards(ids) {
 	return ids
 		.filter((id) => by.has(id))
 		.map((id) => {
-			const p = by.get(id);
+			const p = localizedRecord(by.get(id), language, ['title']);
 			const vs = variants.filter((v) => v.product_id === id);
 			const ims = images.filter((i) => i.product_id === id);
-			return card(p, vs, ims, map, s.site.quick_add);
+			return card(p, vs, ims, map, s.site.quick_add, language);
 		});
 }
 
-function card(p, vs, ims, map, quick) {
+function card(p, vs, ims, map, quick, language) {
 	const names = [...new Set(vs.map((v) => v.colour).filter(Boolean))];
 	const def = names[0] || '';
 	const imgFor = (c) => media(ims.find((i) => i.colour && i.colour.toLowerCase() === c.toLowerCase())) || media(ims.find((i) => !i.colour)) || media(ims[0]);
@@ -63,22 +64,22 @@ function card(p, vs, ims, map, quick) {
 		quick: quick && inStock,
 		image: first,
 		image2: second,
-		colours: names.map((n) => ({ name: n, slug: slugify(n), hex: swatch(map, n), image: imgFor(n), url: `/products/${p.slug}?colour=${slugify(n)}` })),
+		colours: names.map((n) => ({ name: n, label: language === 'ar' ? p.translations?.ar?.colours?.[n] || n : n, slug: slugify(n), hex: swatch(map, n), image: imgFor(n), url: `/products/${p.slug}?colour=${slugify(n)}` })),
 		groups: (names.length ? names : ['']).map((c) => ({
 			colour: c,
 			slug: slugify(c),
-			items: vs.filter((v) => !c || v.colour === c).map((v) => ({ id: v.id, label: v.size || v.colour || 'Add to bag', ok: v.stock > 0 }))
+			items: vs.filter((v) => !c || v.colour === c).map((v) => ({ id: v.id, label: v.size || (language === 'ar' ? p.translations?.ar?.colours?.[v.colour] || v.colour : v.colour) || 'Add to bag', ok: v.stock > 0 }))
 		}))
 	};
 }
 
 /** A category and the ids of it and every category below it. */
-export async function category(slug) {
+export async function category(slug, language = 'en') {
 	const [c] = await sql`select * from categories where slug = ${slug}`;
 	if (!c) return null;
 	const rows = await sql`with recursive t as (select id from categories where id = ${c.id} union all select c.id from categories c join t on c.parent_id = t.id) select id from t`;
 	const [img] = c.image_id ? await sql`select ${MEDIA()} from media m where m.id = ${c.image_id}` : [];
-	return { ...c, image: media(img), ids: rows.map((r) => r.id) };
+	return { ...localizedRecord(c, language, ['title', 'intro', 'description']), image: media(img), ids: rows.map((r) => r.id) };
 }
 
 /** Active products of a category (and those below it), newest arrangement first. */
@@ -111,15 +112,16 @@ export async function categoryCounts() {
 export const forgetCounts = () => (countCache = null);
 
 /** Summary rows for listing and filtering. */
-async function summaries(where) {
-	return sql`select p.id, p.sort, p.created_at, p.attributes, p.title, p.description,
+async function summaries(where, language) {
+	return sql`select p.id, p.sort, p.created_at, p.attributes, p.title, p.description, p.translations,
 			coalesce(min(coalesce(v.price, p.price)), p.price)::int as min_price,
 			coalesce(max(coalesce(v.price, p.price)), p.price)::int as max_price,
 			coalesce(array_remove(array_agg(distinct v.colour), ''), '{}') as colours,
 			coalesce(array_remove(array_agg(distinct v.size), ''), '{}') as sizes,
 			coalesce(bool_or(v.stock - v.reserved > 0), false) as in_stock,
 			(select count(*)::int from order_items i join orders o on o.id = i.order_id where i.product_id = p.id and o.status in ('paid', 'shipped', 'completed')) as sold,
-			(select string_agg(c.title, ' ') from product_categories pc join categories c on c.id = pc.category_id where pc.product_id = p.id) as cats
+			(select string_agg(case when ${language === 'ar'} then coalesce(nullif(c.translations #>> '{ar,title}', ''), c.title) else c.title end, ' ')
+				from product_categories pc join categories c on c.id = pc.category_id where pc.product_id = p.id) as cats
 		from products p left join variants v on v.product_id = p.id
 		where p.status = 'active' and ${where}
 		group by p.id`;
@@ -142,23 +144,34 @@ const sizeRank = (s) => {
  * A list of products with filters, sorting and pages.
  * where: { category } or { q }; params: the page's URLSearchParams.
  */
-export async function list({ category: cat, q }, params, perPage = 24) {
+export async function list({ category: cat, q }, params, perPage = 24, language = 'en') {
 	const s = await settings();
 	const map = await colours();
 	let rows;
 	if (cat) {
-		rows = await summaries(sql`exists (select 1 from product_categories pc where pc.product_id = p.id and pc.category_id = any(${cat.ids}))`);
+		rows = await summaries(sql`exists (select 1 from product_categories pc where pc.product_id = p.id and pc.category_id = any(${cat.ids}))`, language);
 	} else {
-		rows = await summaries(sql`true`);
+		rows = await summaries(sql`true`, language);
 		const words = String(q || '').toLowerCase().split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
+		rows = rows.map((row) => ({
+			...localizedRecord(row, language, ['title', 'description', 'attributes']),
+			searchCopy: [row.title, row.description, row.translations?.ar?.title, row.translations?.ar?.description].filter(Boolean).join(' ')
+		}));
 		if (!words.length) rows = [];
 		rows = rows.filter((r) => {
-			const doc = [r.title, r.description, JSON.stringify(r.attributes), r.colours.join(' '), r.cats].join(' ').toLowerCase();
+			const doc = [r.title, r.description, r.searchCopy, JSON.stringify(r.attributes), r.colours.join(' '), r.cats].join(' ').toLowerCase();
 			return words.every((w) => doc.includes(w) || doc.includes(w.replace(/s$/, '')));
 		});
 	}
 	// facets: colour, size, then the attributes chosen in settings
-	const facetDefs = [{ key: 'colour', label: 'Colour' }, { key: 'size', label: 'Size' }, ...s.site.filters];
+	const facetDefs = [
+		{ key: 'colour', label: 'Colour' },
+		{ key: 'size', label: 'Size' },
+		...s.site.filters.map((filter) => ({
+			...filter,
+			label: language === 'ar' ? s.site.translations?.ar?.filters?.[filter.key] || filter.label : filter.label
+		}))
+	];
 	const valuesOf = (r, key) => (key === 'colour' ? r.colours : key === 'size' ? r.sizes : [].concat(r.attributes?.[key] || [])).map(String);
 	const chosen = {};
 	for (const f of facetDefs) {
@@ -211,7 +224,7 @@ export async function list({ category: cat, q }, params, perPage = 24) {
 	const ids = hits.slice((page - 1) * perPage, page * perPage).map((r) => r.id);
 	const active = Object.values(chosen).reduce((n, set) => n + set.size, 0) + (pmin !== null || pmax !== null ? 1 : 0);
 	return {
-		products: await cards(ids),
+		products: await cards(ids, language),
 		total,
 		page,
 		pages,
@@ -224,26 +237,28 @@ export async function list({ category: cat, q }, params, perPage = 24) {
 }
 
 /** Everything the product page shows. */
-export async function product(slug, { preview = false } = {}) {
-	const [p] = await sql`select * from products where slug = ${slug} and (status = 'active' or ${preview})`;
+export async function product(slug, { preview = false, language = 'en' } = {}) {
+	const [source] = await sql`select * from products where slug = ${slug} and (status = 'active' or ${preview})`;
+	const p = localizedRecord(source, language, ['title', 'summary', 'description', 'details', 'fit_note', 'care', 'seo_title', 'seo_description', 'attributes']);
 	if (!p) return null;
 	const [variants, images, cats, links, reviews, map] = await Promise.all([
 		sql`select id, colour, size, sku, coalesce(price, ${p.price})::int as price, stock - reserved as stock from variants where product_id = ${p.id} order by sort, size`,
 		sql`select pi.colour, ${MEDIA()} from product_images pi join media m on m.id = pi.media_id where pi.product_id = ${p.id} order by pi.sort`,
 		sql`with recursive up as (
-				select c.id, c.slug, c.title, c.parent_id, c.kind, 0 as d, c.id as start from categories c join product_categories pc on pc.category_id = c.id where pc.product_id = ${p.id}
-				union all select c.id, c.slug, c.title, c.parent_id, c.kind, up.d + 1, up.start from categories c join up on c.id = up.parent_id)
+				select c.id, c.slug, c.title, c.translations, c.parent_id, c.kind, 0 as d, c.id as start from categories c join product_categories pc on pc.category_id = c.id where pc.product_id = ${p.id}
+				union all select c.id, c.slug, c.title, c.translations, c.parent_id, c.kind, up.d + 1, up.start from categories c join up on c.id = up.parent_id)
 			select * from up`,
 		sql`select linked_id, kind from product_links where product_id = ${p.id} order by sort`,
 		sql`select rating, title, body, author_name, created_at from reviews where product_id = ${p.id} and status = 'published' order by created_at desc limit 50`,
 		colours()
 	]);
+	const localizedCats = cats.map((cat) => localizedRecord(cat, language, ['title']));
 	// department (women or men) for the size guide and the breadcrumb
-	const dept = cats.find((c) => c.slug === 'men') ? 'men' : 'women';
-	const own = cats.filter((c) => c.d === 0);
+	const dept = localizedCats.find((c) => c.slug === 'men') ? 'men' : 'women';
+	const own = localizedCats.filter((c) => c.d === 0);
 	const depth = (id) => Math.max(...cats.filter((c) => c.start === id).map((c) => c.d));
 	const best = own.find((c) => c.id === p.primary_category_id) || own.filter((c) => c.kind !== 'collection').sort((a, b) => depth(b.id) - depth(a.id))[0];
-	const deptCat = cats.find((c) => c.slug === dept);
+	const deptCat = localizedCats.find((c) => c.slug === dept);
 	const trail = [];
 	if (deptCat) trail.push([deptCat.title, `/${dept}`]);
 	if (best && best.slug !== dept) trail.push([best.title, `/collections/${best.slug}`]);
@@ -257,27 +272,35 @@ export async function product(slug, { preview = false } = {}) {
 		product: p,
 		variants,
 		images: images.map((i) => ({ ...media(i), colour: i.colour || '' })),
-		colours: colourNames.map((n) => ({ name: n, slug: slugify(n), hex: swatch(map, n) })),
+		colours: colourNames.map((n) => ({ name: n, label: language === 'ar' ? p.translations?.ar?.colours?.[n] || n : n, slug: slugify(n), hex: swatch(map, n) })),
 		sizes,
 		dept,
 		trail,
-		look: await cards(look.slice(0, 4)),
-		related: await cards(related.slice(0, 4)),
+		look: await cards(look.slice(0, 4), language),
+		related: await cards(related.slice(0, 4), language),
 		reviews,
 		rating: reviews.length ? reviews.reduce((n, r) => n + r.rating, 0) / reviews.length : 0
 	};
 }
 
 /** Search suggestions: a few products, collections and journal stories. */
-export async function suggest(q) {
+export async function suggest(q, language = 'en') {
 	q = String(q || '').trim().slice(0, 80);
 	if (q.length < 2) return null;
 	const like = '%' + q.replace(/[%_\\]/g, (c) => '\\' + c) + '%';
 	const [found, cats, posts] = await Promise.all([
-		list({ q }, new URLSearchParams(), 6),
-		sql`select slug, title from categories c where title ilike ${like} and exists (
+		list({ q }, new URLSearchParams(), 6, language),
+		sql`select slug, title, translations from categories c where (title ilike ${like} or translations #>> '{ar,title}' ilike ${like}) and exists (
 				select 1 from product_categories pc join products p on p.id = pc.product_id where pc.category_id = c.id and p.status = 'active') order by sort limit 4`,
-		sql`select slug, title from posts where status = 'published' and published_at <= now() and (title ilike ${like} or excerpt ilike ${like}) order by published_at desc limit 4`
+		sql`select slug, title, translations from posts where status = 'published' and published_at <= now()
+			and (title ilike ${like} or excerpt ilike ${like} or translations #>> '{ar,title}' ilike ${like} or translations #>> '{ar,excerpt}' ilike ${like})
+			order by published_at desc limit 4`
 	]);
-	return { q, products: found.products, total: found.total, cats, posts };
+	return {
+		q,
+		products: found.products,
+		total: found.total,
+		cats: cats.map((row) => localizedRecord(row, language, ['title'])),
+		posts: posts.map((row) => localizedRecord(row, language, ['title']))
+	};
 }

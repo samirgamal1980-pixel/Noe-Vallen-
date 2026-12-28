@@ -1,12 +1,14 @@
 <script>
 	import { page } from '$app/state';
 	import Media from '$lib/components/Media.svelte';
+	import { convertMinor, convertedLineSubtotal } from '$lib/currency.js';
 	import { money } from '$lib/util.js';
 	import { COUNTRIES } from '$lib/countries.js';
 
 	let { data, form } = $props();
 	const site = $derived(page.data.site);
-	const m = (c) => money(c, site.currency, site.locale);
+	const convert = (c) => convertMinor(c, site.baseCurrency, site.currency, site.exchangeRates);
+	const m = (c) => money(convert(c), site.currency, site.locale);
 	const start = () => form?.v || data.prefill;
 	const init = start();
 	const one = () => (data.countries.length === 1 ? data.countries[0][0] : '');
@@ -23,7 +25,8 @@
 		if (rates.length && !rates.some((r) => r.id === shipping)) shipping = rates[0].id;
 	});
 	const rate = $derived(rates.find((r) => r.id === shipping));
-	const total = $derived(data.bag.subtotal + (rate?.cost || 0));
+	const subtotal = $derived(convertedLineSubtotal(data.bag.lines, site.baseCurrency, site.currency, site.exchangeRates));
+	const total = $derived(subtotal + convert(rate?.cost || 0));
 	const bad = (k) => form?.field === k;
 </script>
 
@@ -101,6 +104,7 @@
 				<section style="display:grid;gap:14px">
 					<label class="check"><input type="checkbox" name="letters" value="yes" /><span>Send me the letters: new collections and stories. You confirm by email first.</span></label>
 					<label class="check"><input type="checkbox" name="terms" value="yes" required aria-invalid={bad('terms')} /><span>I accept the <a class="link" href="/terms-conditions" target="_blank">terms and conditions</a> and have read the <a class="link" href="/privacy-policy" target="_blank">privacy policy</a>.</span></label>
+					{#if site.currency !== site.baseCurrency}<p class="micro quiet">Converted from {site.baseCurrency} using exchange rates updated {site.exchangeRatesAsOf?.slice(0, 10)}. Your order and WhatsApp payment request will be in {site.currency}.</p>{/if}
 					{#if data.whatsappReady}<button class={['btn btn--full', sending && 'is-busy']} type="submit" name="method" value="whatsapp" disabled={!rates.length}><span>{country === 'EG' ? 'InstaPay' : 'Bank transfer'} via WhatsApp</span></button>{/if}
 					{#if data.whatsappReady}<p class="micro quiet">Your order will be saved as awaiting payment. WhatsApp will open with your order details; tap Send to share them, and we’ll reply with {country === 'EG' ? 'InstaPay' : 'bank transfer'} instructions. Payment is confirmed after we receive it.</p>{/if}
 				</section>
@@ -111,11 +115,11 @@
 					{#each data.bag.lines as l (l.key)}
 						<li class="line">
 							<Media media={l.image} ratio="r34" sizes="72px" alt={l.title} max={540} />
-							<div class="line__b"><div class="line__row" style="align-items:flex-start"><span>{l.title}{l.qty > 1 ? ` × ${l.qty}` : ''}<br /><span class="small quiet">{[l.colour, l.size].filter(Boolean).join(', ')}</span></span><span class="price">{m(l.total)}</span></div>{#if l.problem}<p class="err">{l.problem}</p>{/if}</div>
+							<div class="line__b"><div class="line__row" style="align-items:flex-start"><span>{l.title}{l.qty > 1 ? ` × ${l.qty}` : ''}<br /><span class="small quiet">{[l.colour, l.size].filter(Boolean).join(', ')}</span></span><span class="price">{money(convert(l.unit) * l.qty, site.currency, site.locale)}</span></div>{#if l.problem}<p class="err">{l.problem}</p>{/if}</div>
 						</li>
 					{/each}
 				</ul>
-				<p class="sum small"><span>Subtotal</span><span>{m(data.bag.subtotal)}</span></p>
+				<p class="sum small"><span>Subtotal</span><span>{money(subtotal, site.currency, site.locale)}</span></p>
 				<p class="sum small"><span>Delivery</span><span>{rate ? (rate.cost ? m(rate.cost) : 'Free') : '–'}</span></p>
 				<p class="sum"><span>Total</span><span class="price">{m(total)} {site.currency}</span></p>
 				<a class="link small" href="/bag">Change the bag</a>

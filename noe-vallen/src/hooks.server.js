@@ -4,6 +4,7 @@ import { error, redirect } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
 import { startJobs } from '$lib/server/jobs.js';
 import { canAccessAdminPath } from '$lib/admin-permissions.js';
+import { INTERNATIONAL_REGION, regionChoice } from '$lib/regions.js';
 
 startJobs();
 
@@ -17,6 +18,16 @@ export async function handle({ event, resolve }) {
 	const { request, url } = event;
 	if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method) && FORM.test(request.headers.get('content-type') || '') && request.headers.get('origin') !== url.origin && !url.pathname.startsWith('/api/webhooks/')) {
 		return new Response('Cross-site form submissions are not allowed', { status: 403 });
+	}
+
+	const savedRegion = event.cookies.get('nv_region');
+	if (savedRegion && savedRegion !== INTERNATIONAL_REGION && regionChoice(savedRegion)?.countryCode === INTERNATIONAL_REGION
+		&& !url.pathname.startsWith('/admin') && !url.pathname.startsWith('/auth')
+		&& url.pathname !== '/api/region' && !url.pathname.startsWith('/api/webhooks/')) {
+		const options = { path: '/', httpOnly: true, sameSite: 'lax', secure: url.protocol === 'https:', maxAge: 60 * 60 * 24 * 365 };
+		event.cookies.set('nv_region', INTERNATIONAL_REGION, options);
+		event.cookies.set('nv_currency', 'USD', options);
+		event.cookies.set('nv_language', 'en', { ...options, httpOnly: false });
 	}
 
 	// The visitor's own Supabase session, kept in cookies.

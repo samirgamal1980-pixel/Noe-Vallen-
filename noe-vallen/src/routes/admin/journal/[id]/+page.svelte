@@ -5,6 +5,7 @@
 	let { data, form } = $props();
 	const start = () => structuredClone(data.p);
 	let p = $state(start());
+	let ar = $state({ ...(p.translations?.ar || {}) });
 </script>
 
 <form method="POST" action="?/save" use:enhance={() => async ({ update }) => update({ reset: false })}>
@@ -15,6 +16,11 @@
 			<label class="ad-field"><span>Title</span><input name="title" bind:value={p.title} required /></label>
 			<label class="ad-field"><span>Introduction</span><textarea name="excerpt" bind:value={p.excerpt}></textarea></label>
 			<label class="ad-field"><span>Story</span><textarea class="ad-rich" name="body" style="min-height:420px" bind:value={p.body}></textarea><small>HTML: &lt;h2&gt;, &lt;p&gt;, &lt;a href="…"&gt;, &lt;blockquote&gt;, lists.</small></label>
+			<h2>Arabic translation</h2>
+			<p class="ad-quiet">Leave a field blank to show its English version on the Arabic storefront.</p>
+			<label class="ad-field"><span>Title</span><input name="ar_title" bind:value={ar.title} dir="rtl" /></label>
+			<label class="ad-field"><span>Introduction</span><textarea name="ar_excerpt" bind:value={ar.excerpt} dir="rtl"></textarea></label>
+			<label class="ad-field"><span>Story</span><textarea class="ad-rich" name="ar_body" style="min-height:420px" bind:value={ar.body} dir="rtl"></textarea></label>
 		</div>
 		<div class="ad-box ad-form">
 			<label class="ad-field"><span>Status</span><select name="status" bind:value={p.status}><option value="published">Published</option><option value="draft">Draft</option></select></label>

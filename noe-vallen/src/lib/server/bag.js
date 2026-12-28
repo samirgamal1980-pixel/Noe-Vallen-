@@ -2,6 +2,8 @@
 // always read from the database, so the cookie cannot change what anything costs.
 import { sql } from './db.js';
 import { cards } from './catalog.js';
+import { preferredLanguage } from '$lib/languages.js';
+import { localizedRecord } from '$lib/localization.js';
 
 const NAME = 'nv_bag';
 const MAX_LINES = 40;
@@ -27,21 +29,29 @@ export function writeBag(cookies, lines) {
 	else cookies.delete('nv_has_bag', { path: '/' });
 }
 
-async function variantsFor(ids) {
+async function variantsFor(ids, language = 'en') {
 	if (!ids.length) return [];
-	return sql`select v.id, v.product_id, v.colour, v.size, v.sku, v.stock - v.reserved as stock, coalesce(v.price, p.price)::int as price,
-			p.title, p.slug, p.status,
+	const rows = await sql`select v.id, v.product_id, v.colour, v.size, v.sku, v.stock - v.reserved as stock, coalesce(v.price, p.price)::int as price,
+			p.title, p.slug, p.status, p.translations,
 			(select json_build_object('id', m.id, 'path', m.path, 'width', m.width, 'height', m.height, 'widths', m.widths, 'alt', m.alt)
 				from product_images pi join media m on m.id = pi.media_id
 				where pi.product_id = p.id and (pi.colour is null or lower(pi.colour) = lower(v.colour))
 				order by (lower(coalesce(pi.colour, '')) = lower(v.colour)) desc, pi.sort limit 1) as image
 		from variants v join products p on p.id = v.product_id where v.id = any(${ids})`;
+	return rows.map((row) => {
+		const localized = localizedRecord(row, language, ['title']);
+		return {
+			...localized,
+			colour: language === 'ar' ? localized.translations?.ar?.colours?.[row.colour] || row.colour : row.colour
+		};
+	});
 }
 
 /** The bag with prices, images and "complete the look" suggestions. */
 export async function bagView(cookies, { recs = true } = {}) {
 	const raw = readBag(cookies);
-	const rows = await variantsFor(raw.map((l) => l[0]));
+	const language = preferredLanguage(cookies.get('nv_language'));
+	const rows = await variantsFor(raw.map((l) => l[0]), language);
 	const by = new Map(rows.map((r) => [r.id, r]));
 	const lines = [];
 	for (const [id, qty] of raw) {
@@ -70,7 +80,7 @@ export async function bagView(cookies, { recs = true } = {}) {
 	if (recs && lines.length) {
 		const inBag = new Set(lines.map((l) => l.product_id));
 		const links = await sql`select linked_id from product_links where kind = 'look' and product_id = any(${[...inBag]}) order by sort`;
-		look = await cards(links.map((l) => l.linked_id).filter((id) => !inBag.has(id)).slice(0, 2));
+		look = await cards(links.map((l) => l.linked_id).filter((id) => !inBag.has(id)).slice(0, 2), language);
 	}
 	return { lines, count, subtotal, look };
 }
