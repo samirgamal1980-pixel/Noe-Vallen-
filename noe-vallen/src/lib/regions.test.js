@@ -3,9 +3,8 @@ import assert from 'node:assert/strict';
 import { INTERNATIONAL_REGION, regionChoice, regionLanguages } from './regions.js';
 
 test('listed bilingual countries retain their currency for either language', () => {
-	assert.deepEqual(regionLanguages('EG'), ['en', 'ar']);
-	assert.deepEqual(regionChoice('EG', 'en'), { countryCode: 'EG', code: 'EGP', language: 'en' });
-	assert.deepEqual(regionChoice('EG', 'ar'), { countryCode: 'EG', code: 'EGP', language: 'ar' });
+	assert.deepEqual(regionLanguages('AE'), ['en', 'ar']);
+	assert.deepEqual(regionChoice('AE', 'en'), { countryCode: 'AE', code: 'AED', language: 'en' });
 	assert.deepEqual(regionChoice('AE', 'ar'), { countryCode: 'AE', code: 'AED', language: 'ar' });
 });
 

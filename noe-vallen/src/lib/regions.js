@@ -3,17 +3,23 @@ import { countryCurrency } from './currency.js';
 export const INTERNATIONAL_REGION = 'international';
 
 export const REGION_GROUPS = [
-	{ en: 'Middle East & Africa', ar: 'الشرق الأوسط وأفريقيا', countries: ['EG', 'AE', 'SA', 'KW', 'QA', 'BH', 'JO', 'MA', 'ZA'] },
-	{ en: 'Europe', ar: 'أوروبا', countries: ['GB', 'FR', 'DE', 'IT', 'ES', 'NL', 'CH', 'SE'] },
-	{ en: 'The Americas', ar: 'الأمريكيتان', countries: ['US', 'CA', 'MX', 'BR'] },
-	{ en: 'Asia & Pacific', ar: 'آسيا والمحيط الهادئ', countries: ['CN', 'JP', 'KR', 'IN', 'SG', 'AU', 'NZ'] }
+	{ en: 'Americas', ar: 'الأمريكيتان', countries: ['US', 'BR', 'CA', 'MX'] },
+	{ en: 'Europe', ar: 'أوروبا', countries: ['BE', 'DK', 'DE', 'ES', 'FI', 'FR', 'IE', 'IT', 'LU', 'NL', 'AT', 'PL', 'CH', 'SE', 'GB'] },
+	{ en: 'Asia', ar: 'آسيا', countries: ['CN', 'JP', 'KR', 'HK', 'SG', 'MY', 'TW', 'TH', 'VN', 'ID', 'IN', 'PH'] },
+	{ en: 'Oceania', ar: 'أوقيانوسيا', countries: ['AU', 'NZ'] },
+	{ en: 'Middle East', ar: 'الشرق الأوسط', countries: ['AE', 'SA', 'KW', 'QA', 'OM', 'BH', 'JO'] }
 ];
 
 const featured = new Set(REGION_GROUPS.flatMap((group) => group.countries));
-const bilingual = new Set(['EG', 'AE', 'SA', 'KW', 'QA', 'BH', 'JO', 'MA']);
+const bilingual = new Set(['AE', 'SA', 'KW', 'QA', 'OM', 'BH', 'JO']);
+const canadianLanguages = new Set(['CA']);
+const indonesianLanguages = new Set(['ID']);
 
 export function regionLanguages(code) {
-	return bilingual.has(code) ? ['en', 'ar'] : ['en'];
+	if (bilingual.has(code)) return ['en', 'ar'];
+	if (canadianLanguages.has(code)) return ['en', 'fr'];
+	if (indonesianLanguages.has(code)) return ['en', 'id'];
+	return ['en'];
 }
 
 export function regionChoice(code, language = 'en') {

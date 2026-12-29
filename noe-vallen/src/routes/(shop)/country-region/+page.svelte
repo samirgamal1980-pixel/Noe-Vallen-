@@ -1,16 +1,15 @@
 <script>
 	import { page } from '$app/state';
-	import { countryCurrency, currencySymbol } from '$lib/currency.js';
 	import { INTERNATIONAL_REGION, REGION_GROUPS, regionChoice, regionLanguages } from '$lib/regions.js';
 
 	const names = {
 		en: new Intl.DisplayNames(['en'], { type: 'region' }),
-		ar: new Intl.DisplayNames(['ar'], { type: 'region' })
+		ar: new Intl.DisplayNames(['ar'], { type: 'region' }),
+		fr: new Intl.DisplayNames(['fr'], { type: 'region' }),
+		id: new Intl.DisplayNames(['id'], { type: 'region' })
 	};
 	const language = $derived(page.data.language || 'en');
 	const arabic = $derived(language === 'ar');
-	const current = $derived(countryCurrency(page.data.region));
-
 	let busy = $state(false);
 	let message = $state('');
 
@@ -41,24 +40,11 @@
 </script>
 
 <svelte:head>
-	<title>{arabic ? 'البلد والمنطقة' : 'Country & Region'} | {page.data.site.wordmark}</title>
+	<title>{arabic ? 'اختر بلدك أو منطقتك' : 'Select Your Country/Region'} | {page.data.site.wordmark}</title>
 	<meta name="robots" content="noindex,follow" />
 </svelte:head>
 
-<div class="regions wrap">
-	<header class="regions__head">
-		<div>
-			<p class="regions__eyebrow">{arabic ? 'تجربتك مع' : 'Your experience with'} <span translate="no">{page.data.site.wordmark}</span></p>
-			<h1>{arabic ? 'اختاري بلدك أو منطقتك' : 'Choose your country or region'}</h1>
-			<p class="regions__intro">{arabic ? 'اختاري بلدك واللغة المتاحة لعرض الأسعار بالعملة المناسبة.' : 'Choose your location and available language to see prices in the appropriate currency.'}</p>
-		</div>
-		<p class="regions__current">
-			<span>{arabic ? 'اختيارك الحالي' : 'Currently viewing'}</span>
-			<strong>{current ? names[language].of(current.countryCode) : (arabic ? 'دولي' : 'International')}</strong>
-			<small>{currencySymbol(page.data.site.currency, language)}{currencySymbol(page.data.site.currency, language) === page.data.site.currency ? '' : ` ${page.data.site.currency}`}</small>
-		</p>
-	</header>
-
+<div class="regions">
 	{#if message}<p class="regions__error" role="alert">{message}</p>{/if}
 
 	<div class="regions__grid">
@@ -70,8 +56,10 @@
 						{#each regionLanguages(code) as optionLanguage}
 							<li>
 								<button type="button" disabled={busy} aria-pressed={page.data.region === code && language === optionLanguage} onclick={() => selectRegion(code, optionLanguage)}>
-									<span lang={optionLanguage} translate="no">{names[optionLanguage].of(code)} ({optionLanguage === 'ar' ? 'العربية' : 'English'})</span>
-									<span class="regions__arrow" aria-hidden="true">↗</span>
+									<span class="regions__label" lang={optionLanguage} translate="no">
+										{names[optionLanguage]?.of(code) || names.en.of(code)}
+										{optionLanguage === 'ar' ? ' (العربية)' : optionLanguage === 'fr' ? ' (Français)' : optionLanguage === 'id' ? ' (Bahasa)' : code === 'US' || code === 'GB' || code === 'AU' || code === 'NZ' || code === 'BE' || code === 'DK' || code === 'DE' || code === 'ES' || code === 'FI' || code === 'FR' || code === 'IE' || code === 'IT' || code === 'LU' || code === 'NL' || code === 'AT' || code === 'PL' || code === 'CH' || code === 'SE' ? ' (English)' : ''}
+									</span>
 								</button>
 							</li>
 						{/each}
@@ -82,35 +70,27 @@
 	</div>
 
 	<div class="regions__other">
-		<div>
-			<h2>{arabic ? 'بلد أو منطقة أخرى' : 'Other countries & regions'}</h2>
-			<p>{arabic ? 'للبلدان الأخرى، تصفحي باللغة الإنجليزية وبالدولار الأمريكي.' : 'For all other locations, browse in English with prices in US dollars.'}</p>
-		</div>
-		<button type="button" class="btn" lang="en" translate="no" disabled={busy} aria-pressed={page.data.region === INTERNATIONAL_REGION} onclick={() => selectRegion(INTERNATIONAL_REGION, 'en')}>International (English · USD)</button>
+		<span>{arabic ? 'بلدان أو مناطق أخرى:' : 'Other Countries / Regions:'}</span>
+		<button type="button" lang="en" translate="no" disabled={busy} aria-pressed={page.data.region === INTERNATIONAL_REGION} onclick={() => selectRegion(INTERNATIONAL_REGION, 'en')}>International (English)</button>
 	</div>
 </div>
 
 <style>
-	.regions{padding-block:clamp(56px,8vw,112px) clamp(72px,9vw,140px)}
-	.regions__head{display:flex;justify-content:space-between;align-items:end;gap:32px;padding-block-end:38px;border-bottom:1px solid var(--line)}
-	.regions__eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe-text)}
-	.regions h1{max-width:680px;margin-block:16px;font-family:var(--display);font-size:clamp(44px,6vw,78px);font-weight:200;line-height:.98}
-	.regions__intro,.regions__other p{color:var(--taupe-text);font-size:15px}
-	.regions__current{display:grid;gap:3px;min-width:160px;padding-inline-start:20px;border-inline-start:1px solid var(--line)}
-	.regions__current span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe-text)}
-	.regions__current strong{font-weight:500}
-	.regions__current small{font-size:13px;color:var(--taupe-text)}
-	.regions__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);padding-block:48px 56px}
-	.regions__group h2,.regions__other h2{margin-block-end:18px;font-family:var(--display);font-size:30px;font-weight:300;line-height:1.1}
-	.regions__group button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:43px;padding:7px 0;border-bottom:1px solid var(--line);text-align:start;font-size:15px}
+	.regions{min-height:calc(100svh - var(--header));background:var(--ivory);color:var(--ink)}
+	.regions__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:560px;padding:44px 0 0}
+	.regions__group{min-width:0;padding:0 clamp(22px,2.8vw,42px)}
+	.regions__group + .regions__group{border-inline-start:1px solid var(--line)}
+	.regions__group h2{margin-block-end:20px;font-family:var(--sans);font-size:18px;font-weight:400;line-height:1.25}
+	.regions__group button{display:flex;align-items:center;width:100%;min-height:34px;text-align:start;font-family:var(--sans);font-size:14px;line-height:1.35}
 	.regions__group button:disabled{opacity:.55}
 	.regions__group button[aria-pressed=true]{font-weight:600}
-	.regions__arrow{color:var(--taupe-text);transition:transform .2s}
-	.regions__group button:hover .regions__arrow{transform:translate(3px,-3px)}
-	.regions__other{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;background:var(--beige)}
-	.regions__other h2{margin-block-end:6px}
-	.regions__other .btn{min-height:48px}
-	.regions__error{margin-block-start:24px;color:var(--error)}
-	@media(max-width:899px){.regions__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.regions__other{align-items:stretch;flex-direction:column}}
-	@media(max-width:560px){.regions__head{align-items:start;flex-direction:column}.regions__grid{grid-template-columns:1fr;gap:36px}.regions__other{padding:22px}}
+	.regions__label{position:relative;width:max-content;max-width:100%;padding-block:3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .7s cubic-bezier(.22,.61,.36,1)}
+	@media(hover:hover){.regions__group button:hover .regions__label{background-size:100% 1px}}
+	.regions__other{display:flex;align-items:center;gap:8px;min-height:54px;padding-inline:clamp(22px,3vw,48px);border-block-start:1px solid var(--line);border-block-end:1px solid var(--line);font-family:var(--sans);font-size:15px}
+	.regions__other button{color:var(--ink);text-decoration:none}
+	.regions__other button[aria-pressed=true]{font-weight:600}
+	.regions__error{padding:12px clamp(22px,3vw,48px);color:var(--error)}
+	@media(max-width:1199px){.regions__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}.regions__group:nth-child(4){border-inline-start:0}.regions__group:nth-child(4),.regions__group:nth-child(5){min-height:150px}}
+	@media(max-width:899px){.regions__grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-block-start:34px}.regions__group:nth-child(odd){border-inline-start:0}.regions__group:nth-child(even){border-inline-start:1px solid var(--line)}.regions__group:nth-child(3),.regions__group:nth-child(5){border-inline-start:0}}
+	@media(max-width:560px){.regions__grid{grid-template-columns:1fr;row-gap:34px}.regions__group,.regions__group:nth-child(odd),.regions__group:nth-child(even){border-inline-start:0;padding-inline:22px}.regions__group h2{margin-block-end:10px}.regions__group button{min-height:40px;font-size:15px}.regions__other{align-items:flex-start;flex-direction:column;gap:2px;padding-block:14px}}
 </style>

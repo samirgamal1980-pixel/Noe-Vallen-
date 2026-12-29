@@ -53,7 +53,7 @@
 	</div>
 	<div class="footer__region">
 		<span>{page.data.language === 'ar' ? 'البلد / المنطقة' : 'Country / Region'}</span>
-		<a href="/country-region">{region || (page.data.language === 'ar' ? 'اختاري بلدك أو منطقتك' : 'Choose your location')} <span aria-hidden="true">↗</span></a>
+		<a href="/country-region">{region || (page.data.language === 'ar' ? 'اختاري بلدك أو منطقتك' : 'Choose your location')}</a>
 		{#if canSwitchLanguage}
 			<button type="button" class="footer__language" lang={page.data.language === 'ar' ? 'en' : 'ar'} translate="no" disabled={switching} onclick={switchLanguage}>{page.data.language === 'ar' ? 'Switch to English' : 'التبديل إلى اللغة العربية'}</button>
 		{/if}
