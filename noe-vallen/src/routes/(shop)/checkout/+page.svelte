@@ -3,7 +3,6 @@
 	import Media from '$lib/components/Media.svelte';
 	import { convertMinor, convertedLineSubtotal } from '$lib/currency.js';
 	import { money } from '$lib/util.js';
-	import { COUNTRIES } from '$lib/countries.js';
 
 	let { data, form } = $props();
 	const site = $derived(page.data.site);
@@ -11,8 +10,12 @@
 	const m = (c) => money(convert(c), site.currency, site.locale);
 	const start = () => form?.v || data.prefill;
 	const init = start();
+	const footerCountry = () => data.countries.find(([code]) => code === page.data.region)?.[0] || '';
 	const one = () => (data.countries.length === 1 ? data.countries[0][0] : '');
-	let country = $state(init.country || one());
+	const initialCountry = () => form?.v ? form.v.country : footerCountry() || init.country || one();
+	const initialBillingCountry = () => form?.v?.billing?.country ?? (footerCountry() || initialCountry());
+	let country = $state(initialCountry());
+	let billingCountry = $state(initialBillingCountry());
 	let shipping = $state(init.shipping || '');
 	let same = $state(init.billing_same ?? true);
 	let sending = $state(false);
@@ -59,7 +62,7 @@
 							<div class="field"><label for="co-postcode">Postcode</label><input id="co-postcode" name="postcode" autocomplete="postal-code" required value={init.postcode || ''} aria-invalid={bad('postcode')} /></div>
 							<div class="field"><label for="co-city">Town or city</label><input id="co-city" name="city" autocomplete="address-level2" required value={init.city || ''} aria-invalid={bad('city')} /></div>
 							<div class="field"><label for="co-region">Region or state <span class="opt">(optional)</span></label><input id="co-region" name="region" autocomplete="address-level1" value={init.region || ''} /></div>
-							<div class="field">
+							<div class="field field--country">
 								<label for="co-country">Country</label>
 								<select id="co-country" name="country" autocomplete="country" required bind:value={country} aria-invalid={bad('country')}>
 									<option value="">Choose a country</option>
@@ -81,7 +84,7 @@
 							<div class="grid2">
 								<div class="field"><label for="b-postcode">Postcode</label><input id="b-postcode" name="b_postcode" autocomplete="billing postal-code" /></div>
 								<div class="field"><label for="b-city">Town or city</label><input id="b-city" name="b_city" autocomplete="billing address-level2" /></div>
-								<div class="field"><label for="b-country">Country</label><select id="b-country" name="b_country" autocomplete="billing country"><option value="">Choose a country</option>{#each COUNTRIES as [c, n]}<option value={c}>{n}</option>{/each}</select></div>
+								<div class="field field--country"><label for="b-country">Country</label><select id="b-country" name="b_country" autocomplete="billing country" bind:value={billingCountry}><option value="">Choose a country</option>{#each data.countries as [c, n]}<option value={c}>{n}</option>{/each}</select></div>
 							</div>
 						</fieldset>
 					</section>

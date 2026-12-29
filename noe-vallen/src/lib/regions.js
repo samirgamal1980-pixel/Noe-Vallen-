@@ -12,12 +12,10 @@ export const REGION_GROUPS = [
 
 const featured = new Set(REGION_GROUPS.flatMap((group) => group.countries));
 const bilingual = new Set(['AE', 'SA', 'KW', 'QA', 'OM', 'BH', 'JO']);
-const canadianLanguages = new Set(['CA']);
 const indonesianLanguages = new Set(['ID']);
 
 export function regionLanguages(code) {
 	if (bilingual.has(code)) return ['en', 'ar'];
-	if (canadianLanguages.has(code)) return ['en', 'fr'];
 	if (indonesianLanguages.has(code)) return ['en', 'id'];
 	return ['en'];
 }

@@ -16,7 +16,9 @@ test('other listed countries use English and their own currency', () => {
 test('international and unlisted countries use English and USD', () => {
 	const international = { countryCode: INTERNATIONAL_REGION, code: 'USD', language: 'en' };
 	assert.deepEqual(regionChoice(INTERNATIONAL_REGION, 'en'), international);
+	assert.deepEqual(regionLanguages('CA'), ['en']);
 	assert.deepEqual(regionChoice('CA', 'en'), { countryCode: 'CA', code: 'CAD', language: 'en' });
+	assert.equal(regionChoice('CA', 'fr'), undefined);
 	assert.deepEqual(regionChoice('NP', 'ar'), international);
 	assert.equal(regionChoice('ZZ', 'en'), undefined);
 });

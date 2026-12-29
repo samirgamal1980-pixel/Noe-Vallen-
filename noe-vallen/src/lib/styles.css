@@ -95,6 +95,11 @@ product-rail,product-recs,recently-viewed,bespoke-received,track-order{display:b
 .input,.field input:not([type=checkbox]):not([type=radio]),.field select,.field textarea{width:100%;min-height:52px;padding:12px 0;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:0;font-size:16px;appearance:none;transition:border-color .25s}
 .field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2322211F' stroke-width='1.2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 2px center no-repeat;padding-inline-end:24px}
 [dir=rtl] .field select{background-position:left 2px center}
+.field--country{position:relative}
+.field--country option{padding:6px 8px;line-height:1.6}
+.field--country::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+.field--country:hover::after,.field--country:focus-within::after{transform:scaleX(1)}
+[dir=rtl] .field--country::after{transform-origin:right}
 .field textarea{min-height:112px;resize:vertical;line-height:1.5}
 .field :is(input,select,textarea):focus-visible{outline:0;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .field [aria-invalid=true]{border-color:var(--error);box-shadow:0 1px 0 var(--error)}

@@ -1,4 +1,5 @@
 <script>
+	import { page } from '$app/state';
 	import { onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import Icon from '$lib/components/Icon.svelte';
@@ -19,6 +20,7 @@
 	const MEASURES = [['m_bust', 'Bust'], ['m_waist', 'Waist'], ['m_hips', 'Hips'], ['m_shoulders', 'Shoulder width'], ['m_length', 'Dress length'], ['m_height', 'Height']];
 	const HAVE = 'I have my measurements';
 	const KEY = 'nv:bespoke';
+	const footerCountry = $derived(COUNTRIES.some(([code]) => code === page.data.region) ? page.data.region : '');
 
 	const blank = () => ({
 		occasion: '', occasion_note: '', style: [], style_note: '', length: '', neckline: [], sleeves: [], fit: [], details: [], shape_note: '',
@@ -43,15 +45,16 @@
 			const saved = JSON.parse(sessionStorage.getItem(KEY));
 			if (saved) {
 				d = { ...blank(), ...saved.d };
+				if (saved.region !== page.data.region && footerCountry) d.country = footerCountry;
 				at = saved.at || 1;
 				reached = saved.reached || 1;
 				unit = saved.unit || 'cm';
-			}
+			} else d.country = footerCountry;
 		} catch {}
 		ready = true;
 	});
 	$effect(() => {
-		const snapshot = JSON.stringify({ d: { ...d, website: '' }, at, reached, unit });
+		const snapshot = JSON.stringify({ d: { ...d, website: '' }, at, reached, unit, region: page.data.region });
 		if (ready) try { sessionStorage.setItem(KEY, snapshot); } catch {}
 	});
 
@@ -378,7 +381,7 @@
 				<div class="grid2">
 					<div class="field"><label for="bf-name">Full name</label><input id="bf-name" name="name" type="text" autocomplete="name" required bind:value={d.name} aria-invalid={!!bad.name} /></div>
 					<div class="field"><label for="bf-email">Email address</label><input id="bf-email" name="email" type="email" autocomplete="email" required bind:value={d.email} aria-invalid={!!bad.email} /></div>
-					<div class="field">
+					<div class="field field--country">
 						<label for="bf-country">Country</label>
 						<select id="bf-country" name="country" autocomplete="country" required bind:value={d.country} aria-invalid={!!bad.country}>
 							<option value="">Choose a country</option>
