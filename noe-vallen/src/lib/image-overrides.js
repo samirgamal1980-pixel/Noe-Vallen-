@@ -6,6 +6,8 @@ const CAMPAIGN_IMAGES = {
 	'demo-men-1da7065e': 'men',
 	'demo-signature-f0fd9be0': 'signature',
 	'demo-essential-e58a4836': 'essential',
+	'demo-tailoring-50166445': 'tailoring',
+	'demo-tailoring.webp': 'tailoring',
 	'demo-evening-d6027d05': 'evening',
 	'demo-atelier-1-eb160d72': 'atelier-1',
 	'demo-atelier-2-d61bd96a': 'atelier-2',
@@ -19,7 +21,12 @@ const CAMPAIGN_IMAGES = {
 };
 
 export function campaignImage(media) {
-	const key = media?.path?.startsWith('demo/') ? media.path.slice(5) : '';
+	const key = media?.path?.startsWith('demo/') ? media.path.slice(5) : media?.path;
 	const name = Object.hasOwn(CAMPAIGN_IMAGES, key) ? CAMPAIGN_IMAGES[key] : undefined;
-	return name ? { ...media, path: `demo-nv-${name}.webp` } : media;
+	if (!name) return media;
+	return {
+		...media,
+		path: `demo-nv-${name}.webp`,
+		...(name === 'tailoring' ? { alt: 'A pink satin slip dress on a mannequin' } : {})
+	};
 }
