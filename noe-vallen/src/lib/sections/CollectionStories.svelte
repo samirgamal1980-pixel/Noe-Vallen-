@@ -12,7 +12,7 @@
 			{#each s.items as b, i}
 				<li>
 					<a href={b.cat?.url || b.link || '/collections'}>
-						<Media media={b.image || b.cat?.image} ratio={i % 4 === 0 || i % 4 === 3 ? 'r45' : 'r34'} class="reveal" sizes="(min-width: 760px) 56vw, 100vw" max={1600} />
+						<Media media={b.image || b.cat?.image} ratio={i % 4 === 0 || i % 4 === 3 ? 'r45' : 'r34'} class="reveal" sizes={s.items.length === 1 ? '100vw' : '(min-width: 760px) 56vw, 100vw'} max={1600} />
 						<span class="stories__t"><span class="d2">{b.title || b.cat?.title || ''}</span></span>
 						{#if b.text}<span class="measure" style="max-width:44ch">{b.text}</span>{/if}
 					</a>

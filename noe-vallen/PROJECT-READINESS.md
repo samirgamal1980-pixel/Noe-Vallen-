@@ -8,6 +8,8 @@ Website-wide hiding is implemented for staging behind `STOREFRONT_VISIBILITY_ENA
 
 When enabled for isolated tests, hidden destinations are also filtered from section links, navigation stories, announcements, journal listings and the sitemap. Settings, site and category-count caches are bypassed while the flag is enabled so edits by another app process do not leave stale visibility results.
 
+When a split-panel or collection-stories section has one visible item, its layout expands to fill the available width on desktop; the original layout returns when items are restored.
+
 Staging checks covered nested and overlapping rules (`supabase/tests/storefront_visibility.sql`), direct page and product routes, the sitemap, cross-process menu cache changes, stock reservations, and actual checkout/visibility races in both lock orders. Privacy and terms pages remain accessible when their menu links or parent pages are hidden, but must still be published. Some hardcoded and rich-text links can still point to hidden destinations and need review before enabling production. Existing hidden menu items, entire hidden menus, and hidden product or collection sections would immediately become website-wide hide rules when enabled; review them first. Drafts must remain unpublished. The isolated checks are not a substitute for a full staging checkout test or a tested backup restore.
 
 ## Pending dashboard expansion
