@@ -1,5 +1,6 @@
 // Shop settings, stored in the settings table as three groups and edited in Admin → Settings.
 import { sql } from './db.js';
+import { visibilityEnabled } from './storefront-visibility.js';
 
 export const STATUSES = ['New Request', 'Under Review', 'Consultation Required', 'Proposal Sent', 'Awaiting Customer Approval', 'Approved', 'In Production', 'Completed', 'Declined'];
 
@@ -73,9 +74,9 @@ export const DEFAULTS = {
 let cache = null;
 let at = 0;
 
-/** All settings, defaults filled in. Cached for a few seconds. */
+/** All settings, defaults filled in. Cached unless website-wide visibility is enabled. */
 export async function settings() {
-	if (cache && Date.now() - at < 15000) return cache;
+	if (!visibilityEnabled() && cache && Date.now() - at < 15000) return cache;
 	const rows = await sql`select key, value from settings`;
 	const got = Object.fromEntries(rows.map((r) => [r.key, r.value]));
 	const out = {};

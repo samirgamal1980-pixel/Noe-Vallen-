@@ -3,7 +3,7 @@ import { sql } from './db.js';
 import { settings } from './settings.js';
 import { categoryCounts } from './catalog.js';
 import { demoPreview, previewMenus, previewStories } from './demo-preview.js';
-import { hiddenPaths, visibilityPath } from './storefront-visibility.js';
+import { hiddenPaths, visibilityEnabled, visibilityPath } from './storefront-visibility.js';
 
 let cache = null;
 let at = 0;
@@ -67,7 +67,7 @@ function localize(site, language) {
 }
 
 export async function site(language = 'en') {
-	if (cache && Date.now() - at < 15000) return localize(cache, language);
+	if (!visibilityEnabled() && cache && Date.now() - at < 15000) return localize(cache, language);
 	const [s, rows, counts, [demo]] = await Promise.all([
 		settings(),
 		sql`select key, name, ar_name, items from menus`,

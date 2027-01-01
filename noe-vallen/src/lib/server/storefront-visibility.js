@@ -16,7 +16,7 @@ export const visiblePost = (client = sql) => visibilityEnabled()
 		and not exists (select 1 from storefront_hidden_pages hidden where hidden.slug = 'journal')`
 	: client`true`;
 
-const protectedPath = /^\/(?:admin|api|auth|account|bag|checkout|checkout-reminders|forms|newsletter|order)(?:\/|$)/;
+const protectedPath = /^\/(?:admin|api|auth|account|bag|checkout|checkout-reminders|forms|newsletter|order|privacy-policy|terms-conditions)(?:\/|$)/;
 
 export function visibilityPath(value) {
 	if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return null;

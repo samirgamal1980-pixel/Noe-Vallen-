@@ -3,7 +3,7 @@ import { sql } from './db.js';
 import { settings } from './settings.js';
 import { slugify } from '$lib/util.js';
 import { localizedRecord } from '$lib/localization.js';
-import { visibleProduct, visibleCategory, visiblePost } from './storefront-visibility.js';
+import { visibilityEnabled, visibleProduct, visibleCategory, visiblePost } from './storefront-visibility.js';
 
 const MEDIA = () => sql`m.id, m.path, m.width, m.height, m.widths, m.alt`;
 const media = (r) => (r && r.path ? { id: r.id, path: r.path, width: r.width, height: r.height, widths: r.widths, alt: r.alt || '' } : null);
@@ -97,7 +97,7 @@ let countCache = null;
 let countAt = 0;
 /** slug → number of active products in the category and below it. */
 export async function categoryCounts() {
-	if (countCache && Date.now() - countAt < 30000) return countCache;
+	if (!visibilityEnabled() && countCache && Date.now() - countAt < 30000) return countCache;
 	const rows = await sql`with recursive t as (
 			select id, id as root from categories
 			union all select c.id, t.root from categories c join t on c.parent_id = t.id)

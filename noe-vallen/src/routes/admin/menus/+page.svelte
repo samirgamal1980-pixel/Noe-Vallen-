@@ -12,7 +12,7 @@
 <p class="ad-quiet">Show or hide individual links without deleting them. Save each menu to publish changes.</p>
 <p class="ad-quiet">When restoring, keep nested settings or show all nested links. This changes only this menu branch, not other menus, section rules, or page and product publication statuses.</p>
 {#if data.visibilityEnabled}
-	<p class="ad-quiet">Hiding a menu item also hides its linked pages, descendant collections and their products throughout the shop. Essential account and checkout pages stay available.</p>
+	<p class="ad-quiet">Hiding a menu item also hides its linked pages, descendant collections and their products throughout the shop. Essential account, checkout, privacy and terms pages stay available.</p>
 {:else}
 	<p class="ad-err" role="status">Website-wide hiding is not enabled. Hide currently affects menu links only.</p>
 {/if}
