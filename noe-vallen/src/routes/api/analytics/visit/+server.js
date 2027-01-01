@@ -1,12 +1,11 @@
-import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import { error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { sql } from '$lib/server/db.js';
+import { analyticsAllowed, currentVisitor, visitorCountry, visitorId } from '$lib/server/analytics.js';
+import { readBag } from '$lib/server/bag.js';
 
 const COOKIE = 'nv_analytics_visitor';
-const CONSENT_COOKIE = 'nv_consent';
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EXCLUDED = /^\/(?:admin|account|auth|api|checkout|order)(?:\/|$)/;
 
 function checkOrigin(request, url) {
@@ -14,8 +13,8 @@ function checkOrigin(request, url) {
 }
 
 function consent(cookies) {
-	const value = cookies.get(CONSENT_COOKIE) || '';
-	return { analytics: /^a1m[01]$/.test(value), marketing: value === 'a1m1' };
+	const value = cookies.get('nv_consent') || '';
+	return { analytics: analyticsAllowed(cookies), marketing: value === 'a1m1v2' };
 }
 
 function pagePath(value, url) {
@@ -30,21 +29,6 @@ function pagePath(value, url) {
 	}
 	if (parsed.origin !== url.origin || parsed.pathname !== value) error(400, 'A valid page path is required.');
 	return value.length > 1 ? value.replace(/\/+$/, '') : value;
-}
-
-function visitorId(cookies, url) {
-	let id = cookies.get(COOKIE);
-	if (!UUID.test(id || '')) {
-		id = randomUUID();
-		cookies.set(COOKIE, id, {
-			path: '/',
-			httpOnly: true,
-			secure: url.protocol === 'https:',
-			sameSite: 'lax',
-			maxAge: 60 * 60 * 24 * 400
-		});
-	}
-	return id;
 }
 
 export async function POST({ request, url, cookies, getClientAddress }) {
@@ -63,7 +47,9 @@ export async function POST({ request, url, cookies, getClientAddress }) {
 		error(400, 'Analytics request must contain valid JSON.');
 	}
 	const path = pagePath(payload?.path, url);
-	if (EXCLUDED.test(path)) return new Response(null, { status: 204 });
+	if (EXCLUDED.test(path) && path !== '/checkout') return new Response(null, { status: 204 });
+	const source = ['direct', 'search', 'social', 'email', 'referral'].includes(payload?.source) ? payload.source : 'direct';
+	const country = visitorCountry(getClientAddress);
 
 	let product = null;
 	if (path.startsWith('/products/')) {
@@ -87,6 +73,11 @@ export async function POST({ request, url, cookies, getClientAddress }) {
 	}
 	const id = visitorId(cookies, url);
 	await sql.begin(async (tx) => {
+		if (path === '/checkout') {
+			await tx`insert into site_funnel_events (visitor_id, event_type, country, source)
+				values (${id}::uuid, 'checkout', ${country}, ${source})`;
+			return;
+		}
 		await tx`with cleaned as (
 				insert into site_analytics_cleanup (id, last_cleaned_on)
 				select true, current_date where extract(day from current_date) = 1
@@ -97,9 +88,25 @@ export async function POST({ request, url, cookies, getClientAddress }) {
 			delete from site_visitor_days
 			where visited_on < current_date - interval '400 days'
 				and exists (select 1 from cleaned)`;
-		await tx`insert into site_visitor_days (visitor_id, visited_on)
-			values (${id}::uuid, current_date)
-			on conflict (visitor_id, visited_on) do nothing`;
+		await tx`insert into site_visitor_days (visitor_id, visited_on, country, source)
+			values (${id}::uuid, current_date, ${country}, ${source})
+			on conflict (visitor_id, visited_on) do update set
+				country = coalesce(site_visitor_days.country, excluded.country),
+				source = coalesce(site_visitor_days.source, excluded.source)`;
+		await tx`update site_bag_sessions set updated_at = now(), country = coalesce(${country}, country)
+			where visitor_id = ${id}::uuid and submitted_at is null and expires_at > now()`;
+		const bag = readBag(cookies).filter(([, quantity]) => quantity <= 20);
+		if (bag.length) {
+			const [created] = await tx`insert into site_bag_sessions (visitor_id, country)
+				values (${id}::uuid, ${country}) on conflict (visitor_id) do nothing returning visitor_id`;
+			if (created) for (const [variant, quantity] of bag) {
+				await tx`insert into site_bag_items (visitor_id, variant_id, quantity)
+					select ${id}::uuid, id, ${quantity} from variants where id = ${variant}::uuid
+					on conflict (visitor_id, variant_id) do nothing`;
+			}
+		} else {
+			await tx`delete from site_bag_sessions where visitor_id = ${id}::uuid`;
+		}
 		await tx`insert into site_view_events (visitor_id, page_path, product_id, product_slug, client_ip)
 			values (${id}::uuid, ${path}, ${product?.id || null}::uuid, ${product?.slug || null}, ${ip}::inet)`;
 	});
@@ -108,11 +115,13 @@ export async function POST({ request, url, cookies, getClientAddress }) {
 
 export async function DELETE({ request, url, cookies }) {
 	checkOrigin(request, url);
-	const id = cookies.get(COOKIE);
-	if (UUID.test(id || '')) {
+	const id = currentVisitor(cookies);
+	if (id) {
 		await sql.begin(async (tx) => {
 			await tx`delete from site_visitor_days where visitor_id = ${id}::uuid`;
 			await tx`delete from site_view_events where visitor_id = ${id}::uuid`;
+			await tx`delete from site_funnel_events where visitor_id = ${id}::uuid`;
+			await tx`delete from site_bag_sessions where visitor_id = ${id}::uuid`;
 		});
 	}
 	cookies.delete(COOKIE, { path: '/' });
@@ -121,7 +130,7 @@ export async function DELETE({ request, url, cookies }) {
 
 export async function PATCH({ request, url, cookies }) {
 	checkOrigin(request, url);
-	const id = cookies.get(COOKIE);
-	if (UUID.test(id || '')) await sql`update site_view_events set client_ip = null where visitor_id = ${id}::uuid`;
+	const id = currentVisitor(cookies);
+	if (id) await sql`update site_view_events set client_ip = null where visitor_id = ${id}::uuid`;
 	return new Response(null, { status: 204 });
 }

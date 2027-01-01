@@ -32,6 +32,7 @@ export function whatsappOrderUrl(order, lines) {
 		`Delivery address: ${deliveryAddress}`,
 		'Items:',
 		...items,
+		order.discount_amount ? `Discount (${order.discount_code}): -${money(order.discount_amount, order.currency)}` : '',
 		`Delivery: ${order.shipping_method || 'Delivery'} — ${money(order.shipping, order.currency)}`,
 		`Total: ${money(order.total, order.currency)}`,
 		order.note ? `Order note: ${order.note}` : '',

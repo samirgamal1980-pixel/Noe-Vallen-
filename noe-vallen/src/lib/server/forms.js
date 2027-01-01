@@ -1,5 +1,6 @@
 // Newsletter sign-ups (confirmed by email), contact messages and back-in-stock alerts.
 import { sql } from './db.js';
+import { visibleProduct } from './storefront-visibility.js';
 import { send, abs, teamAddress, button } from './mail.js';
 import { esc, paras } from '$lib/util.js';
 
@@ -46,7 +47,7 @@ export async function contact(m) {
 }
 
 export async function wantStock(email, variantId) {
-	const [v] = await sql`select v.id, v.stock - v.reserved as stock, p.status from variants v join products p on p.id = v.product_id where v.id = ${variantId}`;
+	const [v] = await sql`select v.id, v.stock - v.reserved as stock, p.status from variants v join products p on p.id = v.product_id where v.id = ${variantId} and ${visibleProduct()}`;
 	if (!v || v.status !== 'active') return 'gone';
 	await sql`insert into stock_alerts (email, variant_id) values (${email.trim().toLowerCase()}, ${variantId}) on conflict do nothing`;
 	return 'ok';
@@ -56,7 +57,7 @@ export async function wantStock(email, variantId) {
 export async function sendStockAlerts() {
 	const due = await sql`select a.id, a.email, v.colour, v.size, p.title, p.slug from stock_alerts a
 		join variants v on v.id = a.variant_id join products p on p.id = v.product_id
-		where a.sent_at is null and v.stock - v.reserved > 0 and p.status = 'active' limit 200`;
+		where a.sent_at is null and v.stock - v.reserved > 0 and p.status = 'active' and ${visibleProduct()} limit 200`;
 	for (const a of due) {
 		const what = [a.title, a.colour, a.size].filter(Boolean).join(', ');
 		await send({

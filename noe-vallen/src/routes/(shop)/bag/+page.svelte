@@ -3,6 +3,8 @@
 	import { convertedLineSubtotal } from '$lib/currency.js';
 	import BagLines from '$lib/components/BagLines.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
+	import StorefrontSlot from '$lib/components/StorefrontSlot.svelte';
+	import { storefrontSlotVisible } from '$lib/storefront-layouts.js';
 	import { money } from '$lib/util.js';
 	let { form } = $props();
 	const bag = $derived(page.data.bag);
@@ -31,8 +33,10 @@
 				<p class="micro quiet">At checkout, WhatsApp will open with your order details so we can send payment instructions. We confirm payment after it arrives.</p>
 			</div>
 		</div>
-		{#if bag.look.length}
-			<div class="s--tight"><h2 class="d2" style="margin-block-end:28px">Complete the look</h2><ul class="grid">{#each bag.look as c (c.id)}<li><ProductCard card={c} /></li>{/each}</ul></div>
-		{/if}
 	{/if}
 </div>
+<StorefrontSlot slot="bag" />
+{#if bag.count && storefrontSlotVisible(page.data.storefrontLayout, 'look') && bag.look.length}
+	<div class="wrap"><div class="s--tight"><h2 class="d2" style="margin-block-end:28px">Complete the look</h2><ul class="grid">{#each bag.look as c (c.id)}<li><ProductCard card={c} /></li>{/each}</ul></div></div>
+{/if}
+<StorefrontSlot slot="look" />

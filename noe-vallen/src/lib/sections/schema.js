@@ -7,8 +7,28 @@ const bg = (d = '', ink = false, white = true) => ({
 	options: { '': 'Ivory', 's--beige': 'Beige', ...(white ? { 's--white': 'White' } : {}), ...(ink ? { 's--ink': 'Charcoal' } : {}) }
 });
 const space = { type: 'select', label: 'Spacing', default: 's', options: { s: 'Generous', 's--tight': 'Compact' } };
+export const safeBlockLink = (url) => /^(https?:\/\/|mailto:|tel:|\/(?![/\\])|#)/i.test(url || '');
+export const invalidBlockLink = (sections) => sections.some((section) => section.type === 'custom-blocks' && section.items.some((item) => item.kind === 'button' && item.link && !safeBlockLink(item.link)));
 
 export const SECTIONS = {
+	'custom-blocks': {
+		title: 'Custom block section',
+		fields: {
+			heading: { type: 'text', label: 'Section heading' },
+			layout: { type: 'select', label: 'Layout', default: 'stack', options: { stack: 'Stacked', columns: 'Columns' } },
+			tone: bg('', true),
+			spacing: space
+		},
+		item: {
+			title: 'Block',
+			fields: {
+				kind: { type: 'select', label: 'Block type', default: 'text', options: { text: 'Text', image: 'Image', button: 'Button' } },
+				text: { type: 'textarea', label: 'Text or button label' },
+				image: { type: 'image', label: 'Image' },
+				link: { type: 'link', label: 'Button link' }
+			}
+		}
+	},
 	hero: {
 		title: 'Campaign hero',
 		fields: {

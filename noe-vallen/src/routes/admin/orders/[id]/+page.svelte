@@ -26,6 +26,7 @@
 					{#each data.items as i}<tr><td>{i.title}{i.colour || i.size ? `, ${[i.colour, i.size].filter(Boolean).join(', ')}` : ''}<br /><small class="ad-quiet">{i.sku || ''}</small></td><td class="num">{i.quantity} × {m(i.unit_price)}</td><td class="num">{m(i.unit_price * i.quantity)}</td></tr>{/each}
 					{#if o.kind === 'shop'}
 						<tr><td colspan="2">Subtotal</td><td class="num">{m(o.subtotal)}</td></tr>
+						{#if o.discount_amount}<tr><td colspan="2">Discount ({o.discount_code})</td><td class="num">−{m(o.discount_amount)}</td></tr>{/if}
 						<tr><td colspan="2">{o.shipping_method || 'Delivery'}</td><td class="num">{o.shipping ? m(o.shipping) : 'Free'}</td></tr>
 					{/if}
 					<tr><td colspan="2"><b>Total</b></td><td class="num"><b>{m(o.total)}</b></td></tr>

@@ -19,14 +19,14 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
 - **Newsletter.** Sign-ups are confirmed by email, and you can export them as a CSV file.
 - **Languages.** English is the default; a local manual Arabic pack translates common interface labels without an external translation service or usage fees. Product and editorial copy may remain in English until separately translated.
 - **Back-in-stock emails, contact form and reviews.** Reviews come from verified buyers only, after your team publishes them.
-- **Role-based Admin at `/admin`.** Owner, Super Admin, Store Manager, Marketing Manager and Support Agent access only their assigned areas. The owner controls team roles and finance. The Visitors & views report shows consent-based daily/monthly visitors and page/product views.
+- **Role-based Admin at `/admin`.** Owner, Super Admin, Store Manager, Marketing Manager and Support Agent access only their assigned areas. The owner controls team roles, finance, percentage discounts, sales goals and integration status. The overview separates sales by currency and shows consent-based audience and saved-bag estimates.
 
 ## 1. Create the Supabase project
 
 1. At supabase.com, create a project. Pick the region closest to your customers (for the Netherlands, a European one). Write the database password down.
 2. **Create the tables.**
    1. Open **SQL Editor → New query**.
-   2. Run every migration in `supabase/migrations/` in timestamp order, once each. For this project, run `20261221000000_noe_vallen.sql`, `20261224180000_finance_foundation.sql`, `20261226115000_site_visitors.sql`, `20261226122000_stock_reservations.sql`, then `20261226130000_analytics_and_admin_roles.sql`.
+   2. Run every migration in `supabase/migrations/` in timestamp order, once each, including `20261229160000_dashboard_analytics_discounts.sql`. Verify the complete sequence in a separate staging database first.
 
    The initial migration creates:
    - the tables (every one locked against the public Data API);
@@ -38,6 +38,10 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
    The visitor migration adds daily and monthly visitor counts. Analytics is recorded only after Analytics consent; it stores a random first-party visitor ID and visit date.
 
    The analytics/roles migration adds page/product view events and granular admin roles, changes existing `staff` accounts to the least-privilege `store_manager` role, and adds a role-change audit log. Page paths and product views are recorded only after Analytics consent. A raw IP address is added to an event only when Marketing consent is also enabled; daily server cleanup clears IPs after 365 days and deletes view events after 400 days. Withdrawing Analytics deletes that browser's visitor and view history; withdrawing Marketing clears that browser's stored IP addresses.
+
+   The dashboard migration adds inactive-by-default discount codes, order discount snapshots, optional monthly goals, and additional consent-based analytics. It creates **no discount codes**. Apply it before deploying the matching application: checkout now writes the new order columns. Existing Analytics opt-ins are asked again before the expanded collection begins. Orders requested are not counted as paid until payment is confirmed. Inactive bags are estimates for consenting visitors after seven days without activity, excluding submitted order requests; the customer's bag is not removed. Bag snapshots expire after 30 days, and other analytics records after 400 days. Withdrawing Analytics removes the browser's new records too.
+
+   The checkout-reminder migration adds a separate account email opt-in, browser-specific activity timestamps, and delivery attempts. Existing customers remain opted out. It does not link anonymous analytics to an account or store bag contents for reminders. Have the privacy disclosure and consent reviewed for the countries you serve.
 
    Before enabling Marketing consent in production, configure `ADDRESS_HEADER` and `XFF_DEPTH` for Hostinger's trusted reverse-proxy chain. The app refuses to store marketing IPs in production if `ADDRESS_HEADER` is unset. Never trust a forwarding header unless the hosting proxy controls it. Review and legally validate the privacy policy before collecting this data.
 
@@ -81,10 +85,11 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
    | `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` | from Supabase, step 1.3 |
    | `DATABASE_URL` | the session pooler string, step 1.3 |
    | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | your mailbox, step 3 |
+   | `CHECKOUT_REMINDERS_ENABLED` | `false` until the reminder migration and email delivery are tested; `true` enables manual and automatic reminders |
    | `PAYMENT_PROVIDER` and its keys | step 4; optional for bespoke payment links |
    | `WHATSAPP_NUMBER` | Your shop's WhatsApp number with country code, digits only (e.g. `31612345678`) |
 
-   For consented IP collection, also configure `ADDRESS_HEADER` to the trusted IP-forwarding header and `XFF_DEPTH` to match the verified proxy chain. Hostinger's exact proxy configuration must be confirmed in hPanel before choosing these values.
+   For consented IP collection and approximate country lookup, configure `ADDRESS_HEADER` and `XFF_DEPTH` for the verified trusted proxy chain. Hostinger's confirmed configuration is `ADDRESS_HEADER=x-forwarded-for` and `XFF_DEPTH=1`; reassess it if the hosting or proxy setup changes. Missing configuration makes country unknown rather than trusting an unverified header.
 
 4. **Deploy, then connect your domain** to the web app in hPanel and make sure SSL is active.
 
@@ -95,7 +100,7 @@ Allow about an hour. Nothing here needs a credit card until you choose a payment
    - Hostinger Mail: host `smtp.hostinger.com`, port `465`, SSL (`SMTP_SECURE=true`); port 587 with TLS also works.
    - `MAIL_FROM` is the sender customers see, for example `NOE VALLEN <atelier@yourdomain.com>`.
 
-Until SMTP is set, the shop writes each email to the server log instead of sending it. The admin overview warns you about this.
+Until SMTP is set, the shop logs email attempts instead of sending them. Messages are not queued for later delivery. The admin overview and atelier request page warn you about this; after configuring SMTP, resend any messages that need to reach customers.
 
 ## 4. Payments
 
@@ -156,12 +161,20 @@ Without the demo, start with **Pages → New page**:
 
 ## Day to day
 
+- **Pages and shop layouts.** In an editable page, use Show/Hide to keep a section without displaying it, or add a new section immediately below another. The Custom block section combines text, images and buttons with a choice of layout and background. Save the page to publish. Under Pages → Shop page layouts, add sections around built-in shop content and show or hide the listed optional areas; the settings apply to all pages of that type. Essential shopping and account functions remain available. Add Arabic text in the section translation editor.
+- **Page hierarchy.** After the page-hierarchy migration has been tested and applied, a page can have a parent page. Relationships cannot form cycles, and deleting a parent leaves its children without a parent. These relationships currently organise pages only: hiding a parent does not yet hide its children or products.
+- **Menus.** Under Menus, show or hide an entire menu or individual links without deleting them, and add links directly below existing ones. Save each changed menu. Hiding a link hides its nested links too.
+- **Overview.** Filter the reporting period, search across areas allowed to your role and use Needs attention for operational counts. Paid shop sales can be shown in their original currencies, filtered to one payment currency, or converted to an estimated combined total using the latest available exchange rates (not historical rates). Conversion rounds each original-currency subtotal and does not change order records. The sales chart and goals remain separated by original currency. Traffic source and visitor country are estimates, not complete traffic counts; older records without those fields are shown as unknown. Inactive bag rows show products, quantities and approximate countries, not customer identities.
+- **Discounts.** The owner may create percentage codes from 1–99%, with optional expiry and maximum uses. New codes start inactive. Discounts apply to products, not shipping; pending orders reserve a use until cancelled or expired. No code is created automatically.
+- **Country database.** The app reads `data/dbip-country-lite.mmdb.gz` locally from the app working directory; no IP address is sent to a geolocation provider. The bundled database is DB-IP Country Lite, December 2026, by [DB-IP](https://db-ip.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each month, download the current Country Lite MMDB gzip from `https://download.db-ip.com/free/dbip-country-lite-YYYY-MM.mmdb.gz`, replace that file, verify a known lookup, update this attribution date, and redeploy/restart. Keep the `data` directory alongside the application; without a readable database, countries are reported as unknown and an error is logged.
 - **Orders → To send.** Paid orders waiting to be shipped. "Mark as shipped" emails the customer, with tracking if you add it.
+- **Orders → Checkout reminders.** Only account holders who separately opt in under Account details are eligible. The app records the bag's last change for the browser used while signed in; after 24 hours it can send one reminder for that bag activity, with at least seven days between emails to the same account. Staff can send an eligible reminder individually; the running server also checks for eligible reminders every ten minutes. Submitted orders clear the account's tracked bags. The email links to the original browser's bag, customer support and an unsubscribe confirmation. A failed send is not retried automatically; check the email provider before a manual retry. A pending attempt with an unknown result must be investigated before retrying. Bag and attempt records expire after 30 days; opting out removes them immediately.
+- Disabling checkout reminders stops tracking and sending, but existing consent can still be withdrawn, submitted orders and subsequent bag activity clear tracked bags, and the running server continues expiry cleanup. Unexpired inactive bags can become eligible again when reminders are re-enabled. Restart the app after changing its environment.
 - **Finance.** The owner can review verified shop cash activity by date and currency and add, edit or void audited expenses. Enter product and variant costs for new orders to capture cost snapshots. Historical orders have no cost snapshots, so their profit cannot be calculated from this page. This is an operational view, not accounting or tax reporting.
 - **Atelier desk.**
   1. Open a request to see everything the customer sent, including the private measurements and images.
   2. Set statuses, with or without an email to the customer, and add internal notes.
-  3. Write a quotation, and use "Split" for a deposit and a final payment.
+  3. Write a quotation, and use "Split" for a deposit and a final payment. Enter amounts without thousands separators. If sending fails, the quotation is saved but the proposal is not marked sent; fix SMTP and send it again.
   4. When the status is Approved, send a payment link for each payment. The customer pays on the provider's page, and the desk shows it as paid.
 - **Photographs.** Upload once and use anywhere. Each photograph is stored in four sizes, so phones load small files.
 - **Pages.** Every page is a list of sections (hero, product rail, editorial feature, FAQ and so on), edited in the admin.
@@ -173,12 +186,12 @@ Without the demo, start with **Pages → New page**:
   - Measurements and reference images are only visible in the atelier desk and the customer's own account. They never appear in emails.
   - Closed requests are deleted with their images after the period you set (24 months by default).
   - Customers can delete their account under Account details.
-  - Visitor counts and page/product views are collected only with Analytics consent. Raw IP addresses are recorded only when Marketing consent is also enabled and are cleared after 365 days. Visitors can withdraw Analytics consent in Cookie settings to delete that browser's visitor and view history, or withdraw Marketing consent to clear its IP addresses. Have the privacy policy checked for the countries you sell to.
+  - Visitor counts, page/product views, broad source, approximate country, bag snapshots and checkout stages are collected only with current Analytics consent. Country is estimated locally from the IP address. Raw IP addresses are recorded only when Marketing consent is also enabled and are cleared after 365 days. Visitors can withdraw Analytics consent in Cookie settings to delete that browser's analytics, or withdraw Marketing consent to clear its IP addresses. Have the privacy policy, cookie disclosures, data retention and analytics settings legally reviewed for the countries you sell to.
 - **Security.**
   - The browser never reads the database directly. Every table has Row Level Security switched on with no public access, and the shop's server reads the database through `DATABASE_URL`.
   - Cross-site form posts are refused.
   - Uploaded images are checked by their content, not their names.
-- **Background work.** The running app checks unconfirmed payments every ten minutes, sends back-in-stock emails, cancels unpaid shop orders after three days, and applies the retention period daily.
+- **Background work.** The running app checks unconfirmed payments every ten minutes, sends back-in-stock emails and, when explicitly enabled, sends opted-in checkout reminders. It cancels unpaid shop orders after three days and applies the retention period daily. Automatic reminders do not run while the app is stopped.
 
 ## Troubleshooting
 

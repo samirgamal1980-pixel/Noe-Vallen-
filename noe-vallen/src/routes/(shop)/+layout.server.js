@@ -5,11 +5,23 @@ import { countryCurrency, preferredCurrency } from '$lib/currency.js';
 import { exchangeRates, CurrencyRatesUnavailable } from '$lib/server/currency.js';
 import { preferredLanguage } from '$lib/languages.js';
 import { INTERNATIONAL_REGION } from '$lib/regions.js';
+import { settings } from '$lib/server/settings.js';
+import { prepare } from '$lib/server/sections.js';
+import { applySectionTranslations } from '$lib/localization.js';
+import { STOREFRONT_LAYOUTS, storefrontLayoutForRoute } from '$lib/storefront-layouts.js';
 
-export async function load({ locals, cookies, depends }) {
+export async function load({ locals, cookies, depends, route }) {
 	depends('app:bag');
 	const language = preferredLanguage(cookies.get('nv_language'));
 	const [s, user, bag] = await Promise.all([site(language), locals.user(), bagView(cookies)]);
+	const layoutKey = storefrontLayoutForRoute(route.id);
+	const layout = layoutKey ? (await settings()).storefront[layoutKey] || {} : {};
+	const preparedSlots = await Promise.all((STOREFRONT_LAYOUTS[layoutKey]?.slots || []).map(async ({ id }) => {
+		const slot = layout[id] || {};
+		const translated = language === 'ar' ? slot.ar_sections : null;
+		const prepared = await prepare(applySectionTranslations(slot.sections || [], translated), { language });
+		return [id, prepared.sections.map((section) => ({ ...section, h1: false }))];
+	}));
 	const requestedCurrency = cookies.get('nv_currency');
 	let currency = preferredCurrency(requestedCurrency, s.currency);
 	let selectedRegion = countryCurrency(cookies.get('nv_region'));
@@ -42,6 +54,8 @@ export async function load({ locals, cookies, depends }) {
 			? INTERNATIONAL_REGION
 			: selectedRegion?.code === currency ? selectedRegion.countryCode : '',
 		currencyWarning,
+		storefrontLayout: Object.fromEntries((STOREFRONT_LAYOUTS[layoutKey]?.slots || []).map(({ id }) => [id, { enabled: layout[id]?.enabled !== false }])),
+		storefrontSlots: Object.fromEntries(preparedSlots),
 		user,
 		bag
 	};

@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import Media from '$lib/components/Media.svelte';
 	import { convertMinor, convertedLineSubtotal } from '$lib/currency.js';
+	import { discountAmount } from '$lib/discounts.js';
 	import { money } from '$lib/util.js';
 
 	let { data, form } = $props();
@@ -19,6 +20,10 @@
 	let shipping = $state(init.shipping || '');
 	let same = $state(init.billing_same ?? true);
 	let sending = $state(false);
+	let discountInput = $state(init.discount_code || '');
+	let appliedDiscount = $state(null);
+	let discountError = $state('');
+	let applyingDiscount = $state(false);
 	const rates = $derived(
 		data.rates
 			.filter((r) => !r.countries?.length || r.countries.includes(country))
@@ -29,8 +34,42 @@
 	});
 	const rate = $derived(rates.find((r) => r.id === shipping));
 	const subtotal = $derived(convertedLineSubtotal(data.bag.lines, site.baseCurrency, site.currency, site.exchangeRates));
-	const total = $derived(subtotal + convert(rate?.cost || 0));
+	const discount = $derived(appliedDiscount ? discountAmount(subtotal, appliedDiscount.percent) : 0);
+	const total = $derived(subtotal + convert(rate?.cost || 0) - discount);
 	const bad = (k) => form?.field === k;
+
+	async function applyDiscount() {
+		if (applyingDiscount) return;
+		discountError = '';
+		appliedDiscount = null;
+		applyingDiscount = true;
+		try {
+			const body = new FormData();
+			body.set('code', discountInput);
+			const response = await fetch('/api/discount', { method: 'POST', body });
+			const result = await response.json();
+			if (!response.ok) {
+				discountError = result.message || 'Unable to apply this code.';
+				return;
+			}
+			appliedDiscount = result;
+			discountInput = result.code;
+		} catch (cause) {
+			console.error('Unable to apply discount:', cause);
+			discountError = 'Unable to apply this code. Please try again.';
+		} finally {
+			applyingDiscount = false;
+		}
+	}
+
+	function submit(event) {
+		if (discountInput.trim() && !appliedDiscount) {
+			event.preventDefault();
+			discountError = 'Apply the discount code or clear the field before placing your order.';
+			return;
+		}
+		sending = true;
+	}
 </script>
 
 <svelte:head><title>Checkout | {site.wordmark}</title></svelte:head>
@@ -39,7 +78,7 @@
 	{#if !data.bag.count}
 		<div class="empty"><h1 class="d1">Your bag is empty.</h1><a class="btn" href="/collections/new-arrivals">See what is new</a></div>
 	{:else}
-		<form class="checkout" method="POST" novalidate onsubmit={() => (sending = true)}>
+		<form class="checkout" method="POST" novalidate onsubmit={submit}>
 			<div>
 				<h1 class="d1" style="margin-block-end:clamp(28px,4vw,50px)">Checkout</h1>
 				{#if !data.whatsappReady}<p class="notice notice--err">WhatsApp checkout is not available yet, so orders cannot be placed. (Shop owner: configure WHATSAPP_NUMBER as described in the launch guide.)</p>{/if}
@@ -104,11 +143,21 @@
 						<div class="field"><label for="co-note">A note about your order <span class="opt">(optional)</span></label><textarea id="co-note" name="note" maxlength="1000" style="min-height:80px"></textarea></div>
 					</fieldset>
 				</section>
+				<section>
+					<fieldset>
+						<legend>Discount code</legend>
+						<div class="field"><label for="co-discount">Code <span class="opt">(optional)</span></label><input id="co-discount" autocomplete="off" maxlength="32" disabled={applyingDiscount} bind:value={discountInput} oninput={() => { appliedDiscount = null; discountError = ''; }} /></div>
+						<input type="hidden" name="discount_code" value={appliedDiscount?.code || ''} />
+						<button class="btn btn--line" type="button" disabled={applyingDiscount || !discountInput.trim()} onclick={applyDiscount}>Apply code</button>
+						{#if appliedDiscount}<p class="small">{appliedDiscount.percent}% discount applied to products.</p>{/if}
+						{#if discountError}<p class="err" role="alert">{discountError}</p>{/if}
+					</fieldset>
+				</section>
 				<section style="display:grid;gap:14px">
 					<label class="check"><input type="checkbox" name="letters" value="yes" /><span>Send me the letters: new collections and stories. You confirm by email first.</span></label>
 					<label class="check"><input type="checkbox" name="terms" value="yes" required aria-invalid={bad('terms')} /><span>I accept the <a class="link" href="/terms-conditions" target="_blank">terms and conditions</a> and have read the <a class="link" href="/privacy-policy" target="_blank">privacy policy</a>.</span></label>
 					{#if site.currency !== site.baseCurrency}<p class="micro quiet">Converted from {site.baseCurrency} using exchange rates updated {site.exchangeRatesAsOf?.slice(0, 10)}. Your order and WhatsApp payment request will be in {site.currency}.</p>{/if}
-					{#if data.whatsappReady}<button class={['btn btn--full', sending && 'is-busy']} type="submit" name="method" value="whatsapp" disabled={!rates.length}><span>{country === 'EG' ? 'InstaPay' : 'Bank transfer'} via WhatsApp</span></button>{/if}
+					{#if data.whatsappReady}<button class={['btn btn--full', sending && 'is-busy']} type="submit" name="method" value="whatsapp" disabled={!rates.length || applyingDiscount}><span>{country === 'EG' ? 'InstaPay' : 'Bank transfer'} via WhatsApp</span></button>{/if}
 					{#if data.whatsappReady}<p class="micro quiet">Your order will be saved as awaiting payment. WhatsApp will open with your order details; tap Send to share them, and we’ll reply with {country === 'EG' ? 'InstaPay' : 'bank transfer'} instructions. Payment is confirmed after we receive it.</p>{/if}
 				</section>
 			</div>
@@ -123,8 +172,9 @@
 					{/each}
 				</ul>
 				<p class="sum small"><span>Subtotal</span><span>{money(subtotal, site.currency, site.locale)}</span></p>
+				{#if appliedDiscount}<p class="sum small"><span>Discount ({appliedDiscount.code})</span><span>−{money(discount, site.currency, site.locale)}</span></p>{/if}
 				<p class="sum small"><span>Delivery</span><span>{rate ? (rate.cost ? m(rate.cost) : 'Free') : '–'}</span></p>
-				<p class="sum"><span>Total</span><span class="price">{m(total)} {site.currency}</span></p>
+				<p class="sum"><span>Total</span><span class="price">{money(total, site.currency, site.locale)} {site.currency}</span></p>
 				<a class="link small" href="/bag">Change the bag</a>
 			</aside>
 		</form>

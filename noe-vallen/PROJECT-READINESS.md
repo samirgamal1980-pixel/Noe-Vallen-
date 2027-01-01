@@ -2,6 +2,16 @@
 
 This is a code-based snapshot and phased plan for the supplied project. It is not a legal review, production penetration test, hosting verification, or claim that all requirements in the master brief are complete.
 
+## Pending website-wide visibility
+
+Website-wide hiding is implemented for staging behind `STOREFRONT_VISIBILITY_ENABLED=true`. Menu restoration can preserve nested link switches or show all links in a branch; it does not restore content hidden by other rules or change publication statuses. Keep the flag disabled in production until the staging hierarchy, sitemap, and concurrent checkout checks pass. The visibility migration installs database triggers even when the flag is off.
+
+When enabled for isolated tests, hidden destinations are also filtered from section links, navigation stories, announcements, journal listings and the sitemap. Before enabling it, finish site-wide restoration choices, verify remaining storefront links and cached responses, and test checkout and visibility changes concurrently on PostgreSQL. Existing hidden menu items, entire hidden menus, and hidden product or collection sections would immediately become website-wide hide rules when enabled; review them in staging first. Drafts must remain unpublished. The isolated visibility checks are not a substitute for staging or multi-connection concurrency tests.
+
+## Pending dashboard expansion
+
+The expanded dashboard, discount checkout, local country lookup and renewed analytics consent are local changes, not yet deployed. The new migration and checkout require a backup and staging verification before release. Local checks covered the migration sequence, consent withdrawal, per-currency reporting, and simultaneous discount/stock reservations against an isolated PostgreSQL database; the authenticated production-like UI, actual hosting configuration, privacy review and full staging checkout still require verification.
+
 ## Audit snapshot
 
 | Area | Verified in the repository | Gaps or not verified |

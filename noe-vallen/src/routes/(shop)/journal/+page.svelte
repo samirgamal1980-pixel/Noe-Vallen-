@@ -3,6 +3,8 @@
 	import ArticleCard from '$lib/components/ArticleCard.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import Sections from '$lib/sections/Sections.svelte';
+	import StorefrontSlot from '$lib/components/StorefrontSlot.svelte';
+	import { storefrontSlotVisible } from '$lib/storefront-layouts.js';
 	let { data } = $props();
 </script>
 
@@ -23,4 +25,6 @@
 		<p class="lede">The first stories will appear here soon.</p>
 	{/if}
 </div>
-<Sections sections={data.sections} />
+<StorefrontSlot slot="stories" />
+{#if storefrontSlotVisible(page.data.storefrontLayout, 'newsletter')}<Sections sections={data.sections} />{/if}
+<StorefrontSlot slot="newsletter" />

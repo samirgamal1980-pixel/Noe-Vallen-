@@ -5,6 +5,7 @@ import { sql } from './db.js';
 import { settings, STATUSES } from './settings.js';
 import { storage } from './supabase.js';
 import { send, abs, table, teamAddress, button } from './mail.js';
+import { provider } from './payments.js';
 import { sniff } from './images.js';
 import { esc, paras, money, isEmail, date } from '$lib/util.js';
 
@@ -154,13 +155,14 @@ export async function setStatus(id, status, { email, message, author }) {
 	const [r] = await sql`update bespoke_requests set status = ${status}, updated_at = now(),
 		closed_at = ${closed ? sql`coalesce(closed_at, now())` : null} where id = ${id} returning *`;
 	let detail = `${prev.status} to ${status}`;
+	let mail = null;
 	if (email) {
 		const [title, txt] = STATUS_COPY[status] || [status, 'The status of your request has changed.'];
-		const state = await send({ to: r.email, subject: `${title} (${r.ref})`, heading: title, body: paras(`Dear ${r.name},\n\n${message?.trim() || txt}`), foot, replyTo: await teamAddress() });
-		detail += `. Customer email: ${state}`;
+		mail = await send({ to: r.email, subject: `${title} (${r.ref})`, heading: title, body: paras(`Dear ${r.name},\n\n${message?.trim() || txt}`), foot, replyTo: await teamAddress() });
+		detail += `. Customer email: ${mail}`;
 	}
 	await eventRow(id, 'status', detail, author);
-	return r;
+	return { mail };
 }
 
 /** Save a quotation. stages: [{ label, amount (cents), due }]; they must add up to the total. */
@@ -181,11 +183,12 @@ export async function saveQuote(id, q, { email, author }) {
 	const quote = { currency: old.quote?.currency || s.site.currency, total, summary: String(q.summary || '').slice(0, 4000), stages, updated_at: new Date().toISOString() };
 	await sql`update bespoke_requests set quote = ${sql.json(quote)}, updated_at = now() where id = ${id}`;
 	await eventRow(id, 'quote', `${money(total, quote.currency)} in ${stages.length} payment${stages.length === 1 ? '' : 's'}`, author);
+	let mail = null;
 	if (email) {
 		const [r] = await sql`select * from bespoke_requests where id = ${id}`;
 		const rows = stages.map((x) => [esc(x.label + (x.due ? `, due ${date(x.due)}` : '')), esc(money(x.amount, quote.currency))]);
 		rows.push(['Total', esc(money(total, quote.currency)), true]);
-		const state = await send({
+		mail = await send({
 			to: r.email,
 			subject: `Your proposal (${r.ref})`,
 			heading: 'Your personal proposal',
@@ -196,11 +199,12 @@ export async function saveQuote(id, q, { email, author }) {
 			foot,
 			replyTo: await teamAddress()
 		});
-		if (old.status !== 'Proposal Sent' && !['Approved', 'In Production', 'Completed'].includes(old.status)) {
+		if (mail === 'sent' && old.status !== 'Proposal Sent' && !['Approved', 'In Production', 'Completed'].includes(old.status)) {
 			await sql`update bespoke_requests set status = 'Proposal Sent', updated_at = now() where id = ${id}`;
-			await eventRow(id, 'status', `${old.status} to Proposal Sent. Customer email: ${state}`, author);
-		} else await eventRow(id, 'email', `Proposal emailed: ${state}`, author);
+			await eventRow(id, 'status', `${old.status} to Proposal Sent. Customer email: ${mail}`, author);
+		} else await eventRow(id, 'email', `Proposal email: ${mail}`, author);
 	}
+	return { mail };
 }
 
 /** Stage numbers that are paid. */
@@ -211,6 +215,7 @@ export async function stagesPaid(id) {
 
 /** Create (or re-send) a payment link for one stage of the quotation. */
 export async function sendPaymentLink(id, n, author) {
+	if (!provider()) throw new FormError('Connect a payment provider before sending payment links.');
 	const [r] = await sql`select * from bespoke_requests where id = ${id}`;
 	if (!r) throw new FormError('This request no longer exists.');
 	if (!['Approved', 'In Production', 'Completed'].includes(r.status)) throw new FormError('Payment links open once the request is Approved.');
@@ -238,8 +243,8 @@ export async function sendPaymentLink(id, n, author) {
 		foot,
 		replyTo: await teamAddress()
 	});
-	await eventRow(id, 'payment', `${stage.label}: payment link ${o.number} created and emailed (${state})`, author);
-	return o;
+	await eventRow(id, 'payment', `${stage.label}: payment link ${o.number}. Customer email: ${state}`, author);
+	return { order: o, mail: state };
 }
 
 /** Called when a bespoke payment order is paid. */

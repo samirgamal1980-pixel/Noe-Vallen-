@@ -5,6 +5,8 @@ import { canAccessAdminPath, isAdminRole } from './admin-permissions.js';
 test('each role is limited to its assigned admin areas', () => {
 	assert.equal(isAdminRole('customer'), false);
 	assert.equal(canAccessAdminPath('support_agent', '/admin/orders'), true);
+	assert.equal(canAccessAdminPath('support_agent', '/admin/search'), true);
+	assert.equal(canAccessAdminPath('marketing_manager', '/admin/search'), true);
 	assert.equal(canAccessAdminPath('support_agent', '/admin/products'), false);
 	assert.equal(canAccessAdminPath('store_manager', '/admin/products/123'), true);
 	assert.equal(canAccessAdminPath('store_manager', '/admin/letters'), false);
@@ -12,6 +14,10 @@ test('each role is limited to its assigned admin areas', () => {
 	assert.equal(canAccessAdminPath('marketing_manager', '/admin/orders'), false);
 	assert.equal(canAccessAdminPath('super_admin', '/admin/messages'), true);
 	assert.equal(canAccessAdminPath('super_admin', '/admin/finance'), false);
+	assert.equal(canAccessAdminPath('super_admin', '/admin/integrations'), false);
+	assert.equal(canAccessAdminPath('super_admin', '/admin/discounts'), false);
+	assert.equal(canAccessAdminPath('support_agent', '/admin/customers'), true);
+	assert.equal(canAccessAdminPath('marketing_manager', '/admin/customers'), false);
 });
 
 test('owner access is complete and route matching does not accept near-matches', () => {

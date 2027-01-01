@@ -10,6 +10,7 @@
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
 	import VisitorAnalytics from '$lib/components/VisitorAnalytics.svelte';
 	import LanguageTranslate from '$lib/components/LanguageTranslate.svelte';
+	import StorefrontSlot from '$lib/components/StorefrontSlot.svelte';
 	import { ui, wishLoad, consentLoad } from '$lib/state.svelte.js';
 
 	let { data, children } = $props();
@@ -44,7 +45,9 @@
 		<p class="notice notice--err" role="alert">{data.language === 'ar' ? 'تعذر تحويل العملة المختارة. تم عرض أسعار المتجر الأصلية؛ يرجى اختيار بلد أو منطقة أخرى.' : 'The selected currency is unavailable. Prices are shown in the store currency; please choose another country or region.'}</p>
 	{/if}
 	<main id="main" tabindex="-1">
+		<StorefrontSlot slot="top" />
 		{@render children()}
+		<StorefrontSlot slot="bottom" />
 	</main>
 	<Footer site={data.site} />
 </div>
@@ -53,5 +56,5 @@
 <SearchDialog site={data.site} />
 <VisitorAnalytics />
 <LanguageTranslate />
-{#if data.site.cookie}<CookieBanner text={data.site.cookie} />{/if}
+<CookieBanner text={data.site.cookie} language={data.language} />
 <div class={['toast', ui.toastOn && 'is-on']} role="status" aria-live="polite">{ui.toast}</div>

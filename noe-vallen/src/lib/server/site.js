@@ -3,19 +3,23 @@ import { sql } from './db.js';
 import { settings } from './settings.js';
 import { categoryCounts } from './catalog.js';
 import { demoPreview, previewMenus, previewStories } from './demo-preview.js';
+import { hiddenPaths, visibilityPath } from './storefront-visibility.js';
 
 let cache = null;
 let at = 0;
 export const forgetSite = () => (cache = null);
 
-const prune = (items, counts) =>
+const prune = (items, counts, hidden) =>
 	(items || [])
-		.map((n) => ({ title: n.title, arTitle: n.arTitle || '', url: n.url || '', items: prune(n.items, counts) }))
+		.filter((n) => n.enabled !== false)
+		.map((n) => ({ title: n.title, arTitle: n.arTitle || '', url: n.url || '', items: prune(n.items, counts, hidden) }))
 		.filter((n) => {
+			if (hidden.has(visibilityPath(n.url))) return false;
 			const m = /^\/collections\/([a-z0-9-]+)$/.exec(n.url);
 			// a link to an empty collection is hidden, unless it heads a group with links under it
 			return !m || n.items.length || (counts.get(m[1]) || 0) > 0;
 		});
+const menuPaths = (items) => (items || []).flatMap((item) => [item.url, ...menuPaths(item.items)]);
 
 function localizeMenu(items, language) {
 	return (items || []).map(({ arTitle, items: children, ...item }) => ({
@@ -26,7 +30,7 @@ function localizeMenu(items, language) {
 }
 
 function localize(site, language) {
-	const { translations, ...publicSite } = site;
+	const { translations, hidden, ...publicSite } = site;
 	const ar = translations?.ar || {};
 	const stories = site.stories.map(({ translations: storyTranslations, ...story }, index) => {
 		const translated = ar.stories?.[index] || storyTranslations?.ar || {};
@@ -36,7 +40,7 @@ function localize(site, language) {
 			text: translated.text || story.text,
 			cta: translated.cta || story.cta
 		} : story;
-	});
+	}).filter((story) => !hidden.has(visibilityPath(story.link)));
 	const menus = Object.fromEntries(Object.entries(site.menus).map(([key, menu]) => {
 		const { arName, ...publicMenu } = menu;
 		return [key, {
@@ -71,9 +75,12 @@ export async function site(language = 'en') {
 		sql`select exists (select 1 from products where is_demo) or exists (select 1 from pages where is_demo) as on`
 	]);
 	const preview = demoPreview();
-	const menus = preview ? previewMenus(language) : {};
-	if (!preview) for (const r of rows) menus[r.key] = { name: r.name, arName: r.ar_name, items: prune(r.items, counts) };
 	const t = s.site;
+	const hidden = preview ? new Set() : await hiddenPaths([
+		...rows.flatMap((row) => menuPaths(row.items)), t.announce_link, ...t.stories.map((story) => story.link)
+	]);
+	const menus = preview ? previewMenus(language) : {};
+	if (!preview) for (const r of rows) menus[r.key] = { name: r.name, arName: r.ar_name, items: s.menu_visibility[r.key] === false ? [] : prune(r.items, counts, hidden) };
 	cache = {
 		wordmark: t.wordmark,
 		seo_description: t.seo_description,
@@ -84,7 +91,7 @@ export async function site(language = 'en') {
 			['TikTok', t.tiktok]
 		].filter((x) => x[1]),
 		colours: t.colours,
-		announce: t.announce_show && t.announce_text ? { text: t.announce_text, link: t.announce_link } : null,
+		announce: t.announce_show && t.announce_text ? { text: t.announce_text, link: hidden.has(visibilityPath(t.announce_link)) ? '' : t.announce_link } : null,
 		quick_add: t.quick_add,
 		delivery_note: t.delivery_note,
 		low_stock: t.low_stock,
@@ -96,6 +103,7 @@ export async function site(language = 'en') {
 		currency: t.currency,
 		locale: t.locale,
 		menus,
+		hidden,
 		translations: t.translations
 	};
 	at = Date.now();

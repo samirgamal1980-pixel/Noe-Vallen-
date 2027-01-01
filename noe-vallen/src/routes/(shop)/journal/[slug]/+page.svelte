@@ -2,6 +2,8 @@
 	import { page } from '$app/state';
 	import Media from '$lib/components/Media.svelte';
 	import Sections from '$lib/sections/Sections.svelte';
+	import StorefrontSlot from '$lib/components/StorefrontSlot.svelte';
+	import { storefrontSlotVisible } from '$lib/storefront-layouts.js';
 	import { date } from '$lib/util.js';
 	let { data } = $props();
 	const p = $derived(data.post);
@@ -23,4 +25,6 @@
 		{#if data.next}<a class="link" href="/journal/{data.next.slug}">{data.next.title}</a>{/if}
 	</div>
 </article>
-<Sections sections={data.sections} />
+<StorefrontSlot slot="article" />
+{#if storefrontSlotVisible(page.data.storefrontLayout, 'more')}<Sections sections={data.sections} />{/if}
+<StorefrontSlot slot="more" />

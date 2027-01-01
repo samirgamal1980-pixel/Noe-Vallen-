@@ -1,6 +1,7 @@
 <script>
 	import { page } from '$app/state';
 	import { consent } from '$lib/state.svelte.js';
+	import { trafficSource } from '$lib/analytics.js';
 
 	const excluded = /^\/(?:admin|account|auth|api|checkout|order)(?:\/|$)/;
 	let lastPath = '';
@@ -42,12 +43,12 @@
 		if (wasEnabled && wasMarketing && !marketing) void update('PATCH');
 		wasEnabled = true;
 		wasMarketing = marketing;
-		if (excluded.test(path)) {
+		if (excluded.test(path) && path !== '/checkout') {
 			lastPath = '';
 			return;
 		}
 		if (path === lastPath) return;
 		lastPath = path;
-		void update('POST', { path });
+		void update('POST', { path, source: trafficSource(document.referrer, location.origin, page.url.searchParams.get('utm_medium') || '') });
 	});
 </script>

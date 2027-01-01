@@ -10,10 +10,14 @@ export const ROLE_LABELS = {
 };
 
 const POLICIES = [
+	{ path: '/admin/search', roles: STAFF_ROLES },
 	{ path: '/admin/finance', roles: ['owner'] },
 	{ path: '/admin/team', roles: ['owner'] },
 	{ path: '/admin/settings', roles: ['owner'] },
 	{ path: '/admin/demo', roles: ['owner'] },
+	{ path: '/admin/discounts', roles: ['owner'] },
+	{ path: '/admin/integrations', roles: ['owner'] },
+	{ path: '/admin/customers', roles: ['super_admin', 'store_manager', 'support_agent'] },
 	{ path: '/admin/visitors', roles: ['super_admin', 'marketing_manager'] },
 	{ path: '/admin/orders', roles: ['super_admin', 'store_manager', 'support_agent'] },
 	{ path: '/admin/bespoke', roles: ['super_admin', 'store_manager'] },

@@ -4,10 +4,11 @@ import { sql } from './db.js';
 import { prepare } from './sections.js';
 import { canAccessAdminPath } from '$lib/admin-permissions.js';
 import { applySectionTranslations, localizedRecord } from '$lib/localization.js';
+import { visiblePage } from './storefront-visibility.js';
 
 export async function loadPage(slug, { user, language = 'en' } = {}) {
 	const staff = user && canAccessAdminPath(user.role, '/admin/pages');
-	const [p] = await sql`select * from pages where slug = ${slug} and (status = 'published' or ${!!staff})`;
+	const [p] = await sql`select p.* from pages p where p.slug = ${slug} and (p.status = 'published' or ${!!staff}) and ${visiblePage()}`;
 	if (!p) error(404, 'Page not found');
 	const localized = localizedRecord(p, language, ['title', 'body', 'seo_title', 'seo_description']);
 	const translatedSections = language === 'ar' ? p.translations?.ar?.sections : null;

@@ -5,6 +5,7 @@ import { sql } from '$lib/server/db.js';
 import { startJobs } from '$lib/server/jobs.js';
 import { canAccessAdminPath } from '$lib/admin-permissions.js';
 import { INTERNATIONAL_REGION, regionChoice } from '$lib/regions.js';
+import { isHiddenPath } from '$lib/server/storefront-visibility.js';
 
 startJobs();
 
@@ -56,12 +57,14 @@ export async function handle({ event, resolve }) {
 		if (!u) redirect(303, '/account/login?next=' + encodeURIComponent(event.url.pathname + event.url.search));
 		if (!canAccessAdminPath(u.role, event.url.pathname)) error(403, 'Your team role does not have access to this admin area.');
 	}
+	if (event.route.id?.startsWith('/(shop)') && await isHiddenPath(url.pathname)) error(404, 'Page not found');
 
 	const response = await resolve(event, {
 		filterSerializedResponseHeaders: (name) => name === 'content-range' || name === 'x-supabase-api-version'
 	});
 	response.headers.set('X-Content-Type-Options', 'nosniff');
 	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	if (event.url.pathname === '/checkout-reminders/unsubscribe') response.headers.set('Referrer-Policy', 'no-referrer');
 	response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 	if (event.url.pathname.startsWith('/admin') || event.url.pathname.startsWith('/account') || event.url.pathname.startsWith('/checkout')) {
 		response.headers.set('Cache-Control', 'private, no-store');

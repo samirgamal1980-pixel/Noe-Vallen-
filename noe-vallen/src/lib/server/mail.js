@@ -1,5 +1,5 @@
 // Email through your mailbox's SMTP server (Hostinger Mail, or any other). Without SMTP_HOST
-// the message is written to the server log instead, so nothing is lost while you set up.
+// the attempt is logged but the message is not sent or queued for later delivery.
 import nodemailer from 'nodemailer';
 import fs from 'node:fs';
 import { env } from '$env/dynamic/private';

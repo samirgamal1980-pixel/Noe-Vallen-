@@ -5,6 +5,7 @@ import { cancelUnpaidShopOrder, event, syncOrder } from './orders.js';
 import { sendStockAlerts } from './forms.js';
 import { retention } from './bespoke.js';
 import { provider } from './payments.js';
+import { reminderStorageAvailable, sendAutomaticReminders } from './checkout-reminders.js';
 
 let started = false;
 
@@ -15,6 +16,7 @@ async function every10() {
 		for (const o of open) await syncOrder(o).catch(() => {});
 	}
 	await sendStockAlerts();
+	await sendAutomaticReminders();
 }
 
 async function daily() {
@@ -36,7 +38,20 @@ async function daily() {
 		delete from site_view_events where viewed_at < now() - interval '400 days'
 		returning 1
 	) select count(*)::int as count from removed`;
-	if (ips.count || views.count) console.info(`[analytics retention] ${ips.count} IP address(es) cleared; ${views.count} old view event(s) deleted`);
+	const [visitors] = await sql`with removed as (
+		delete from site_visitor_days where visited_on < current_date - interval '400 days'
+		returning 1
+	) select count(*)::int as count from removed`;
+	const [events] = await sql`with removed as (
+		delete from site_funnel_events where occurred_at < now() - interval '400 days'
+		returning 1
+	) select count(*)::int as count from removed`;
+	const [bags] = await sql`with removed as (
+		delete from site_bag_sessions where expires_at <= now()
+		returning 1
+	) select count(*)::int as count from removed`;
+	if (await reminderStorageAvailable()) await sql`delete from checkout_reminder_bags where expires_at <= now()`;
+	if (ips.count || views.count || visitors.count || events.count || bags.count) console.info(`[analytics retention] ${ips.count} IP address(es) cleared; ${views.count} views, ${visitors.count} visitor days, ${events.count} funnel events and ${bags.count} bag snapshots deleted`);
 }
 
 export function startJobs() {

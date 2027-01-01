@@ -22,8 +22,10 @@
 	import Wishlist from './Wishlist.svelte';
 	import BespokeReceived from './BespokeReceived.svelte';
 	import BespokeForm from './BespokeForm.svelte';
+	import CustomBlocks from './CustomBlocks.svelte';
 
 	const MAP = {
+		'custom-blocks': CustomBlocks,
 		hero: Hero,
 		'split-panels': SplitPanels,
 		'product-rail': ProductRail,
@@ -49,7 +51,7 @@
 		'bespoke-form': BespokeForm
 	};
 	let { sections, title = '' } = $props();
-	const list = $derived(sections.map((s, i) => ({ s, key: s.id || i, C: MAP[s.type] })).filter((x) => x.C));
+	const list = $derived(sections.map((s, i) => ({ s, key: s.id || i, C: MAP[s.type] })).filter((x) => x.C && x.s.enabled !== false));
 </script>
 
 {#each list as { s, key, C } (key)}

@@ -3,6 +3,8 @@ import { sql } from './db.js';
 import { cards, category, categoryProductIds, categoryCounts } from './catalog.js';
 import { withDefaults, itemDefaults, SECTIONS } from '$lib/sections/schema.js';
 import { localizedRecord } from '$lib/localization.js';
+import { hiddenPaths, visibilityPath, visiblePost } from './storefront-visibility.js';
+import { sectionPaths, filterSectionLinks } from '$lib/section-visibility.js';
 
 const MEDIA = () => sql`m.id, m.path, m.width, m.height, m.widths, m.alt`;
 
@@ -16,7 +18,7 @@ export async function postsList(limit, exclude = null, language = 'en') {
 	return sql`select p.slug, p.title, p.excerpt, p.published_at, ${MEDIA()}
 			, p.translations
 		from posts p left join media m on m.id = p.cover_id
-		where p.status = 'published' and p.published_at <= now() and (${exclude}::uuid is null or p.id <> ${exclude})
+		where p.status = 'published' and p.published_at <= now() and ${visiblePost()} and (${exclude}::uuid is null or p.id <> ${exclude})
 		order by p.published_at desc limit ${limit}`.then((rows) =>
 		rows.map((row) => {
 			const r = localizedRecord(row, language, ['title', 'excerpt']);
@@ -29,8 +31,9 @@ export async function postsList(limit, exclude = null, language = 'en') {
 export async function prepare(sections, { postId = null, language = 'en' } = {}) {
 	let h1 = false;
 	const out = [];
+	const hidden = await hiddenPaths((sections || []).filter((s) => s && s.enabled !== false).flatMap(sectionPaths));
 	for (const raw of sections || []) {
-		if (!SECTIONS[raw.type]) continue;
+		if (!SECTIONS[raw.type] || raw.enabled === false) continue;
 		const s = { id: raw.id, type: raw.type, settings: withDefaults(raw.type, raw.settings), items: (raw.items || []).map((i) => itemDefaults(raw.type, i)), data: {} };
 		const t = s.type;
 		if (t === 'product-rail' || t === 'signature-pieces') {
@@ -61,6 +64,7 @@ export async function prepare(sections, { postId = null, language = 'en' } = {})
 			s.data.posts = await postsList(Number(s.settings.limit) || 5, postId, language);
 			if (!s.data.posts.length) continue;
 		}
+		if (hidden.size) filterSectionLinks(s, (path) => hidden.has(visibilityPath(path)));
 		if ((t === 'split-panels' || t === 'image-mosaic' || t === 'collection-stories' || t === 'faq') && !s.items.length) continue;
 		// the page's one h1: the first hero, an introduction with a title, or the bespoke pages
 		if (!h1 && ((t === 'hero' && (s.settings.overlay || !out.some((x) => x.type === 'hero'))) || (t === 'intro-text' && s.settings.heading) || t === 'bespoke-received' || t === 'bespoke-form')) {

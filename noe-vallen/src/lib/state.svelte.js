@@ -106,22 +106,38 @@ export async function addToBag(id, qty = 1) {
 }
 
 /* ---------- cookies: stored in this browser; other scripts can listen for the "nv:consent" event */
-export const consent = $state({ asked: true, choice: null });
+export const consent = $state({ asked: true, choice: null, previous: null, error: '' });
 function writeConsentCookie(c) {
 	if (typeof document === 'undefined') return;
-	const value = `a${Number(!!c.analytics)}m${Number(!!c.marketing)}`;
+	const value = `a${Number(!!c.analytics)}m${Number(!!c.marketing)}v2`;
 	const secure = location.protocol === 'https:' ? '; Secure' : '';
 	document.cookie = `nv_consent=${value}; Path=/; Max-Age=${60 * 60 * 24 * 400}; SameSite=Lax${secure}`;
 }
 export function consentLoad() {
-	consent.choice = read('consent', null);
+	const saved = read('consent', null);
+	consent.previous = saved?.version === 2 ? null : saved;
+	consent.choice = saved?.version === 2 ? saved : saved && !saved.analytics ? { ...saved, version: 2 } : null;
 	consent.asked = !!consent.choice;
-	if (consent.choice) writeConsentCookie(consent.choice);
+	if (consent.choice) {
+		write('consent', consent.choice);
+		writeConsentCookie(consent.choice);
+	}
 }
 export function setConsent(c) {
-	consent.choice = { ...c, at: Date.now() };
+	consent.error = '';
+	consent.choice = { ...c, version: 2, at: Date.now() };
+	consent.previous = null;
 	consent.asked = true;
 	write('consent', consent.choice);
 	writeConsentCookie(consent.choice);
 	document.dispatchEvent(new CustomEvent('nv:consent', { detail: c }));
+	if (!c.analytics || !c.marketing) fetch('/api/analytics/visit', { method: c.analytics ? 'PATCH' : 'DELETE', keepalive: true }).then((response) => {
+		if (!response.ok) throw new Error(`Analytics cleanup failed (${response.status}).`);
+	}).catch((error) => {
+		console.error('Analytics cleanup failed.', error);
+		consent.error = c.analytics
+			? 'Your choices are saved, but we could not clear earlier IP addresses. Please save your choices again.'
+			: 'Your analytics choice is saved, but we could not delete earlier analytics. Please save your choices again.';
+		toast(consent.error);
+	});
 }

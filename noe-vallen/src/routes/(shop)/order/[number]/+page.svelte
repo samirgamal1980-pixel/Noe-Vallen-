@@ -68,6 +68,7 @@
 					{/each}
 					{#if o.kind === 'shop'}
 						<tr><td>Subtotal</td><td style="text-align:end">{m(o.subtotal)}</td></tr>
+						{#if o.discount_amount}<tr><td>Discount ({o.discount_code})</td><td style="text-align:end">−{m(o.discount_amount)}</td></tr>{/if}
 						<tr><td>{o.shipping_method || 'Delivery'}</td><td style="text-align:end">{o.shipping ? m(o.shipping) : 'Free'}</td></tr>
 					{/if}
 					<tr><td><b style="font-weight:550">Total</b></td><td style="text-align:end"><b style="font-weight:550">{m(o.total)}</b></td></tr>

@@ -1,8 +1,24 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
 import { supabaseAdmin } from '$lib/server/supabase.js';
+import { reminderPreference, remindersEnabled, reminderStorageAvailable, updateReminderPreference } from '$lib/server/checkout-reminders.js';
+
+export async function load({ locals }) {
+	const user = await locals.user();
+	if (!user) redirect(303, '/account/login?next=%2Faccount%2Fdetails');
+	return { remindersAvailable: remindersEnabled(), reminderOptIn: await reminderPreference(user) };
+}
 
 export const actions = {
+	reminders: async ({ request, locals, cookies, url }) => {
+		const user = await locals.user();
+		if (!user) redirect(303, '/account/login?next=%2Faccount%2Fdetails');
+		const form = await request.formData();
+		const enabled = form.get('reminders') === 'yes';
+		if ((!remindersEnabled() && enabled) || !await reminderStorageAvailable()) return fail(503, { message: 'Checkout reminders are not available right now.' });
+		await updateReminderPreference(user, enabled, cookies, url);
+		return { saved: 'reminders' };
+	},
 	profile: async ({ request, locals }) => {
 		const u = await locals.user();
 		const f = await request.formData();

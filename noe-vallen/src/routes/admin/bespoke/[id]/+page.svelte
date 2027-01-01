@@ -1,6 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 	import { money, date } from '$lib/util.js';
+	import { bespokeAmount } from '$lib/bespoke-amount.js';
 	let { data, form } = $props();
 	const r = $derived(data.r);
 	const d = $derived(r.design || {});
@@ -16,12 +17,12 @@
 	let total = $state(q ? (q.total / 100).toString() : '');
 	let summary = $state(q?.summary || '');
 	let stages = $state(q ? q.stages.map((s) => ({ label: s.label, amount: (s.amount / 100).toString(), due: s.due || '' })) : []);
-	const sum = $derived(stages.reduce((n, s) => n + (parseFloat(String(s.amount).replace(',', '.')) || 0), 0));
+	const sum = $derived(stages.reduce((n, s) => n + (bespokeAmount(s.amount, data.currency) || 0), 0));
 	function split() {
-		const t = parseFloat(String(total).replace(',', '.'));
-		if (!(t > 0)) return;
-		const dep = Math.round(t * (Number(data.conf.deposit) || 50)) / 100;
-		stages = [{ label: 'Deposit', amount: dep.toFixed(2).replace(/\.00$/, ''), due: '' }, { label: 'Final payment', amount: (t - dep).toFixed(2).replace(/\.00$/, ''), due: '' }];
+		const t = bespokeAmount(total, data.currency);
+		if (!t) return;
+		const dep = Math.round(t * (Number(data.conf.deposit) || 50) / 100);
+		stages = [{ label: 'Deposit', amount: (dep / 100).toFixed(2).replace(/\.00$/, ''), due: '' }, { label: 'Final payment', amount: ((t - dep) / 100).toFixed(2).replace(/\.00$/, ''), due: '' }];
 	}
 	const orderFor = (n) => data.orders.filter((o) => o.bespoke_stage === n).pop();
 	const linksOpen = $derived(['Approved', 'In Production', 'Completed'].includes(r.status));
@@ -33,7 +34,8 @@
 	<h1>{r.ref}: {r.name}</h1>
 	<span class={['ad-badge', r.status === 'New Request' && 'ad-badge--hot']}>{r.status}</span>
 </div>
-{#if form?.message}<p class="ad-box ad-err">{form.message}</p>{:else if form?.done}<p class="ad-ok" role="status">{form.done}</p>{/if}
+{#if form?.message}<p class="ad-box ad-err" role="alert">{form.message}</p>{:else if form?.warning}<p class="ad-box ad-warn" role="alert">{form.warning}</p>{:else if form?.done}<p class="ad-ok" role="status">{form.done}</p>{/if}
+{#if !data.mailConfigured}<p class="ad-box ad-warn">Email is not configured on this server. Customer messages cannot be sent until SMTP is set up.</p>{/if}
 {#if !data.payments}<p class="ad-box ad-warn">No payment provider is connected, so payment links cannot be paid yet.</p>{/if}
 
 <div class="ad-cols ad-cols--wide">
@@ -89,7 +91,8 @@
 
 		<form class="ad-box ad-form" method="POST" action="?/quote" use:enhance>
 			<h2>Quotation</h2>
-			<div class="ad-tools"><label class="ad-field" style="flex:1"><span>Total ({data.currency})</span><input name="total" inputmode="decimal" bind:value={total} /></label><button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={split} style="align-self:end">Split: {data.conf.deposit}% deposit</button></div>
+			<div class="ad-tools"><label class="ad-field" style="flex:1"><span>Total ({data.currency})</span><input name="total" inputmode="decimal" bind:value={total} placeholder="3000.00" /></label><button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={split} style="align-self:end">Split: {data.conf.deposit}% deposit</button></div>
+			<small class="ad-quiet">Enter amounts without thousands separators, for example 3000 or 3000.50.</small>
 			<label class="ad-field"><span>Message to the customer</span><textarea name="summary" bind:value={summary} placeholder="Here is our proposal for your dress."></textarea></label>
 			{#each stages as s, i}
 				<div class="ad-item">
@@ -102,13 +105,13 @@
 				</div>
 			{/each}
 			<p><button class="ad-btn ad-btn--line ad-btn--small" type="button" onclick={() => stages.push({ label: stages.length ? 'Payment' : 'Deposit', amount: '', due: '' })}>Add a payment</button></p>
-			{#if stages.length}<p class={Math.abs(sum - (parseFloat(String(total).replace(',', '.')) || 0)) > 0.004 ? 'ad-err' : 'ad-quiet'}>Payments add up to {money(Math.round(sum * 100), data.currency)}</p>{/if}
+			{#if stages.length}<p class={sum !== bespokeAmount(total, data.currency) ? 'ad-err' : 'ad-quiet'}>Payments add up to {money(sum, data.currency)}</p>{/if}
 			<input type="hidden" name="stages" value={JSON.stringify(stages)} />
 			<div class="ad-tools">
 				<button class="ad-btn ad-btn--line" name="send" value="no">Save</button>
 				<button class="ad-btn" name="send" value="yes">Save and email the proposal</button>
 			</div>
-			<small class="ad-quiet">Emailing the proposal also sets the status to Proposal Sent.</small>
+			<small class="ad-quiet">A successfully sent proposal also sets the status to Proposal Sent.</small>
 		</form>
 
 		{#if r.quote?.stages?.length}
@@ -124,8 +127,8 @@
 								<td>
 									{#if data.paid.includes(i)}<span class="ad-ok">Paid</span>{#if o} (<a href="/admin/orders/{o.id}">{o.number}</a>){/if}
 									{:else}
-										{#if o?.status === 'pending'}<small class="ad-quiet">Link {o.number} sent</small><br />{/if}
-										<form method="POST" action="?/link" use:enhance><input type="hidden" name="stage" value={i} /><button class="ad-btn ad-btn--small" disabled={!linksOpen}>{o?.status === 'pending' ? 'Send again' : 'Send payment link'}</button></form>
+										{#if o?.status === 'pending'}<small class="ad-quiet">Link {o.number} created</small><br />{/if}
+										<form method="POST" action="?/link" use:enhance><input type="hidden" name="stage" value={i} /><button class="ad-btn ad-btn--small" disabled={!linksOpen || !data.payments}>{o?.status === 'pending' ? 'Send again' : 'Send payment link'}</button></form>
 									{/if}
 								</td>
 							</tr>

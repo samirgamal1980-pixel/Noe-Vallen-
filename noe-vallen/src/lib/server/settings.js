@@ -6,6 +6,8 @@ export const STATUSES = ['New Request', 'Under Review', 'Consultation Required',
 const story = (item, title, text, link) => ({ item, title, text, cta: 'Discover the collection', link, image: null });
 
 export const DEFAULTS = {
+	storefront: {},
+	menu_visibility: {},
 	site: {
 		wordmark: 'NOE VALLEN',
 		seo_description: 'Contemporary clothing for women and men, with a bespoke dress service.',
@@ -31,7 +33,7 @@ export const DEFAULTS = {
 		sizes_men: 'Size|EU|Chest|Waist|Hips\nXS|44|86-89|73-76|89-92\nS|46|90-94|77-81|93-96\nM|48|95-99|82-86|97-100\nL|50|100-104|87-91|101-105\nXL|52|105-110|92-97|106-110',
 		sizes_note: 'Example measurements. Replace them with your own size chart before launch.',
 		cookie_banner: true,
-		cookie_text: 'We use essential cookies to run the shop. With your permission, analytics counts visitors and records pages and products viewed. IP addresses are stored only when both analytics and marketing are enabled, and are cleared after 365 days.',
+		cookie_text: 'We use essential cookies to run the shop. Optional analytics and marketing are only used with your permission. You can change your choices at any time.',
 		show_demo: true,
 		demo_notice: 'Demo content: the products, prices, texts and computer-made images are placeholders.',
 		stories: [

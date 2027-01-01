@@ -33,6 +33,7 @@ export async function load({ params, url, locals, cookies }) {
 	return {
 		order: {
 			number: o.number, kind: o.kind, status: o.status, email: o.email, currency: o.currency, subtotal: o.subtotal, shipping: o.shipping, total: o.total,
+			discount_code: o.discount_code, discount_amount: o.discount_amount,
 			shipping_method: o.shipping_method, shipping_address: o.shipping_address, billing_address: o.billing_address, tracking: o.tracking,
 			created_at: o.created_at, paid_at: o.paid_at, started: !!o.payment_id, payment_provider: o.payment_provider
 		},

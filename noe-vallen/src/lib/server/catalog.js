@@ -3,6 +3,7 @@ import { sql } from './db.js';
 import { settings } from './settings.js';
 import { slugify } from '$lib/util.js';
 import { localizedRecord } from '$lib/localization.js';
+import { visibleProduct, visibleCategory, visiblePost } from './storefront-visibility.js';
 
 const MEDIA = () => sql`m.id, m.path, m.width, m.height, m.widths, m.alt`;
 const media = (r) => (r && r.path ? { id: r.id, path: r.path, width: r.width, height: r.height, widths: r.widths, alt: r.alt || '' } : null);
@@ -25,7 +26,7 @@ export async function cards(ids, language = 'en') {
 	ids = [...new Set(ids.filter(Boolean))];
 	if (!ids.length) return [];
 	const [products, variants, images, map, s] = await Promise.all([
-		sql`select id, slug, title, translations, price, compare_at from products where id = any(${ids}) and status = 'active'`,
+		sql`select p.id, p.slug, p.title, p.translations, p.price, p.compare_at from products p where p.id = any(${ids}) and p.status = 'active' and ${visibleProduct()}`,
 		sql`select id, product_id, colour, size, price, stock - reserved as stock from variants where product_id = any(${ids}) order by sort, size`,
 		sql`select pi.product_id, pi.colour, ${MEDIA()} from product_images pi join media m on m.id = pi.media_id where pi.product_id = any(${ids}) order by pi.sort`,
 		colours(),
@@ -75,7 +76,7 @@ function card(p, vs, ims, map, quick, language) {
 
 /** A category and the ids of it and every category below it. */
 export async function category(slug, language = 'en') {
-	const [c] = await sql`select * from categories where slug = ${slug}`;
+	const [c] = await sql`select c.* from categories c where c.slug = ${slug} and ${visibleCategory()}`;
 	if (!c) return null;
 	const rows = await sql`with recursive t as (select id from categories where id = ${c.id} union all select c.id from categories c join t on c.parent_id = t.id) select id from t`;
 	const [img] = c.image_id ? await sql`select ${MEDIA()} from media m where m.id = ${c.image_id}` : [];
@@ -86,7 +87,7 @@ export async function category(slug, language = 'en') {
 export async function categoryProductIds(slug, limit = 8) {
 	const c = await category(slug);
 	if (!c) return [];
-	const rows = await sql`select p.id from products p where p.status = 'active'
+	const rows = await sql`select p.id from products p where p.status = 'active' and ${visibleProduct()}
 		and exists (select 1 from product_categories pc where pc.product_id = p.id and pc.category_id = any(${c.ids}))
 		order by p.sort, p.created_at desc limit ${limit}`;
 	return rows.map((r) => r.id);
@@ -103,8 +104,8 @@ export async function categoryCounts() {
 		select c.slug, count(distinct p.id)::int as n from categories c
 		join t on t.root = c.id
 		left join product_categories pc on pc.category_id = t.id
-		left join products p on p.id = pc.product_id and p.status = 'active'
-		group by c.slug`;
+		left join products p on p.id = pc.product_id and p.status = 'active' and ${visibleProduct()}
+		where ${visibleCategory()} group by c.slug`;
 	countCache = new Map(rows.map((r) => [r.slug, r.n]));
 	countAt = Date.now();
 	return countCache;
@@ -123,7 +124,7 @@ async function summaries(where, language) {
 			(select string_agg(case when ${language === 'ar'} then coalesce(nullif(c.translations #>> '{ar,title}', ''), c.title) else c.title end, ' ')
 				from product_categories pc join categories c on c.id = pc.category_id where pc.product_id = p.id) as cats
 		from products p left join variants v on v.product_id = p.id
-		where p.status = 'active' and ${where}
+		where p.status = 'active' and ${visibleProduct()} and ${where}
 		group by p.id`;
 }
 
@@ -238,7 +239,7 @@ export async function list({ category: cat, q }, params, perPage = 24, language 
 
 /** Everything the product page shows. */
 export async function product(slug, { preview = false, language = 'en' } = {}) {
-	const [source] = await sql`select * from products where slug = ${slug} and (status = 'active' or ${preview})`;
+	const [source] = await sql`select p.* from products p where p.slug = ${slug} and (p.status = 'active' or ${preview}) and ${visibleProduct()}`;
 	const p = localizedRecord(source, language, ['title', 'summary', 'description', 'details', 'fit_note', 'care', 'seo_title', 'seo_description', 'attributes']);
 	if (!p) return null;
 	const [variants, images, cats, links, reviews, map] = await Promise.all([
@@ -290,9 +291,9 @@ export async function suggest(q, language = 'en') {
 	const like = '%' + q.replace(/[%_\\]/g, (c) => '\\' + c) + '%';
 	const [found, cats, posts] = await Promise.all([
 		list({ q }, new URLSearchParams(), 6, language),
-		sql`select slug, title, translations from categories c where (title ilike ${like} or translations #>> '{ar,title}' ilike ${like}) and exists (
-				select 1 from product_categories pc join products p on p.id = pc.product_id where pc.category_id = c.id and p.status = 'active') order by sort limit 4`,
-		sql`select slug, title, translations from posts where status = 'published' and published_at <= now()
+		sql`select slug, title, translations from categories c where ${visibleCategory()} and (title ilike ${like} or translations #>> '{ar,title}' ilike ${like}) and exists (
+				select 1 from product_categories pc join products p on p.id = pc.product_id where pc.category_id = c.id and p.status = 'active' and ${visibleProduct()}) order by sort limit 4`,
+		sql`select slug, title, translations from posts p where status = 'published' and published_at <= now() and ${visiblePost()}
 			and (title ilike ${like} or excerpt ilike ${like} or translations #>> '{ar,title}' ilike ${like} or translations #>> '{ar,excerpt}' ilike ${like})
 			order by published_at desc limit 4`
 	]);

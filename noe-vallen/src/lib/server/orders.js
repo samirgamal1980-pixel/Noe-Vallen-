@@ -6,7 +6,11 @@ import { send, abs, table, teamAddress, button } from './mail.js';
 import { paymentStatus } from './payments.js';
 import { bespokePaid } from './bespoke.js';
 import { convertMinor } from '$lib/currency.js';
+import { discountAmount } from '$lib/discounts.js';
+import { findDiscount } from '$lib/server/discounts.js';
 import { esc, money, countryName } from '$lib/util.js';
+import { clearReminderBagsForOrder } from './checkout-reminders.js';
+import { visibilityEnabled, visibleProduct } from './storefront-visibility.js';
 
 /** Delivery choices for a country and an order subtotal. */
 export async function shippingRates(country, subtotal) {
@@ -19,14 +23,16 @@ export async function shippingRates(country, subtotal) {
 
 export const event = (orderId, kind, detail = '') => sql`insert into order_events (order_id, kind, detail) values (${orderId}, ${kind}, ${detail})`;
 
+export class OrderError extends Error {}
+
 /** Create a pending shop order from the bag. Throws Error with a message for the customer. */
-export async function createShopOrder({ bag, f, user, currency, exchangeRates = {}, exchangeRateAsOf = null }) {
-	if (!bag.lines.length) throw new Error('Your bag is empty.');
+export async function createShopOrder({ bag, f, user, currency, exchangeRates = {}, exchangeRateAsOf = null, reminderBagId = null }) {
+	if (!bag.lines.length) throw new OrderError('Your bag is empty.');
 	const bad = bag.lines.find((l) => l.problem);
-	if (bad) throw new Error(`${bad.title}: ${bad.problem} Change it in your bag, then check out again.`);
+	if (bad) throw new OrderError(`${bad.title}: ${bad.problem} Change it in your bag, then check out again.`);
 	const shippingOptions = await shippingRates(f.country, bag.subtotal);
 	const rate = shippingOptions.find((r) => r.id === f.shipping);
-	if (!rate) throw new Error('Choose a delivery method.');
+	if (!rate) throw new OrderError('Choose a delivery method.');
 	const s = await settings();
 	const baseCurrency = s.site.currency;
 	const targetCurrency = currency || baseCurrency;
@@ -36,17 +42,21 @@ export async function createShopOrder({ bag, f, user, currency, exchangeRates = 
 	const shipping = convert(rate.price);
 	const address = { name: f.name, line1: f.line1, line2: f.line2, postcode: f.postcode, city: f.city, region: f.region, country: f.country };
 	return sql.begin(async (tx) => {
+		if (visibilityEnabled()) await tx`select pg_advisory_xact_lock_shared(171471325, 2)`;
+		await clearReminderBagsForOrder(tx, user?.id || null, reminderBagId);
+		const discount = f.discount_code ? await findDiscount(tx, f.discount_code, true) : null;
+		const discountValue = discount ? discountAmount(subtotal, discount.percent) : 0;
 		// stock is checked again inside the transaction, with the rows locked
-		const vs = await tx`select v.id, v.stock - v.reserved as stock, coalesce(v.cost_price, p.cost_price) as cost_price from variants v join products p on p.id = v.product_id where v.id = any(${bag.lines.map((l) => l.key)}) order by v.id for update of v`;
+		const vs = await tx`select v.id, v.stock - v.reserved as stock, coalesce(v.cost_price, p.cost_price) as cost_price from variants v join products p on p.id = v.product_id where v.id = any(${bag.lines.map((l) => l.key)}) and p.status = 'active' and ${visibleProduct(tx)} order by v.id for update of v`;
 		const quantities = new Map();
 		for (const line of bag.lines) quantities.set(line.key, (quantities.get(line.key) || 0) + line.qty);
 		for (const l of bag.lines) {
 			const v = vs.find((x) => x.id === l.key);
-			if (!v || v.stock < quantities.get(l.key)) throw new Error(`${l.title}${l.size ? ', ' + l.size : ''} is no longer available in that quantity. Change it in your bag, then check out again.`);
+			if (!v || v.stock < quantities.get(l.key)) throw new OrderError(`${l.title}${l.size ? ', ' + l.size : ''} is no longer available in that quantity. Change it in your bag, then check out again.`);
 		}
-		const [o] = await tx`insert into orders (kind, user_id, email, phone, currency, subtotal, shipping, total, shipping_method, shipping_address, billing_address, note)
-			values ('shop', ${user?.id || null}, ${f.email.toLowerCase()}, ${f.phone || null}, ${targetCurrency}, ${subtotal}, ${shipping}, ${subtotal + shipping},
-				${rate.name}, ${tx.json(address)}, ${tx.json(f.billing || address)}, ${f.note || null}) returning *`;
+		const [o] = await tx`insert into orders (kind, user_id, email, phone, currency, subtotal, shipping, total, shipping_method, shipping_address, billing_address, note, discount_code_id, discount_code, discount_percent, discount_amount)
+			values ('shop', ${user?.id || null}, ${f.email.toLowerCase()}, ${f.phone || null}, ${targetCurrency}, ${subtotal}, ${shipping}, ${subtotal + shipping - discountValue},
+				${rate.name}, ${tx.json(address)}, ${tx.json(f.billing || address)}, ${f.note || null}, ${discount?.id || null}::uuid, ${discount?.code || null}, ${discount?.percent || null}, ${discountValue}) returning *`;
 		for (const l of pricedLines) {
 			const variant = vs.find((v) => v.id === l.key);
 			const cost = variant.cost_price == null ? null : convert(variant.cost_price);
@@ -147,6 +157,7 @@ async function orderTable(o) {
 	const rows = items.map((i) => [esc(lineTitle(i)) + (i.quantity > 1 ? ` × ${i.quantity}` : ''), esc(money(i.unit_price * i.quantity, o.currency))]);
 	if (o.kind === 'shop') {
 		rows.push(['Subtotal', esc(money(o.subtotal, o.currency))]);
+		if (o.discount_amount) rows.push([`Discount (${esc(o.discount_code)})`, `-${esc(money(o.discount_amount, o.currency))}`]);
 		rows.push([esc(o.shipping_method || 'Delivery'), o.shipping ? esc(money(o.shipping, o.currency)) : 'Free']);
 	}
 	rows.push(['Total', esc(money(o.total, o.currency)), true]);

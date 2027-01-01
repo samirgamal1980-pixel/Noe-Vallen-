@@ -4,6 +4,7 @@ import { sql } from './db.js';
 import { cards } from './catalog.js';
 import { preferredLanguage } from '$lib/languages.js';
 import { localizedRecord } from '$lib/localization.js';
+import { visibleProduct } from './storefront-visibility.js';
 
 const NAME = 'nv_bag';
 const MAX_LINES = 40;
@@ -32,7 +33,7 @@ export function writeBag(cookies, lines) {
 async function variantsFor(ids, language = 'en') {
 	if (!ids.length) return [];
 	const rows = await sql`select v.id, v.product_id, v.colour, v.size, v.sku, v.stock - v.reserved as stock, coalesce(v.price, p.price)::int as price,
-			p.title, p.slug, p.status, p.translations,
+			p.title, p.slug, p.status, p.translations, not (${visibleProduct()}) as visibility_hidden,
 			(select json_build_object('id', m.id, 'path', m.path, 'width', m.width, 'height', m.height, 'widths', m.widths, 'alt', m.alt)
 				from product_images pi join media m on m.id = pi.media_id
 				where pi.product_id = p.id and (pi.colour is null or lower(pi.colour) = lower(v.colour))
@@ -54,9 +55,12 @@ export async function bagView(cookies, { recs = true } = {}) {
 	const rows = await variantsFor(raw.map((l) => l[0]), language);
 	const by = new Map(rows.map((r) => [r.id, r]));
 	const lines = [];
+	const retained = [];
 	for (const [id, qty] of raw) {
 		const v = by.get(id);
 		if (!v || v.status !== 'active') continue;
+		retained.push([id, qty]);
+		if (v.visibility_hidden) continue;
 		lines.push({
 			key: id,
 			product_id: v.product_id,
@@ -73,7 +77,7 @@ export async function bagView(cookies, { recs = true } = {}) {
 			problem: v.stock <= 0 ? 'This size is now sold out.' : qty > v.stock ? `Only ${v.stock} left in this size.` : ''
 		});
 	}
-	if (lines.length !== raw.length) writeBag(cookies, lines.map((l) => [l.key, l.qty]));
+	if (retained.length !== raw.length) writeBag(cookies, retained);
 	const count = lines.reduce((n, l) => n + l.qty, 0);
 	const subtotal = lines.reduce((n, l) => n + l.total, 0);
 	let look = [];
@@ -98,7 +102,7 @@ export async function changeBag(cookies, variantId, qty, mode) {
 		writeBag(cookies, lines);
 		return;
 	}
-	if (!v || v.status !== 'active') throw new BagError('This piece is no longer available.');
+	if (!v || v.status !== 'active' || v.visibility_hidden) throw new BagError('This piece is no longer available.');
 	if (v.stock <= 0) throw new BagError('This size is sold out.');
 	const now = i >= 0 ? lines[i][1] : 0;
 	let want = mode === 'add' ? now + qty : qty;

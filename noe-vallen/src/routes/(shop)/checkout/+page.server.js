@@ -2,7 +2,8 @@ import { fail, redirect } from '@sveltejs/kit';
 import { sql } from '$lib/server/db.js';
 import { bagView } from '$lib/server/bag.js';
 import { settings } from '$lib/server/settings.js';
-import { createShopOrder, event } from '$lib/server/orders.js';
+import { createShopOrder, event, OrderError } from '$lib/server/orders.js';
+import { DiscountError } from '$lib/server/discounts.js';
 import { subscribe } from '$lib/server/forms.js';
 import { allow, TOO_MANY } from '$lib/server/rate.js';
 import { COUNTRIES } from '$lib/countries.js';
@@ -11,6 +12,8 @@ import { whatsappNumber, whatsappOrderUrl } from '$lib/server/whatsapp.js';
 import { convertMinor, preferredCurrency } from '$lib/currency.js';
 import { exchangeRates, CurrencyRatesUnavailable } from '$lib/server/currency.js';
 import { preferredLanguage } from '$lib/languages.js';
+import { recordOrderSubmitted } from '$lib/server/bag-analytics.js';
+import { reminderBagId } from '$lib/server/checkout-reminders.js';
 
 export async function load({ locals, cookies }) {
 	const [s, user, bag] = await Promise.all([settings(), locals.user(), bagView(cookies, { recs: false })]);
@@ -43,6 +46,7 @@ export const actions = {
 			email: str(f, 'email'), phone: str(f, 'phone', 40), name: str(f, 'name'), line1: str(f, 'line1'), line2: str(f, 'line2'),
 			postcode: str(f, 'postcode', 20), city: str(f, 'city', 120), region: str(f, 'region', 120), country: str(f, 'country', 2),
 			shipping: str(f, 'shipping', 60), note: str(f, 'note', 1000), terms: f.get('terms') === 'yes', letters: f.get('letters') === 'yes',
+			discount_code: str(f, 'discount_code', 32),
 			billing_same: f.get('billing_same') !== 'no'
 		};
 		const back = (message, field) => fail(422, { message, field, v });
@@ -70,9 +74,16 @@ export const actions = {
 		}
 		let order;
 		try {
-			order = await createShopOrder({ bag, f: v, user: await locals.user(), currency, exchangeRates: fx.rates, exchangeRateAsOf: fx.asOf });
+			order = await createShopOrder({ bag, f: v, user: await locals.user(), currency, exchangeRates: fx.rates, exchangeRateAsOf: fx.asOf, reminderBagId: reminderBagId(cookies) });
 		} catch (e) {
-			return back(e.message);
+			if (e instanceof OrderError || e instanceof DiscountError) return back(e.message);
+			console.error('[checkout order creation]', e);
+			return fail(500, { message: 'We could not create your order. Please try again.', v });
+		}
+		try {
+			await recordOrderSubmitted(cookies);
+		} catch (error) {
+			console.error('[order analytics]', error);
 		}
 		if (v.letters) await subscribe(v.email, 'checkout').catch(() => {});
 		cookies.set('nv_order', order.id, { path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 3 });

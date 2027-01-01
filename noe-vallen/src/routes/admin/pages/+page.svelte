@@ -4,7 +4,7 @@
 	const T = { sections: 'Sections', care: 'Customer care', legal: 'Legal', plain: 'Plain' };
 </script>
 
-<div class="ad-bar"><h1>Pages</h1><a class="ad-btn" href="/admin/pages/new">New page</a></div>
+<div class="ad-bar"><h1>Pages</h1><div class="ad-tools"><a class="ad-btn ad-btn--line" href="/admin/pages/layouts">Shop page layouts</a><a class="ad-btn" href="/admin/pages/new">New page</a></div></div>
 <div class="ad-box">
 	<table class="ad-table">
 		<thead><tr><th>Title</th><th>Address</th><th>Template</th><th>Status</th><th>Changed</th></tr></thead>

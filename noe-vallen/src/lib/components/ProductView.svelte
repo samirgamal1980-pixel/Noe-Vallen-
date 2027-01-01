@@ -12,6 +12,8 @@
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import SizeTables from '$lib/components/SizeTables.svelte';
 	import RecentlyViewed from '$lib/sections/RecentlyViewed.svelte';
+	import StorefrontSlot from '$lib/components/StorefrontSlot.svelte';
+	import { storefrontSlotVisible } from '$lib/storefront-layouts.js';
 	import { ui, seen, addToBag, openPanel } from '$lib/state.svelte.js';
 	import { slugify, isEmail, date } from '$lib/util.js';
 
@@ -219,10 +221,13 @@
 	{#if zoom}<button type="button" style="display:block;cursor:zoom-out" onclick={() => (zoomOpen = false)}><Img media={zoom} sizes="1500px" eager alt={zoom.alt || p.title} /></button>{/if}
 </Dialog>
 
-{#if data.look.length}
+<StorefrontSlot slot="product" />
+{#if storefrontSlotVisible(page.data.storefrontLayout, 'look') && data.look.length}
 	<div class="s--beige"><div class="s--tight wrap"><h2 class="d1" style="margin-block-end:36px">Complete the Look</h2><ul class="grid">{#each data.look as c (c.id)}<li><ProductCard card={c} /></li>{/each}</ul></div></div>
 {/if}
+<StorefrontSlot slot="look" />
 
+{#if storefrontSlotVisible(page.data.storefrontLayout, 'reviews')}
 <div class="s--tight wrap" id="reviews">
 	<h2 class="d1" style="margin-block-end:28px">Reviews</h2>
 	{#if data.reviews.length}
@@ -260,8 +265,12 @@
 		<p class="small quiet" style="margin-block-start:20px">You have reviewed this piece. Thank you.</p>
 	{/if}
 </div>
+{/if}
+<StorefrontSlot slot="reviews" />
 
-{#if data.related.length}
+{#if storefrontSlotVisible(page.data.storefrontLayout, 'related') && data.related.length}
 	<div class="s--tight wrap"><h2 class="d1" style="margin-block-end:36px">You May Also Like</h2><ul class="grid">{#each data.related as c (c.id)}<li><ProductCard card={c} /></li>{/each}</ul></div>
 {/if}
-<RecentlyViewed current={p.id} />
+<StorefrontSlot slot="related" />
+{#if storefrontSlotVisible(page.data.storefrontLayout, 'recent')}<RecentlyViewed current={p.id} />{/if}
+<StorefrontSlot slot="recent" />
